@@ -1,0 +1,22 @@
+{
+  "id": "gas-particles",
+  "title": "Kinetic Particle Model of a Gas",
+  "subject": "Chemistry",
+  "topic": "Gases",
+  "levels": [
+    "GCSE",
+    "A Level"
+  ],
+  "tags": [
+    "Kinetic theory",
+    "Pressure",
+    "Ideal gas equation",
+    "Maxwell–Boltzmann"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-10-08",
+  "introduction": "A live particle simulation of a gas in a container. Change the temperature, the number of particles and the volume, and watch the pressure respond.\n\nA built-in speed histogram shows the spread of particle speeds, and the pV ÷ nT readout stays roughly constant — the ideal gas equation in action.",
+  "instructions": "Use the sliders to change temperature, amount of gas and volume.\nCompare the pressure before and after each change.\nPress 'Trace one particle' to follow a single particle's random path.",
+  "entry": "interactives/gas-particles/index.html",
+  "preview": "metadata/previews/gas-particles.png"
+}

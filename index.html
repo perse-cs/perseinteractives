@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perse Learning Interactives</title>
+  <meta name="description" content="Free interactive learning resources made by teachers at The Perse School, Cambridge.">
+  <link rel="icon" href="assets/img/perse-crest.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="brand-kicker">The Perse School</span>
+        <span class="brand-title">Perse Learning Interactives</span>
+      </a>
+      <a class="crest" href="./"><img src="assets/img/perse-crest.png" alt="The Perse School crest"></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="lede">Interactive resources designed and built by Perse teachers — free for our students
+        and shared with the wider teaching community.</p>
+
+      <section class="section" aria-labelledby="latest-h">
+        <div class="section-head">
+          <h2 id="latest-h">Latest interactives<span class="ellipsis"> …</span></h2>
+          <div class="pager" id="pager" hidden>
+            <button type="button" id="prev" aria-label="Newer interactives">‹</button>
+            <span id="page-label"></span>
+            <button type="button" id="next" aria-label="Older interactives">›</button>
+          </div>
+        </div>
+        <ul class="latest" id="latest"></ul>
+      </section>
+
+      <section class="section" aria-labelledby="subjects-h">
+        <div class="section-head"><h2 id="subjects-h">Browse by subject</h2></div>
+        <div class="tiles" id="tiles"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="assets/img/perse-logo-white.png" alt="The Perse School, Cambridge">
+      <p>Made by teachers at The Perse School, Cambridge, and shared freely for the benefit of students and
+        colleagues everywhere.</p>
+      <a class="manage" href="configure/">Manage</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

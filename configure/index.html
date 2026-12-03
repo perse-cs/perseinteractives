@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configure · Perse Learning Interactives</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/perse-crest.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="configure.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <span class="brand-kicker">The Perse School · Configure</span>
+        <span class="brand-title">Perse Learning Interactives</span>
+      </a>
+      <a class="crest" href="../"><img src="../assets/img/perse-crest.png" alt="The Perse School crest"></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap cfg">
+      <!-- Not connected -->
+      <section id="connect" class="panel">
+        <h2>Connect your local copy of the site</h2>
+        <p>This page edits the site's metadata directly in your local clone of the GitHub repository.
+          Nothing is uploaded anywhere — when you have finished, commit and push the repository to publish your changes.</p>
+        <ol class="steps">
+          <li>Click <b>Connect site folder</b> and choose the <b>root folder of the repository</b>
+            (the folder that contains <code>index.html</code>, <code>metadata</code> and <code>interactives</code>).</li>
+          <li>Allow the browser to view and save changes to that folder.</li>
+        </ol>
+        <div class="row">
+          <button class="btn" id="connect-btn" type="button">Connect site folder</button>
+          <button class="btn secondary" id="reconnect-btn" type="button" hidden></button>
+        </div>
+        <p id="unsupported" class="warn" hidden>This browser can't edit local folders. Please use a recent version of
+          <b>Microsoft Edge</b> or <b>Google Chrome</b> on a desktop computer.</p>
+      </section>
+
+      <!-- Connected -->
+      <section id="dash" hidden>
+        <div class="dash-head">
+          <div>
+            <h2>Interactives</h2>
+            <div class="muted small">Connected to <b id="folder-name"></b> · <a href="#" id="disconnect">change folder</a></div>
+          </div>
+          <div class="row">
+            <button class="btn secondary small" id="rebuild-btn" type="button" title="Re-create metadata/index.json from the individual metadata files">Rebuild index</button>
+            <button class="btn small" id="add-btn" type="button">+ Add interactive</button>
+          </div>
+        </div>
+
+        <div id="unlisted" class="panel unlisted" hidden>
+          <h3>Found in <code>interactives/</code> but not yet on the site</h3>
+          <ul id="unlisted-list"></ul>
+        </div>
+
+        <div class="table-wrap">
+          <table class="list">
+            <thead><tr><th></th><th>Title</th><th>Subject · Topic</th><th>Level</th><th>Added</th><th>File</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="muted small">When you are done: commit and push the repository (e.g. with GitHub Desktop) and the live site will update.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Editor -->
+  <dialog id="editor">
+    <form method="dialog" id="form" novalidate>
+      <header class="ed-head">
+        <h2 id="ed-title">Add interactive</h2>
+        <button type="button" class="x" id="ed-close" aria-label="Close">×</button>
+      </header>
+
+      <div class="ed-body">
+        <fieldset class="full">
+          <legend>Interactive file</legend>
+          <div class="entry-row">
+            <code id="entry-path" class="entry-path">No file chosen</code>
+            <button type="button" class="btn secondary small" id="pick-file">Choose .html file…</button>
+            <button type="button" class="btn secondary small" id="pick-folder">Choose folder…</button>
+          </div>
+          <div id="entry-choice" class="entry-choice" hidden>
+            <label for="entry-select">Which page starts the interactive?</label>
+            <select id="entry-select"></select>
+          </div>
+          <p class="hint">Put interactives in the <code>interactives</code> folder of the repository. If you choose something
+            from elsewhere it will be copied there for you.</p>
+        </fieldset>
+
+        <label>Title / name <input id="f-title" required></label>
+        <label>ID (used in the web address) <input id="f-id" required pattern="[a-z0-9-]+"></label>
+
+        <label>Subject <input id="f-subject" list="dl-subjects" required placeholder="e.g. Maths"></label>
+        <label>Topic <input id="f-topic" list="dl-topics" required placeholder="e.g. Algebra"></label>
+
+        <fieldset class="full">
+          <legend>Level</legend>
+          <div id="f-levels" class="checks"></div>
+        </fieldset>
+
+        <label class="full">Sub-topic tags <span class="hint-inline">separate with commas</span>
+          <input id="f-tags" list="dl-tags" placeholder="e.g. Quadratics, Graphs"></label>
+
+        <label>Teacher <input id="f-author" list="dl-authors" required placeholder="e.g. Paul Baker"></label>
+        <label>Date added <input id="f-date" type="date" required></label>
+
+        <label class="full">Introduction <span class="hint-inline">a short description, plain text; blank line = new paragraph</span>
+          <textarea id="f-intro" rows="5" required></textarea></label>
+        <label class="full">Instructions <span class="hint-inline">optional, plain text, one step per line</span>
+          <textarea id="f-instructions" rows="4"></textarea></label>
+
+        <fieldset class="full">
+          <legend>Preview image</legend>
+          <div class="drop" id="drop" tabindex="0">
+            <img id="preview-img" alt="" hidden>
+            <div id="drop-text">
+              <b>Paste a screenshot</b> (Ctrl+V), drag an image here, or
+              <button type="button" class="linkish" id="pick-image">choose an image file</button>.
+              <div class="hint">Tip: open the interactive, press <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to snip it, then paste here.</div>
+            </div>
+          </div>
+          <button type="button" class="linkish small" id="clear-image" hidden>Remove image</button>
+        </fieldset>
+      </div>
+
+      <footer class="ed-foot">
+        <span id="ed-error" class="ed-error"></span>
+        <button type="button" class="btn secondary" id="ed-cancel">Cancel</button>
+        <button type="submit" class="btn" id="ed-save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <datalist id="dl-subjects"></datalist>
+  <datalist id="dl-topics"></datalist>
+  <datalist id="dl-tags"></datalist>
+  <datalist id="dl-authors"></datalist>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="configure.js"></script>
+</body>
+</html>

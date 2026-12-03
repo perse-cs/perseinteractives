@@ -1,0 +1,22 @@
+{
+  "id": "supply-demand",
+  "title": "Supply and Demand Shifter",
+  "subject": "Economics",
+  "topic": "Markets",
+  "levels": [
+    "GCSE",
+    "A Level"
+  ],
+  "tags": [
+    "Equilibrium",
+    "Consumer surplus",
+    "Producer surplus",
+    "Price controls"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-11-12",
+  "introduction": "Shift supply and demand curves and see the effect on equilibrium price and quantity. Consumer and producer surplus are shaded and measured, and a maximum price can be added to show shortages.\n\nIncludes ready-made scenarios with short explanations.",
+  "instructions": "Move the demand and supply sliders to shift each curve.\nTry the scenario buttons and read the explanations.\nTick 'Maximum price' and lower it below equilibrium to create a shortage.",
+  "entry": "interactives/supply-demand/index.html",
+  "preview": "metadata/previews/supply-demand.png"
+}

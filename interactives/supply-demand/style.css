@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #f8fafc; color: #1e293b; }
+header { padding: 18px 28px; border-bottom: 4px solid #0f766e; background: #fff; }
+h1 { margin: 0; font-size: 24px; color: #0f766e; }
+header p { margin: 4px 0 0; color: #64748b; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; padding: 22px 28px; max-width: 1240px; margin: auto; }
+.chart { background: #fff; border-radius: 10px; border: 1px solid #e2e8f0; padding: 10px; }
+canvas { width: 100%; height: auto; display: block; }
+.side { background: #fff; border-radius: 10px; border: 1px solid #e2e8f0; padding: 18px; align-self: start; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #0f766e; margin: 4px 0 10px; }
+h2:not(:first-child) { margin-top: 20px; }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+label output { float: right; color: #0f766e; }
+label.row { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+input[type=range] { width: 100%; accent-color: #0f766e; }
+.scenarios { display: flex; flex-wrap: wrap; gap: 6px; }
+.scenarios button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 999px; border: 1px solid #99f6e4; background: #f0fdfa; color: #115e59; cursor: pointer; }
+.scenarios button:hover { background: #ccfbf1; }
+.explain { font-size: 14px; color: #475569; background: #f1f5f9; padding: 10px 12px; border-radius: 8px; min-height: 60px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stats div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; }
+.stats span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+.stats b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.reset { margin-top: 14px; width: 100%; padding: 9px; border-radius: 8px; border: 0; background: #0f766e; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }

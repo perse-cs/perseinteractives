@@ -1,0 +1,21 @@
+{
+  "id": "quadratic-explorer",
+  "title": "Quadratic Graph Explorer",
+  "subject": "Maths",
+  "topic": "Algebra",
+  "levels": [
+    "GCSE"
+  ],
+  "tags": [
+    "Quadratics",
+    "Graphs",
+    "Roots",
+    "Discriminant"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-09-14",
+  "introduction": "Change the coefficients a, b and c of y = ax² + bx + c and watch the parabola respond instantly.\n\nStudents can see how each coefficient affects the shape and position of the graph, and how the roots, turning point and discriminant are connected.",
+  "instructions": "Drag the a, b and c sliders.\nTick or untick the boxes to show the line of symmetry, roots and y-intercept.\nPress 'Random quadratic', predict the roots and turning point, then check.",
+  "entry": "interactives/quadratic-explorer/index.html",
+  "preview": "metadata/previews/quadratic-explorer.png"
+}

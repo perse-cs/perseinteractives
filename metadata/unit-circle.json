@@ -1,0 +1,22 @@
+{
+  "id": "unit-circle",
+  "title": "Unit Circle Explorer",
+  "subject": "Maths",
+  "topic": "Trigonometry",
+  "levels": [
+    "GCSE",
+    "A Level"
+  ],
+  "tags": [
+    "Sine",
+    "Cosine",
+    "Tangent",
+    "CAST"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-10-21",
+  "introduction": "See where the sine and cosine graphs come from. As a point moves around the unit circle, its height and horizontal distance are traced out as sin θ and cos θ.\n\nIdeal for introducing trigonometric graphs, exact values and the CAST diagram.",
+  "instructions": "Drag the white point around the circle, or use the θ slider.\nPress 'Animate' to watch the graphs being drawn.\nTick 'Snap to 15°' to explore exact values.",
+  "entry": "interactives/unit-circle.html",
+  "preview": "metadata/previews/unit-circle.png"
+}

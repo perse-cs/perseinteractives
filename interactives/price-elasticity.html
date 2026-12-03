@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Elasticity of Demand</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Verdana, Geneva, sans-serif; background: #fdf4ff; color: #3b0764; }
+  header { padding: 16px 26px; background: linear-gradient(90deg, #86198f, #a21caf); color: #fff; }
+  h1 { margin: 0; font-size: 21px; }
+  header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; padding: 18px 26px; max-width: 1240px; margin: auto; }
+  .panel { background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 4px 16px rgba(134, 25, 143, .1); }
+  canvas { width: 100%; height: auto; display: block; touch-action: none; }
+  #demand { cursor: ns-resize; }
+  .verdict { font-size: 26px; font-weight: bold; text-align: center; margin: 8px 0; }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .nums div { background: #fae8ff; border-radius: 8px; padding: 8px; text-align: center; }
+  .nums span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #86198f; }
+  .nums b { font-size: 19px; }
+  .what-if { font-size: 14px; line-height: 1.5; background: #faf5ff; border-left: 4px solid #a21caf; padding: 10px 12px; border-radius: 6px; }
+  input[type=range] { width: 100%; accent-color: #a21caf; }
+  label { font-size: 13px; font-weight: bold; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Price Elasticity of Demand</h1>
+  <p>Drag the point up and down the demand curve. Notice how elasticity changes along a straight-line demand curve and what that means for total revenue.</p>
+</header>
+<div class="grid">
+  <div class="panel"><canvas id="demand" width="760" height="600"></canvas></div>
+  <div>
+    <div class="panel">
+      <div class="verdict" id="verdict"></div>
+      <div class="nums">
+        <div><span>Price</span><b id="pv"></b></div>
+        <div><span>Quantity</span><b id="qv"></b></div>
+        <div><span>PED</span><b id="ped"></b></div>
+      </div>
+      <label for="price">Price</label>
+      <input id="price" type="range" min="5" max="95" step="1" value="70">
+      <p class="what-if" id="whatif"></p>
+    </div>
+    <div class="panel" style="margin-top:16px"><canvas id="tr" width="560" height="300"></canvas></div>
+  </div>
+</div>
+<script>
+// Demand: Q = 100 − P.  PED = (dQ/dP)(P/Q) = −P/Q
+const $ = id => document.getElementById(id);
+const D = $("demand").getContext("2d"), T = $("tr").getContext("2d");
+const W = 760, H = 600, L = 60, B = 50, TOP = 20, RGT = 30;
+const X = q => L + q / 100 * (W - L - RGT), Y = p => H - B - p / 100 * (H - B - TOP);
+let P = 70;
+
+function classify(e) {
+  const a = Math.abs(e);
+  if (Math.abs(a - 1) < 0.03) return ["Unit elastic", "#7c3aed"];
+  return a > 1 ? ["Price elastic", "#be185d"] : ["Price inelastic", "#0369a1"];
+}
+
+function drawDemand() {
+  const Q = 100 - P;
+  D.clearRect(0, 0, W, H);
+  // elastic / inelastic zones
+  D.fillStyle = "rgba(190, 24, 93, .06)"; D.fillRect(X(0), Y(100), X(50) - X(0), Y(50) - Y(100));
+  D.fillStyle = "rgba(3, 105, 161, .06)"; D.fillRect(X(50), Y(50), X(100) - X(50), Y(0) - Y(50));
+  D.font = "13px Verdana"; D.fillStyle = "#be185d"; D.fillText("|PED| > 1  elastic", X(4), Y(96));
+  D.fillStyle = "#0369a1"; D.fillText("|PED| < 1  inelastic", X(60), Y(6));
+  // TR rectangle
+  D.fillStyle = "rgba(162, 28, 175, .22)"; D.fillRect(X(0), Y(P), X(Q) - X(0), Y(0) - Y(P));
+  D.fillStyle = "#86198f"; D.font = "bold 15px Verdana";
+  D.fillText("Total revenue = £" + (P * Q).toLocaleString(), X(Q / 2) - 90, Y(P / 2));
+  // axes
+  D.strokeStyle = "#3b0764"; D.lineWidth = 2; D.beginPath(); D.moveTo(X(0), Y(100)); D.lineTo(X(0), Y(0)); D.lineTo(X(100), Y(0)); D.stroke();
+  D.fillStyle = "#3b0764"; D.font = "14px Verdana"; D.fillText("Price (£)", 4, 14); D.fillText("Quantity", X(100) - 70, Y(0) + 36);
+  // demand line
+  D.strokeStyle = "#a21caf"; D.lineWidth = 4; D.beginPath(); D.moveTo(X(0), Y(100)); D.lineTo(X(100), Y(0)); D.stroke();
+  D.fillStyle = "#a21caf"; D.font = "bold 18px Verdana"; D.fillText("D", X(96), Y(10));
+  // midpoint marker
+  D.fillStyle = "#7c3aed"; D.beginPath(); D.arc(X(50), Y(50), 4, 0, 7); D.fill(); D.font = "12px Verdana"; D.fillText("unit elastic", X(51), Y(52) + 14);
+  // point
+  D.setLineDash([5, 5]); D.strokeStyle = "#86198f"; D.lineWidth = 1.5; D.beginPath(); D.moveTo(X(0), Y(P)); D.lineTo(X(Q), Y(P)); D.lineTo(X(Q), Y(0)); D.stroke(); D.setLineDash([]);
+  D.fillStyle = "#fff"; D.strokeStyle = "#86198f"; D.lineWidth = 4; D.beginPath(); D.arc(X(Q), Y(P), 11, 0, 7); D.fill(); D.stroke();
+}
+
+function drawTR() {
+  const w = 560, h = 300, l = 50, b = 34, t = 16, r = 14;
+  const x = q => l + q / 100 * (w - l - r), y = v => h - b - v / 2500 * (h - b - t);
+  T.clearRect(0, 0, w, h);
+  T.strokeStyle = "#3b0764"; T.lineWidth = 1.5; T.beginPath(); T.moveTo(l, t); T.lineTo(l, h - b); T.lineTo(w - r, h - b); T.stroke();
+  T.fillStyle = "#3b0764"; T.font = "12px Verdana"; T.fillText("Total revenue against quantity", l + 8, t + 4); T.fillText("Q", w - 24, h - 12);
+  T.strokeStyle = "#a21caf"; T.lineWidth = 3; T.beginPath();
+  for (let q = 0; q <= 100; q++) { const v = q * (100 - q); q ? T.lineTo(x(q), y(v)) : T.moveTo(x(q), y(v)); }
+  T.stroke();
+  const Q = 100 - P; T.fillStyle = "#86198f"; T.beginPath(); T.arc(x(Q), y(P * Q), 7, 0, 7); T.fill();
+}
+
+function update() {
+  const Q = 100 - P, e = -P / Q;
+  const [label, colour] = classify(e);
+  $("verdict").textContent = label; $("verdict").style.color = colour;
+  $("pv").textContent = "£" + P; $("qv").textContent = Q; $("ped").textContent = e.toFixed(2).replace("-", "−");
+  $("price").value = P;
+  const P2 = P * 1.1, Q2 = 100 - P2, dTR = P2 * Q2 - P * Q;
+  $("whatif").innerHTML = `If the price rises by 10% to £${P2.toFixed(2)}, quantity demanded falls to ${Q2.toFixed(1)} and total revenue <b>${dTR >= 0 ? "rises" : "falls"}</b> by £${Math.abs(dTR).toFixed(0)}.` +
+    (Math.abs(e) > 1 ? " Demand is elastic here, so a price rise reduces revenue." : Math.abs(e) < 1 ? " Demand is inelastic here, so a price rise increases revenue." : " At unit elasticity, revenue is at its maximum.");
+  drawDemand(); drawTR();
+}
+
+$("price").oninput = e => { P = +e.target.value; update(); };
+const cvs = $("demand"); let drag = false;
+function fromPointer(ev) {
+  const r = cvs.getBoundingClientRect(), py = (ev.clientY - r.top) / r.height * H;
+  P = Math.round(Math.max(5, Math.min(95, (H - B - py) / (H - B - TOP) * 100))); update();
+}
+cvs.onpointerdown = e => { drag = true; cvs.setPointerCapture(e.pointerId); fromPointer(e); };
+cvs.onpointermove = e => drag && fromPointer(e);
+cvs.onpointerup = () => drag = false;
+update();
+</script>
+</body>
+</html>

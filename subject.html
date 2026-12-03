@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subject · Perse Learning Interactives</title>
+  <link rel="icon" href="assets/img/perse-crest.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="brand-kicker">The Perse School</span>
+        <span class="brand-title">Perse Learning Interactives</span>
+      </a>
+      <a class="crest" href="./"><img src="assets/img/perse-crest.png" alt="The Perse School crest"></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><b id="crumb-subject"></b></nav>
+      <div class="page-title">
+        <h1 id="subject-title">&nbsp;</h1>
+        <div class="muted" id="subject-count"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Sort interactives">
+          <button type="button" data-sort="topic" aria-pressed="true">By topic</button>
+          <button type="button" data-sort="newest" aria-pressed="false">Newest first</button>
+          <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+        </div>
+        <div>
+          <label for="level">Level</label>
+          <select id="level"><option value="">All levels</option></select>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:0" id="listing"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="assets/img/perse-logo-white.png" alt="The Perse School, Cambridge">
+      <p>Made by teachers at The Perse School, Cambridge, and shared freely for the benefit of students and
+        colleagues everywhere.</p>
+      <a class="manage" href="configure/">Manage</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/subject.js"></script>
+</body>
+</html>

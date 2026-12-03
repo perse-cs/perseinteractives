@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply and Demand Shifter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Supply &amp; Demand Shifter</h1>
+  <p>Shift the curves, try a scenario, and see what happens to equilibrium price, quantity and welfare.</p>
+</header>
+<main>
+  <section class="chart"><canvas id="chart" width="860" height="620"></canvas></section>
+  <section class="side">
+    <h2>Shift the curves</h2>
+    <label>Demand <output id="dOut"></output><input id="dShift" type="range" min="-35" max="35" value="0"></label>
+    <label>Supply <output id="sOut"></output><input id="sShift" type="range" min="-35" max="35" value="0"></label>
+    <label class="row"><input id="ceilOn" type="checkbox"> Maximum price (ceiling)</label>
+    <label>Ceiling <output id="cOut"></output><input id="ceil" type="range" min="10" max="80" value="35"></label>
+    <label class="row"><input id="showSurplus" type="checkbox" checked> Shade consumer &amp; producer surplus</label>
+
+    <h2>Scenarios</h2>
+    <div class="scenarios" id="scenarios"></div>
+    <p id="explain" class="explain">Pick a scenario, or move the sliders yourself.</p>
+
+    <div class="stats">
+      <div><span>Price</span><b id="pe">–</b></div>
+      <div><span>Quantity</span><b id="qe">–</b></div>
+      <div><span>Consumer surplus</span><b id="cs">–</b></div>
+      <div><span>Producer surplus</span><b id="ps">–</b></div>
+    </div>
+    <button id="reset" class="reset">Reset</button>
+  </section>
+</main>
+<script src="market.js"></script>
+</body>
+</html>

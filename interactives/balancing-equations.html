@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balancing Chemical Equations</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #fff7ed; color: #431407; min-height: 100vh; }
+  header { padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  h1 { margin: 0; font-size: 24px; color: #9a3412; }
+  .score { font-weight: 600; background: #fed7aa; padding: 6px 14px; border-radius: 999px; }
+  .card { max-width: 1000px; margin: 10px auto; background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 10px 30px rgba(154, 52, 18, .12); }
+  .eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-size: 30px; min-height: 110px; }
+  .term { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .coef { display: flex; align-items: center; gap: 4px; }
+  .coef button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #fdba74; background: #fff7ed; color: #9a3412; font-size: 18px; cursor: pointer; line-height: 1; }
+  .coef button:hover { background: #ffedd5; }
+  .coef span { min-width: 34px; text-align: center; font-weight: 700; color: #ea580c; font-variant-numeric: tabular-nums; }
+  .formula { font-family: "Cambria", Georgia, serif; }
+  .op { color: #a8a29e; }
+  table { margin: 24px auto 0; border-collapse: collapse; min-width: 340px; font-size: 16px; }
+  th, td { padding: 8px 18px; text-align: center; border-bottom: 1px solid #fde4cc; }
+  th { color: #9a3412; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  td.ok { color: #15803d; font-weight: 700; } td.bad { color: #b91c1c; font-weight: 700; }
+  .msg { text-align: center; margin-top: 20px; font-size: 20px; font-weight: 600; min-height: 30px; }
+  .msg.win { color: #15803d; }
+  .actions { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .actions button { padding: 10px 20px; border-radius: 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .primary { background: #ea580c; color: #fff; } .primary:hover { background: #c2410c; }
+  .ghost { background: #ffedd5; color: #9a3412; } .ghost:hover { background: #fed7aa; }
+  .hint { text-align: center; color: #78716c; font-size: 14px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Balancing Chemical Equations</h1>
+  <div class="score">Balanced: <span id="score">0</span> / <span id="total">0</span></div>
+</header>
+<div class="card">
+  <div class="eq" id="eq"></div>
+  <table><thead><tr><th>Element</th><th>Reactants</th><th>Products</th></tr></thead><tbody id="atoms"></tbody></table>
+  <div class="msg" id="msg"></div>
+  <div class="actions">
+    <button class="ghost" id="reset">Reset</button>
+    <button class="ghost" id="reveal">Show answer</button>
+    <button class="primary" id="next">Next equation →</button>
+  </div>
+  <p class="hint">Use the + and − buttons to change the coefficients. You can only change the big numbers, never the formulae!</p>
+</div>
+<script>
+const EQUATIONS = [
+  [["H2", "O2"], ["H2O"], [2, 1, 2]],
+  [["Mg", "O2"], ["MgO"], [2, 1, 2]],
+  [["N2", "H2"], ["NH3"], [1, 3, 2]],
+  [["CH4", "O2"], ["CO2", "H2O"], [1, 2, 1, 2]],
+  [["Na", "H2O"], ["NaOH", "H2"], [2, 2, 2, 1]],
+  [["Fe", "O2"], ["Fe2O3"], [4, 3, 2]],
+  [["Al", "HCl"], ["AlCl3", "H2"], [2, 6, 2, 3]],
+  [["CaCO3", "HCl"], ["CaCl2", "H2O", "CO2"], [1, 2, 1, 1, 1]],
+  [["C3H8", "O2"], ["CO2", "H2O"], [1, 5, 3, 4]],
+  [["Ca(OH)2", "HNO3"], ["Ca(NO3)2", "H2O"], [1, 2, 1, 2]],
+  [["Fe2O3", "CO"], ["Fe", "CO2"], [1, 3, 2, 3]],
+];
+
+function parse(formula) {
+  const stack = [{}];
+  const re = /([A-Z][a-z]?|\(|\))(\d*)/g; let m;
+  while ((m = re.exec(formula))) {
+    const n = +(m[2] || 1);
+    if (m[1] === "(") { stack.push({}); continue; }
+    if (m[1] === ")") { const g = stack.pop(); for (const k in g) stack.at(-1)[k] = (stack.at(-1)[k] || 0) + g[k] * n; continue; }
+    stack.at(-1)[m[1]] = (stack.at(-1)[m[1]] || 0) + n;
+  }
+  return stack[0];
+}
+const pretty = f => f.replace(/(\d+)/g, "<sub>$1</sub>");
+
+let order = [], idx = 0, coefs = [], score = 0, solved = new Set();
+const $ = id => document.getElementById(id);
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function load() {
+  const [r, p] = EQUATIONS[order[idx]];
+  coefs = new Array(r.length + p.length).fill(1);
+  render();
+}
+
+function render() {
+  const [r, p] = EQUATIONS[order[idx]];
+  const all = [...r, ...p];
+  let html = "";
+  all.forEach((f, i) => {
+    if (i > 0) html += `<span class="op">${i === r.length ? "→" : "+"}</span>`;
+    html += `<div class="term"><div class="coef"><button data-i="${i}" data-d="-1" aria-label="decrease">−</button><span>${coefs[i]}</span><button data-i="${i}" data-d="1" aria-label="increase">+</button></div><div class="formula">${pretty(f)}</div></div>`;
+  });
+  $("eq").innerHTML = html;
+
+  const count = (list, offset) => {
+    const t = {};
+    list.forEach((f, i) => { const a = parse(f); for (const k in a) t[k] = (t[k] || 0) + a[k] * coefs[offset + i]; });
+    return t;
+  };
+  const L = count(r, 0), R = count(p, r.length);
+  const els = [...new Set([...Object.keys(L), ...Object.keys(R)])];
+  let balanced = true;
+  $("atoms").innerHTML = els.map(e => {
+    const ok = L[e] === R[e]; if (!ok) balanced = false;
+    return `<tr><td>${e}</td><td class="${ok ? "ok" : "bad"}">${L[e] || 0}</td><td class="${ok ? "ok" : "bad"}">${R[e] || 0}</td></tr>`;
+  }).join("");
+
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const g = coefs.reduce(gcd);
+  const msg = $("msg");
+  if (balanced && g > 1) { msg.className = "msg"; msg.textContent = "Balanced — but can you use smaller whole numbers?"; }
+  else if (balanced) {
+    msg.className = "msg win"; msg.textContent = "✓ Balanced! Well done.";
+    if (!solved.has(order[idx])) { solved.add(order[idx]); score++; $("score").textContent = score; }
+  } else { msg.className = "msg"; msg.textContent = ""; }
+}
+
+$("eq").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i; coefs[i] = Math.max(1, Math.min(12, coefs[i] + +b.dataset.d)); render();
+};
+$("reset").onclick = load;
+$("reveal").onclick = () => { solved.add(order[idx]); coefs = [...EQUATIONS[order[idx]][2]]; render(); $("msg").className = "msg"; $("msg").textContent = "Here is the balanced equation."; };
+$("next").onclick = () => { idx = (idx + 1) % order.length; load(); };
+
+order = shuffle(EQUATIONS.map((_, i) => i));
+$("total").textContent = EQUATIONS.length;
+load();
+</script>
+</body>
+</html>
