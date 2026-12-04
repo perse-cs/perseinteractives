@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Glossary (AQA) (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident revision tool for sixth-formers
+   IDEA: colour-coded revision cards – every topic has its own colour, like a set of tabbed dividers
+   PICTURE: the working glossary itself; the header band takes the current topic's colour
+   COLOUR and TYPE: one saturated hue per topic on white, warm orange for "review"; Archivo wide 800 + Archivo
+   LAYOUT: coloured header band with tabs and progress, then soft cards in a single column, stacks on phones */
+:root{color-scheme:light dark;--c:#2d7c73;--bg:light-dark(#f6f7f9,#0f1115);--card:light-dark(#fff,#181b21);--ink:light-dark(#14171c,#eef0f3);--grey:light-dark(#5d6470,#9aa1ad);--line:light-dark(#e2e5ea,#2a2f38);--rev:#cc733b;--tint:color-mix(in srgb,var(--c) 9%,var(--card));--cc:light-dark(var(--c),color-mix(in srgb,var(--c) 55%,#fff))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--c);color:#fff;transition:background .35s;background-image:radial-gradient(circle at 92% -20%,rgba(255,255,255,.13),transparent 45%)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.sub{color:rgba(255,255,255,.88);margin:0;max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.tab{font:600 15px Archivo,sans-serif;border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 14px;min-height:44px;border-radius:12px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
+.tab:hover{background:rgba(255,255,255,.24)}
+.tab i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.tab[aria-pressed=true]{background:#fff;color:var(--c);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tab small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end;border-top:1px solid rgba(255,255,255,.3);padding-top:20px;margin-top:26px}
+.big{font-stretch:112%;font-weight:800;font-size:clamp(40px,7vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.big span{font-size:.4em;opacity:.8;font-weight:600}
+.meter{height:12px;background:rgba(255,255,255,.22);margin-top:12px;display:flex;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%}
+.m-sec{background:#fff}.m-rev{background:#ffc999}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;opacity:.9;margin-top:8px}
+.legend b{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:50%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+select,.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
+.tools select,.tools .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}
+.tools select option{color:#14171c;background:#fff}
+.btn.red{background:var(--c);border-color:var(--c);color:#fff}
+.btn.red:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--rev);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:3em minmax(0,14em) minmax(0,1fr);gap:8px 22px;padding:22px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;border-left:6px solid var(--line)}
+.row.secure{border-left-color:var(--c)}
+.row.review{border-left-color:var(--rev)}
+.num{font-stretch:112%;font-weight:800;font-size:26px;line-height:1;color:var(--line);font-variant-numeric:tabular-nums}
+.row.secure .num{color:var(--cc)}
+.row.review .num{color:var(--rev)}
+.term{font-weight:800;font-stretch:112%;font-size:20px;line-height:1.15;margin:0}
+.state{font-size:13px;color:var(--grey);margin-top:6px}
+.row.secure .state{color:var(--cc)}
+.row.review .state{color:var(--rev)}
+textarea{width:100%;min-height:92px;font:16px/1.5 Archivo,sans-serif;padding:10px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;resize:vertical}
+textarea:focus{border-color:var(--c);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.hint{font-size:13px;color:var(--grey)}
+.model{margin-top:14px;background:var(--tint);border-radius:12px;padding:14px 16px}
+.model h3{font-size:13px;font-weight:600;color:var(--cc);margin:0 0 4px}
+.model p{margin:0 0 12px;max-width:70ch}
+.kp{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;max-width:70ch}
+.kp input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--c);flex:none}
+.score{font-weight:600;margin-top:8px;color:var(--cc)}
+.score.gap{color:var(--rev)}
+.gh{font-stretch:112%;font-weight:800;font-size:22px;line-height:1.2;padding:34px 0 4px;display:flex;gap:10px;align-items:baseline}
+.gh span{background:var(--c);color:#fff;font-size:14px;padding:3px 9px;border-radius:99px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:14px}
+.jump a{color:var(--cc);background:var(--tint);text-decoration:none;padding:7px 12px;border-radius:99px;font-weight:600}
+.jump a:hover{background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.share[hidden]{display:none}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3)}
+.share label{font-weight:600;font-size:15px}
+.share input{font:16px Archivo,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;width:min(260px,100%)}
+.share input::placeholder{color:rgba(255,255,255,.7)}
+.share .btn{background:#fff;color:var(--c);border-color:#fff}
+.copymsg{font-size:14px;font-weight:600}
+#copyfall{flex-basis:100%;min-height:140px;background:#fff;color:#14171c;border-radius:10px}
+.pn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pn .btn:not(.ghost){background:var(--c);border-color:var(--c);color:#fff}
+.empty{padding:40px 0;color:var(--grey)}
+.note{font-size:13px;color:var(--grey);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px;scroll-snap-type:x mandatory}.tab{flex:none;scroll-snap-align:start}}
+@media(max-width:760px){.row{grid-template-columns:2.4em minmax(0,1fr);padding:18px}.row .work{grid-column:1/-1}.bar{grid-template-columns:1fr}.tools{justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){.model{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Macro glossary · AQA Year 13</h1>
+  <p class="sub">Write each definition from memory, then press Check. Tick every key element you actually included – be strict. Anything short of full marks goes on your review list.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar">
+   <div>
+    <div class="big" id="big">0<span> / 0 key points</span></div>
+    <div class="meter" id="meter"></div>
+    <div class="legend"><span><b class="m-sec"></b>Secure</span><span><b class="m-rev"></b>Review</span><span><b style="background:rgba(255,255,255,.3)"></b>Not yet tried</span></div>
+   </div>
+   <div class="tools">
+    <select id="filter" aria-label="Show terms">
+     <option value="all">All terms</option><option value="todo">Not yet tried</option><option value="review">Review list</option><option value="secure">Secure</option>
+    </select>
+    <button class="btn ghost" id="shuffle">Shuffle</button>
+    <button class="btn ghost" id="reset">Reset topic</button>
+   </div>
+  </div>
+  <div class="share" id="share" hidden>
+   <label for="sname">Your name</label>
+   <input id="sname" autocomplete="name" placeholder="First name and surname">
+   <button class="btn" id="copy">Copy my results</button>
+   <span class="copymsg" id="copymsg" role="status"></span>
+   <textarea id="copyfall" hidden readonly aria-label="Your results to copy"></textarea>
+  </div>
+ </div>
+</header>
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <nav class="jump" id="jump"></nav><ol id="list"></ol><nav class="pn" id="pn" aria-label="Next topic"></nav>
+  <p class="note">Definitions follow the AQA A-level Economics (7136) specification and its subject-specific vocabulary list. Your answers are saved in this browser only.</p>
+ </div>
+</main>
+<script>
+{
+const T=(g,a,b,c)=>[a,b,c,g];
+const TOPICS=[
+ {id:'tp2',col:'#2d7c73',code:'1',spec:'4.2.6.2',name:'Trade and protectionism',live:true,groups:{
+   '1.1':'Specialisation and advantage','1.2':'International trade','1.3':'Protectionism'},terms:[
+  T('1.1','Specialisation','When a country, firm or individual concentrates on producing a limited range of goods or services.',['Concentrating on production','A limited / narrow range of goods or services']),
+  T('1.1','Division of labour','Breaking a production process down into separate tasks, with each worker specialising in one task.',['Production split into separate tasks','Each worker performs one task']),
+  T('1.1','Opportunity cost','The value of the next best alternative forgone when a choice is made.',['Next best alternative','Forgone / given up','When making a choice']),
+  T('1.1','Absolute advantage','When a country can produce more of a good than another country using the same quantity of resources.',['More output of a good','Using the same resources','Compared with another country']),
+  T('1.1','Comparative advantage','When a country can produce a good at a lower opportunity cost than another country.',['Lower opportunity cost','Of producing a good','Compared with another country']),
+  T('1.1','Gains from trade','The increase in total output and consumption that results when countries specialise according to comparative advantage and trade.',['Increase in total output / consumption','From specialisation according to comparative advantage','And trading']),
+  T('1.1','Terms of trade','The ratio of a country\'s average export prices to its average import prices, expressed as an index: (export price index ÷ import price index) × 100.',['Export prices relative to import prices','Average prices / price indices','× 100']),
+  T('1.1','Factor endowments','The quantity and quality of the factors of production – land, labour, capital and enterprise – that a country possesses.',['Quantity and quality','Factors of production (land, labour, capital, enterprise)','Possessed by a country']),
+  T('1.1','Dynamic comparative advantage','Comparative advantage that changes over time, for example as a result of investment in human or physical capital.',['Comparative advantage','Changes over time (not fixed)']),
+  T('1.2','International trade','The exchange of goods and services between countries.',['Exchange / buying and selling','Goods and services','Between countries']),
+  T('1.2','Free trade','International trade that takes place without government-imposed barriers such as tariffs, quotas or subsidies.',['Trade between countries','No barriers imposed by government']),
+  T('1.2','Trade liberalisation','The reduction or removal of barriers to international trade.',['Reduction or removal','Of trade barriers']),
+  T('1.2','Exports','Goods and services produced in one country and sold to residents of other countries.',['Goods and services produced domestically','Sold to foreign residents']),
+  T('1.2','Imports','Goods and services produced abroad and bought by domestic residents.',['Goods and services produced abroad','Bought by domestic residents']),
+  T('1.2','Pattern of trade','The goods and services a country exports and imports, and the countries it trades with.',['What is exported and imported','Which countries it trades with']),
+  T('1.2','Openness to trade','The importance of international trade to an economy, usually measured as exports plus imports as a percentage of GDP.',['Importance of trade to an economy','(Exports + imports) as % of GDP']),
+  T('1.2','Over-specialisation','When a country relies too heavily on producing and exporting a narrow range of goods or services.',['Relying too heavily','On a narrow range of goods / exports']),
+  T('1.2','Economies of scale','The fall in long-run average cost that occurs as a firm increases its scale of production.',['Fall in long-run average cost','As scale of production / output increases']),
+  T('1.3','Protectionism','Government policies that restrict imports in order to protect domestic producers from foreign competition.',['Government policies','Restrict imports','To protect domestic producers']),
+  T('1.3','Tariff','A tax on imported goods or services.',['A tax','On imports']),
+  T('1.3','Import quota','A physical limit on the quantity or value of a good that can be imported over a given period.',['Physical limit','On quantity or value of imports','Over a period of time']),
+  T('1.3','Export subsidy','A payment by the government to domestic firms for the goods they export.',['Government payment','To domestic producers','For exports']),
+  T('1.3','Embargo','A complete ban on trade in particular goods, or with a particular country.',['Complete ban on trade','In certain goods or with a certain country']),
+  T('1.3','Non-tariff barriers','Restrictions on imports other than tariffs, such as quotas, regulations, product standards and administrative procedures.',['Restrictions on imports','Other than tariffs (example given)']),
+  T('1.3','Dumping','Selling goods in an export market at a price below their cost of production (or below the price in the home market).',['Selling in export markets','Below cost of production / home price']),
+  T('1.3','Infant industry','A new domestic industry that has not yet grown large enough to benefit from economies of scale and compete internationally.',['New / young domestic industry','Not yet able to gain economies of scale / compete']),
+  T('1.3','Retaliation','When a country responds to another country\'s protectionist measures by imposing barriers of its own, which can lead to a trade war.',['Response to another country\'s protectionism','Imposing its own trade barriers']),
+  T('1.3','Deadweight welfare loss','The loss of economic welfare (consumer and producer surplus) that is not gained by anyone else, e.g. when a tariff is imposed.',['Loss of consumer and/or producer surplus','Not gained by anyone else (net loss)']),
+  T('1.3','World Trade Organization (WTO)','The international organisation that sets the rules for global trade, promotes trade liberalisation and settles trade disputes between members.',['International organisation','Rules of trade / promotes free trade','Settles trade disputes'])
+ ]},
+ {id:'bp3',col:'#4a71aa',code:'2',spec:'4.2.6.3',name:'Balance of payments',live:true,groups:{
+   '2.1':'Structure of the balance of payments','2.2':'Imbalances and policies'},terms:[
+  T('2.1','Balance of payments','A record of all financial transactions between the residents of a country and the rest of the world over a period of time.',['Record of all transactions','Between residents and the rest of the world','Over a period of time']),
+  T('2.1','Current account','The part of the balance of payments that records trade in goods, trade in services, primary income and secondary income.',['Trade in goods and services','Primary income','Secondary income']),
+  T('2.1','Trade in goods','Exports and imports of physical (visible) products.',['Exports and imports','Physical / visible products']),
+  T('2.1','Trade in services','Exports and imports of intangible (invisible) items such as banking, insurance, tourism and transport.',['Exports and imports','Intangible / invisible items (example)']),
+  T('2.1','Balance of trade','The value of exports of goods and services minus the value of imports of goods and services.',['Value of exports','Minus value of imports','Goods and services']),
+  T('2.1','Primary income','Income flows into and out of a country from wages, profits, interest and dividends earned on factors of production.',['Wages, profits, interest and dividends','Earned on factors / investment abroad']),
+  T('2.1','Secondary income','Transfers of money between countries where nothing is received in return, such as foreign aid, remittances and EU contributions.',['Transfers between countries','Nothing given in return (example)']),
+  T('2.1','Capital account','The part of the balance of payments that records capital transfers, such as debt forgiveness and the sale of non-produced assets like patents.',['Capital transfers','e.g. debt forgiveness, non-produced assets']),
+  T('2.1','Financial account','The part of the balance of payments that records flows of investment into and out of a country, including FDI, portfolio investment and changes in reserves.',['Flows of investment / financial assets','FDI, portfolio investment, reserves']),
+  T('2.1','Foreign direct investment (FDI)','Investment by a firm in productive assets in another country, such as building a factory or buying a controlling stake in a foreign firm.',['Investment in another country','Productive assets / controlling interest']),
+  T('2.1','Portfolio investment','The purchase of financial assets such as shares and bonds in another country, without gaining control of the company.',['Purchase of shares and bonds abroad','No controlling interest']),
+  T('2.1','Hot money','Short-term flows of money between countries in search of the highest interest rate or expected exchange rate gain.',['Short-term capital flows','Seeking highest return / interest rate / currency gain']),
+  T('2.1','Net errors and omissions','A balancing item in the balance of payments that corrects for statistical errors so that the accounts balance.',['Balancing item','Corrects statistical errors']),
+  T('2.2','Current account deficit','When the value of outflows on the current account exceeds the value of inflows; for example, when imports exceed exports.',['Current account outflows exceed inflows','e.g. M > X']),
+  T('2.2','Current account surplus','When the value of inflows on the current account exceeds the value of outflows; for example, when exports exceed imports.',['Current account inflows exceed outflows','e.g. X > M']),
+  T('2.2','Expenditure-switching policies','Policies that aim to switch spending away from imports and towards domestically produced goods, such as a depreciation or tariffs.',['Switch spending from imports to domestic goods','e.g. devaluation, tariffs']),
+  T('2.2','Expenditure-reducing policies','Policies that aim to reduce total spending in the economy, and so spending on imports, such as higher taxes or interest rates.',['Reduce total spending / AD','Which reduces imports (e.g. higher taxes)']),
+  T('2.2','Global imbalances','Large and persistent current account deficits in some major economies matched by large surpluses in others.',['Large, persistent deficits and surpluses','Between major economies']),
+  T('2.2','International competitiveness','The ability of a country\'s firms to sell goods and services in world markets on the basis of price and quality.',['Ability to sell in world markets','Price and non-price (quality) factors']),
+  T('2.2','Unit labour costs','Labour costs per unit of output: total labour costs divided by total output.',['Labour cost per unit of output','Total labour costs ÷ output'])
+ ]},
+ {id:'ex4',col:'#885da5',code:'3',spec:'4.2.6.4',name:'Exchange rates',live:true,groups:{
+   '3.1':'Exchange rate systems','3.2':'Exchange rate changes'},terms:[
+  T('3.1','Exchange rate','The price of one currency expressed in terms of another currency.',['Price of a currency','In terms of another currency']),
+  T('3.1','Floating exchange rate','An exchange rate determined by the market forces of demand for and supply of the currency, without government intervention.',['Determined by demand and supply','No government intervention']),
+  T('3.1','Fixed exchange rate','An exchange rate set by the government or central bank at a given value against another currency, and maintained through intervention.',['Set by government / central bank','Against another currency','Maintained by intervention']),
+  T('3.1','Managed exchange rate','An exchange rate mainly determined by market forces, but with the central bank intervening from time to time to influence its value.',['Mainly market forces','Occasional central bank intervention']),
+  T('3.1','Exchange rate intervention','When a central bank buys or sells currencies, or changes interest rates, to influence the value of its exchange rate.',['Central bank buys/sells currency or changes interest rates','To influence exchange rate']),
+  T('3.1','Foreign currency reserves','Holdings of foreign currencies by a central bank, which can be used to intervene in the foreign exchange market.',['Foreign currencies held by central bank','Used for intervention']),
+  T('3.1','Effective exchange rate','The trade-weighted exchange rate: the value of a currency measured against a basket of other currencies, each weighted by its share of the country\'s trade.',['Trade-weighted exchange rate','Against a basket of currencies','Weighted by share of trade']),
+  T('3.1','Real exchange rate','The nominal exchange rate adjusted for differences in price levels between countries.',['Nominal exchange rate','Adjusted for relative price levels / inflation']),
+  T('3.1','Purchasing power parity (PPP)','The exchange rate at which the same basket of goods costs the same in two countries.',['Exchange rate','Same basket of goods costs the same in both']),
+  T('3.1','Speculation','Buying or selling a currency in the hope of making a profit from future changes in its value.',['Buying/selling currency','To profit from expected changes in value']),
+  T('3.2','Appreciation','A rise in the value of a floating currency against other currencies.',['Rise in value of currency','Floating system / market forces']),
+  T('3.2','Depreciation','A fall in the value of a floating currency against other currencies.',['Fall in value of currency','Floating system / market forces']),
+  T('3.2','Revaluation','A deliberate increase in the value of a fixed exchange rate by the government or central bank.',['Increase in value','Fixed exchange rate / government decision']),
+  T('3.2','Devaluation','A deliberate reduction in the value of a fixed exchange rate by the government or central bank.',['Reduction in value','Fixed exchange rate / government decision']),
+  T('3.2','Competitive devaluation','When a country deliberately lowers the value of its currency to gain a trade advantage over other countries.',['Deliberately lowering currency value','To gain trade advantage']),
+  T('3.2','Marshall–Lerner condition','A depreciation will improve the current account only if the sum of the price elasticities of demand for exports and imports is greater than one.',['Depreciation improves current account','If PEDx + PEDm > 1']),
+  T('3.2','J-curve effect','The tendency for the current account to worsen at first after a depreciation, before improving, because demand for exports and imports is price inelastic in the short run.',['Current account worsens then improves','After depreciation','Short-run inelastic demand'])
+ ]},
+ {id:'ei5',col:'#b75b55',code:'4',spec:'4.2.6.2 / 4.2.6.4',name:'Economic integration',live:true,groups:{
+   '4.1':'Types of integration','4.2':'Effects of integration'},terms:[
+  T('4.1','Economic integration','The process by which economies become more closely linked through agreements that reduce barriers between them.',['Economies more closely linked','Through agreements reducing barriers']),
+  T('4.1','Trading bloc','A group of countries that agree to reduce or remove barriers to trade between themselves.',['Group of countries','Reduce or remove trade barriers between members']),
+  T('4.1','Bilateral trade agreement','A trade agreement between two countries.',['Trade agreement','Between two countries']),
+  T('4.1','Multilateral trade agreement','A trade agreement between many countries, such as those negotiated through the WTO.',['Trade agreement','Between many countries']),
+  T('4.1','Free trade area','A trading bloc in which members remove trade barriers between themselves but each keeps its own barriers against non-members.',['No barriers between members','Each sets own barriers against non-members']),
+  T('4.1','Customs union','A free trade area in which members also adopt a common external tariff against non-members.',['Free trade between members','Common external tariff']),
+  T('4.1','Common external tariff','The same tariff applied by all members of a customs union on imports from non-members.',['Same tariff for all members','On imports from non-members']),
+  T('4.1','Common market','A customs union that also allows the free movement of factors of production, such as labour and capital, between members.',['Customs union','Free movement of labour and capital']),
+  T('4.1','Single European Market','The EU\'s single market, which allows the free movement of goods, services, capital and people between member states.',['EU single market','Free movement of goods, services, capital and people']),
+  T('4.1','Monetary union','A group of countries that share a single currency and have a common monetary policy.',['Single currency','Common monetary policy / one central bank']),
+  T('4.1','Eurozone','The group of EU countries that use the euro as their currency.',['EU countries','Using the euro']),
+  T('4.1','European Central Bank (ECB)','The central bank responsible for monetary policy in the eurozone.',['Central bank','Monetary policy for the eurozone']),
+  T('4.2','Trade creation','When joining a trading bloc leads to a switch from higher-cost domestic production to lower-cost imports from other member countries.',['Switch from higher-cost domestic production','To lower-cost imports from members']),
+  T('4.2','Trade diversion','When joining a trading bloc leads to a switch from lower-cost imports from non-members to higher-cost imports from members.',['Switch from lower-cost non-member imports','To higher-cost member imports']),
+  T('4.2','Optimal currency area','A geographical area in which it is most efficient to share a single currency, because its economies have similar economic cycles and flexible factor markets.',['Area best suited to a single currency','Similar cycles / factor mobility'])
+ ]},
+ {id:'gl6',col:'#6367b7',code:'5',spec:'4.2.6.1',name:'Globalisation',live:true,groups:{
+   '5.1':'Globalisation'},terms:[
+  T('5.1','Globalisation','The increasing integration and interdependence of the world\'s economies.',['Increasing integration / interdependence','Of world economies']),
+  T('5.1','Interdependence','When countries rely on each other for goods, services, finance and markets, so that events in one affect others.',['Countries rely on each other','Events in one affect others']),
+  T('5.1','Multinational corporation (MNC)','A firm that owns or controls production facilities in more than one country.',['A firm','Production facilities in more than one country']),
+  T('5.1','Offshoring','When a firm relocates part of its production process to another country.',['Relocating production','To another country']),
+  T('5.1','Outsourcing','When a firm contracts out part of its production process to another firm.',['Contracting out production','To another firm']),
+  T('5.1','Global supply chain','The network of firms in different countries involved in producing and delivering a product.',['Network of firms','In different countries','Producing and delivering a product']),
+  T('5.1','International division of labour','When different countries specialise in different stages of production or in different products.',['Countries specialise','In different stages / products']),
+  T('5.1','Transfer pricing','The prices that one part of a multinational charges another part in a different country, which may be set to reduce tax.',['Prices charged within an MNC','Between countries / to reduce tax']),
+  T('5.1','Containerisation','The use of standard-sized shipping containers, which has greatly reduced the cost of transporting goods.',['Standard shipping containers','Reduced transport costs']),
+  T('5.1','Emerging economy','An economy experiencing rapid growth and industrialisation, such as China or India.',['Rapid growth','Industrialisation (example)']),
+  T('5.1','Deindustrialisation','The long-term decline in the share of manufacturing in an economy\'s output and employment.',['Long-term decline in manufacturing','Share of output / employment']),
+  T('5.1','Labour migration','The movement of workers between countries.',['Movement of workers','Between countries'])
+ ]},
+ {id:'ed7',col:'#468352',code:'6',spec:'4.2.6.5',name:'Economic development',live:true,groups:{
+   '6.1':'Growth and development','6.2':'Barriers and policies'},terms:[
+  T('6.1','Economic growth','An increase in the real output (real GDP) of an economy over time.',['Increase in real output / real GDP','Over time']),
+  T('6.1','Economic development','An improvement in living standards and economic welfare, including health, education and freedom, not just income.',['Improvement in living standards / welfare','Broader than income (health, education)']),
+  T('6.1','Less-developed country (LDC)','A country with low income per head and low living standards compared with developed countries.',['Low income per head','Low living standards']),
+  T('6.1','Human Development Index (HDI)','A composite measure of development combining life expectancy, education and GNI per head (PPP).',['Composite index','Life expectancy','Education and GNI per head']),
+  T('6.1','GNI per capita','Gross national income divided by the population.',['Gross national income','Divided by population']),
+  T('6.1','Absolute poverty','When a person lacks the income needed to afford the basic necessities of life.',['Lack of income','For basic necessities']),
+  T('6.1','Relative poverty','When a person\'s income is low compared with others in their society, usually below 60% of median income.',['Low income relative to others','e.g. below 60% median income']),
+  T('6.1','Human capital','The skills, knowledge and experience of the workforce.',['Skills, knowledge, experience','Of workers']),
+  T('6.1','Infrastructure','The basic physical systems needed for an economy to function, such as transport, energy and communications.',['Basic physical systems','e.g. transport, energy, communications']),
+  T('6.2','Property rights','The legal rights to own, use and sell assets.',['Legal rights','To own, use and sell assets']),
+  T('6.2','Corruption','The abuse of public office or power for private gain.',['Abuse of office / power','For private gain']),
+  T('6.2','Primary product dependency','When a country relies heavily on exporting a narrow range of primary products, such as commodities or crops.',['Heavy reliance on exports','Primary products / commodities']),
+  T('6.2','Capital flight','When large amounts of money are moved out of a country, often due to economic or political instability.',['Large outflow of money','Due to instability']),
+  T('6.2','Savings gap','When domestic savings are too low to finance the investment needed for growth.',['Domestic savings too low','To finance needed investment']),
+  T('6.2','Foreign aid','The transfer of resources from one country to another on concessional terms, as grants or cheap loans.',['Transfer of resources between countries','Grants / concessional loans']),
+  T('6.2','Tied aid','Aid given on condition that the recipient spends it on goods and services from the donor country.',['Aid with conditions','Spent on donor\'s goods/services']),
+  T('6.2','Debt relief','The cancellation or reduction of a country\'s external debt.',['Cancelling / reducing debt','Owed to other countries / lenders']),
+  T('6.2','Microfinance','The provision of small loans and other financial services to people on low incomes who lack access to banks.',['Small loans / financial services','To people on low incomes']),
+  T('6.2','Fair trade','A scheme that guarantees producers in developing countries a minimum price and better working conditions.',['Guaranteed minimum price','For producers in developing countries']),
+  T('6.2','Import substitution','A development strategy of replacing imports with domestically produced goods, often using protectionism.',['Replacing imports with domestic production','Often via protection']),
+  T('6.2','Export-led growth','A development strategy based on expanding exports to drive economic growth.',['Expanding exports','To drive growth'])
+ ]},
+ {id:'aqa424',col:'#357a95',code:'7',spec:'4.2.4',name:'Financial markets',live:true,groups:{
+   '7.1':'Money and financial markets','7.2':'Commercial banks and investment banks','7.3':'Central banks and monetary policy','7.4':'Regulation of the financial system'},terms:[
+  T('7.1','Money','Anything that is generally accepted as a means of payment for goods and services and the settlement of debts.',['Generally accepted','Means of payment / settling debts']),
+  T('7.1','Medium of exchange','The function of money as something generally accepted in exchange for goods and services, removing the need for barter.',['Accepted in exchange for goods and services','Avoids barter / double coincidence of wants']),
+  T('7.1','Store of value','The function of money as a way of holding wealth so that it can be used to buy goods and services in the future.',['Holding wealth','For spending in the future']),
+  T('7.1','Unit of account','The function of money as a common measure of the value of goods and services, allowing prices to be compared.',['Common measure of value','Allows prices to be compared']),
+  T('7.1','Standard of deferred payment','The function of money as a means of settling debts that are paid in the future.',['Settling debts','Paid in the future']),
+  T('7.1','Money supply','The total stock of money in an economy at a given point in time.',['Total stock of money','In the economy','At a point in time']),
+  T('7.1','Narrow money','Money that can be used directly for payment: notes and coins, banks\' balances at the central bank, and sight (current account) deposits.',['Directly usable for payment / most liquid','Notes and coins','Banks\' reserves and/or sight deposits']),
+  T('7.1','Broad money','Narrow money plus less liquid assets, such as time (savings) deposits, that can readily be converted into spendable money.',['Narrow money plus','Less liquid assets, e.g. time deposits']),
+  T('7.1','Money market','The market for short-term finance (borrowing and lending for up to about a year).',['Market for finance','Short-term']),
+  T('7.1','Capital market','The market for medium- and long-term finance, through which shares and bonds are issued and traded.',['Market for finance','Medium- and long-term','Shares and bonds']),
+  T('7.1','Foreign exchange market','The market in which currencies are bought and sold and exchange rates are determined.',['Currencies bought and sold','Exchange rates determined']),
+  T('7.1','Debt','Finance raised by borrowing, such as loans or bonds, which must be repaid with interest.',['Finance raised by borrowing','Repaid with interest']),
+  T('7.1','Equity','Finance provided by the owners of a business through the purchase of shares.',['Finance from owners','Through shares']),
+  T('7.1','Bond','A financial security representing a loan to a government or company, paying a fixed rate of interest and repaid on a set date.',['Security representing a loan','To government or firm','Fixed interest; repaid at maturity']),
+  T('7.1','Gilt','A bond issued by the UK government.',['A bond','Issued by the UK government']),
+  T('7.1','Coupon','The fixed interest paid on a bond, expressed as a percentage of its face value.',['Fixed interest on a bond','% of face value']),
+  T('7.1','Yield','The return on a bond: the annual coupon payment as a percentage of the bond\'s current market price.',['Return on a bond','Coupon ÷ market price × 100']),
+  T('7.1','Maturity date','The date on which the face value of a bond is repaid to the holder.',['Date face value is repaid','To the bondholder']),
+  T('7.2','Commercial bank','A bank that accepts deposits from, and makes loans to, households and firms.',['Accepts deposits','Makes loans','To households and firms']),
+  T('7.2','Investment bank','A bank that helps firms and governments raise finance through issuing shares and bonds, and advises on mergers and acquisitions.',['Helps firms / governments raise finance','Share and bond issues','Advises on mergers and acquisitions']),
+  T('7.2','Liquidity','The ease and speed with which an asset can be converted into cash without loss of value.',['Ease and speed of conversion into cash','Without loss of value']),
+  T('7.2','Liquid assets','Cash, or assets that can quickly be converted into cash.',['Cash','Or assets quickly convertible into cash']),
+  T('7.2','Profitability (banks)','A bank\'s ability to earn a return for its shareholders, mainly by lending at higher interest rates than it pays on deposits.',['Earning a return for shareholders','Lending rates above deposit rates']),
+  T('7.2','Security (banks)','The safety of a bank\'s assets: the extent to which loans and investments carry a low risk of default or loss.',['Safety of assets','Low risk of default / loss']),
+  T('7.2','Credit creation','The process by which commercial banks create new deposits, and so money, when they make loans.',['Banks create deposits / money','When they lend']),
+  T('7.3','Central bank','The bank responsible for a country\'s monetary policy and financial stability; in the UK, the Bank of England.',['Responsible for monetary policy','Responsible for financial stability']),
+  T('7.3','Lender of last resort','The role of the central bank in lending to banks that are short of liquidity and cannot borrow elsewhere.',['Central bank lends to banks','Short of liquidity','When no other source is available']),
+  T('7.3','Monetary policy','The use of interest rates, the money supply, credit and the exchange rate by the central bank to achieve macroeconomic objectives.',['Interest rates, money supply, credit, exchange rate','By the central bank','To achieve macro objectives']),
+  T('7.3','Monetary Policy Committee (MPC)','The committee of the Bank of England that sets Bank Rate to meet the government\'s inflation target.',['Bank of England committee','Sets Bank Rate','To meet the inflation target']),
+  T('7.3','Bank Rate','The interest rate set by the MPC and paid on commercial banks\' reserves held at the Bank of England.',['Set by the MPC','Paid on banks\' reserves at the BoE']),
+  T('7.3','Inflation target','The government\'s target for UK inflation: 2% on the CPI measure.',['2%','CPI']),
+  T('7.3','Monetary policy transmission mechanism','The channels through which a change in Bank Rate affects aggregate demand, output and inflation.',['Channels / process','Change in Bank Rate','Affects AD and inflation']),
+  T('7.3','Quantitative easing (QE)','When the central bank creates new money electronically to buy large quantities of financial assets, mainly government bonds.',['Central bank creates money','Large-scale purchase of assets / bonds']),
+  T('7.3','Quantitative tightening (QT)','When the central bank reduces its holdings of financial assets bought under QE, by selling them or not replacing them when they mature.',['Central bank reduces asset holdings','Selling bonds or letting them mature']),
+  T('7.3','Forward guidance','When the central bank communicates its likely future path of interest rates to influence expectations.',['Communication by central bank','About future interest rates','To influence expectations']),
+  T('7.4','Financial Policy Committee (FPC)','The Bank of England committee responsible for macroprudential regulation: identifying and reducing risks to the financial system as a whole.',['Bank of England committee','Macroprudential / the whole system','Reduces systemic risk']),
+  T('7.4','Prudential Regulation Authority (PRA)','The part of the Bank of England responsible for the microprudential regulation of individual banks, building societies and insurers.',['Part of the Bank of England','Microprudential / individual institutions']),
+  T('7.4','Financial Conduct Authority (FCA)','The independent regulator of the conduct of financial firms, protecting consumers and the integrity of financial markets.',['Independent regulator','Conduct of financial firms','Protects consumers / market integrity']),
+  T('7.4','Macroprudential regulation','Regulation that aims to ensure the stability of the financial system as a whole.',['Regulation','Stability of the whole financial system']),
+  T('7.4','Microprudential regulation','Regulation that aims to ensure the safety and soundness of individual financial institutions.',['Regulation','Safety of individual institutions']),
+  T('7.4','Liquidity ratio','The ratio of a bank\'s liquid assets to its customer deposits and other short-term liabilities.',['Liquid assets','To deposits / short-term liabilities']),
+  T('7.4','Capital ratio','The ratio of a bank\'s capital (share capital and retained profits) to its risk-weighted assets.',['Bank capital (shares + retained profit)','To risk-weighted assets']),
+  T('7.4','Moral hazard','When an economic agent takes on more risk because it does not bear the full cost of that risk.',['Takes on more risk','Does not bear the full cost']),
+  T('7.4','Systemic risk','The risk that the failure of one financial institution spreads to others and damages the whole financial system and the real economy.',['Failure of one institution spreads','Damages whole system / real economy']),
+  T('7.4','Bank run','When large numbers of depositors withdraw their money from a bank at the same time because they fear it will fail.',['Many depositors withdraw at once','Fear the bank will fail'])
+ ]},
+];
+const KEY='macro-gloss-aqa-v1';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const fromHash=()=>TOPICS.find(t=>'topic-'+t.code===location.hash.slice(1)&&t.live);
+let cur=fromHash()||TOPICS[0],order=cur.terms.map((_,i)=>i),filter='all';
+const $=id=>document.getElementById(id);
+const st=i=>store[cur.id+':'+i]||{txt:'',open:false,ticks:[]};
+const put=(i,o)=>{store[cur.id+':'+i]=o;save()};
+const status=i=>{const s=st(i),n=cur.terms[i][2].length;if(!s.open)return'todo';return s.ticks.length===n?'secure':'review'};
+
+function tabs(){document.documentElement.style.setProperty('--c',cur.col);requestAnimationFrame(()=>{const a=document.querySelector('.tab[aria-pressed=true]');if(a&&a.scrollIntoView&&innerWidth<=600)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+ $('tabs').innerHTML=TOPICS.map(t=>`<button class="tab" ${t.live?'':'disabled'} aria-pressed="${t===cur}" data-t="${t.id}"><i style="background:${t.col}"></i><span>${t.code}. ${t.name}<small>AQA ${t.spec} · ${t.live?t.terms.length+' terms':'Coming next'}</small></span></button>`).join('');
+}
+function jump(){$('jump').innerHTML=Object.entries(cur.groups).map(([g,n])=>`<a href="#g${g.replace(/\./g,'-')}">${g} ${n}</a>`).join('')}
+function totals(){
+ let got=0,all=0,c={secure:0,review:0,todo:0};
+ cur.terms.forEach((t,i)=>{all+=t[2].length;const s=st(i);if(s.open)got+=s.ticks.length;c[status(i)]++});
+ $('big').innerHTML=`${got}<span> / ${all} key points</span>`;
+ const n=cur.terms.length;
+ $('meter').innerHTML=`<i class="m-sec" style="width:${c.secure/n*100}%"></i><i class="m-rev" style="width:${c.review/n*100}%"></i>`;
+}
+function stateText(i){const s=status(i),n=cur.terms[i][2].length,g=st(i).ticks.length;return s==='todo'?'Not yet tried':s==='secure'?`Secure · ${g}/${n}`:`Review · ${g}/${n}`}
+function rowHTML(i,pos){
+ const [term,def,kps]=cur.terms[i],s=st(i),stt=status(i);
+ return `<li class="row ${stt}" data-i="${i}">
+  <div class="num">${String(pos+1).padStart(2,'0')}</div>
+  <div><h2 class="term">${term}</h2><div class="state">${cur.terms[i][3]} · ${stateText(i)}</div></div>
+  <div class="work">
+   <textarea id="ta-${i}" aria-label="Your definition of ${term}" placeholder="Write your definition…" ${s.open?'readonly':''}></textarea>
+   <div class="acts">${s.open
+     ?`<button class="btn ghost" data-a="retry">Try again</button>`
+     :`<button class="btn red" data-a="check">Check</button><span class="hint">Write first – then compare.</span>`}</div>
+   ${s.open?`<div class="model"><h3>Model definition</h3><p>${def}</p><h3>Tick the points your answer included</h3>
+    ${kps.map((k,j)=>`<label class="kp"><input type="checkbox" data-k="${j}" ${s.ticks.includes(j)?'checked':''}><span>${k}</span></label>`).join('')}
+    <div class="score ${s.ticks.length===kps.length?'':'gap'}">${s.ticks.length===kps.length?'All key points – secure.':`${kps.length-s.ticks.length} point${kps.length-s.ticks.length>1?'s':''} missing – on your review list.`}</div></div>`:''}
+  </div></li>`;
+}
+function list(){
+ const shown=order.filter(i=>filter==='all'||status(i)===filter);
+ let last='';const sorted=order.every((v,k)=>v===k);
+ $('list').innerHTML=shown.length?shown.map((i,p)=>{const g=cur.terms[i][3];let hd='';if(sorted&&g!==last){last=g;hd=`<li class="gh" id="g${g.replace(/\./g,'-')}"><span>${g}</span> ${cur.groups[g]}</li>`}return hd+rowHTML(i,p)}).join(''):`<li class="empty">Nothing here yet.</li>`;
+ shown.forEach(i=>{$('ta-'+i).value=st(i).txt});
+ totals();
+}
+function refresh(i){
+ const li=document.querySelector(`.row[data-i="${i}"]`);if(!li)return list();
+ const pos=[...li.parentNode.querySelectorAll('.row')].indexOf(li);
+ li.outerHTML=rowHTML(i,pos);$('ta-'+i).value=st(i).txt;totals();
+}
+function go(t){if(!t||!t.live)return;cur=t;order=cur.terms.map((_,i)=>i);filter='all';$('filter').value='all';tabs();jump();list();pn();try{history.replaceState(null,'','#topic-'+t.code)}catch(e){location.hash='topic-'+t.code}}
+function pn(){const k=TOPICS.indexOf(cur),p=TOPICS[k-1],n=TOPICS[k+1];$('pn').innerHTML=(p?`<button class="btn ghost" data-go="${p.id}">← ${p.code}. ${p.name}</button>`:'<span></span>')+(n?`<button class="btn" data-go="${n.id}">${n.code}. ${n.name} →</button>`:'')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||b.disabled)return;go(TOPICS.find(t=>t.id===b.dataset.t))});
+$('pn').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;go(TOPICS.find(t=>t.id===b.dataset.go));$('tabs').scrollIntoView()});
+window.addEventListener('hashchange',()=>{const t=fromHash();if(t&&t!==cur)go(t)});
+$('list').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const i=+e.target.closest('.row').dataset.i;const s=st(i);s.txt=e.target.value;put(i,s)});
+$('list').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.closest('.row').dataset.i;const s=st(i);
+ if(b.dataset.a==='check'){if(!s.txt.trim()){const h=b.nextElementSibling;h.textContent='Have a go first – even a partial answer.';h.style.color='var(--red)';$('ta-'+i).focus();return}s.open=true;s.ticks=[]}
+ else{s.open=false;s.ticks=[];s.txt=''}
+ put(i,s);refresh(i);if(b.dataset.a==='retry')$('ta-'+i).focus();
+});
+$('list').addEventListener('change',e=>{
+ if(!e.target.matches('input[data-k]'))return;const i=+e.target.closest('.row').dataset.i;const s=st(i);const k=+e.target.dataset.k;
+ s.ticks=e.target.checked?[...new Set([...s.ticks,k])]:s.ticks.filter(x=>x!==k);put(i,s);
+ const li=e.target.closest('.row'),n=cur.terms[i][2].length,stt=status(i);
+ li.className='row '+stt;li.querySelector('.state').textContent=cur.terms[i][3]+' · '+stateText(i);
+ const sc=li.querySelector('.score');sc.className='score '+(stt==='secure'?'':'gap');
+ sc.textContent=stt==='secure'?'All key points – secure.':`${n-s.ticks.length} point${n-s.ticks.length>1?'s':''} missing – on your review list.`;
+ totals();
+});
+$('filter').addEventListener('change',e=>{filter=e.target.value;list()});
+$('shuffle').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}list()});
+let armed=false;
+$('reset').addEventListener('click',e=>{
+ if(!armed){armed=true;e.target.textContent='Tap again to clear';e.target.style.borderColor='var(--red)';setTimeout(()=>{armed=false;e.target.textContent='Reset topic';e.target.style.borderColor=''},3000);return}
+ cur.terms.forEach((_,i)=>delete store[cur.id+':'+i]);save();armed=false;e.target.textContent='Reset topic';e.target.style.borderColor='';list();
+});
+
+const NK='macro-gloss-name',SK='macro-gloss-share';
+let shareOn=false;try{if(location.hash==='#share')localStorage.setItem(SK,'1');shareOn=localStorage.getItem(SK)==='1'}catch(e){shareOn=location.hash==='#share'}
+$('share').hidden=!shareOn;
+try{$('sname').value=localStorage.getItem(NK)||''}catch(e){}
+$('sname').addEventListener('input',e=>{try{localStorage.setItem(NK,e.target.value)}catch(_){}});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function results(){
+ const name=$('sname').value.trim(),date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ const rows=TOPICS.filter(t=>t.live).map(t=>{let tried=0,sec=0,got=0,all=0;const rev=[];
+  t.terms.forEach((x,i)=>{const s=store[t.id+':'+i];all+=x[2].length;if(s&&s.open){tried++;got+=s.ticks.length;if(s.ticks.length===x[2].length)sec++;else rev.push(x[0])}});
+  return {t,n:t.terms.length,tried,sec,got,all,rev}});
+ const G=rows.reduce((a,r)=>(a.got+=r.got,a.all+=r.all,a.sec+=r.sec,a.n+=r.n,a),{got:0,all:0,sec:0,n:0});
+ const pct=(a,b)=>b?Math.round(a/b*100)+'%':'0%';
+ let txt=`Macro glossary results – ${name}\n${date}\nOverall: ${G.sec}/${G.n} terms secure · ${G.got}/${G.all} key points (${pct(G.got,G.all)})\n\n`;
+ txt+=rows.map(r=>`${r.t.code}. ${r.t.name}: ${r.sec}/${r.n} secure, ${r.tried} tried, ${r.got}/${r.all} key points (${pct(r.got,r.all)})`+(r.rev.length?`\n   Review: ${r.rev.join(', ')}`:'')).join('\n');
+ const td='style="border:1px solid #bbb;padding:4px 8px"';
+ const html=`<p><b>Macro glossary results – ${esc(name)}</b><br>${esc(date)}<br>Overall: ${G.sec}/${G.n} terms secure · ${G.got}/${G.all} key points (${pct(G.got,G.all)})</p><table style="border-collapse:collapse"><tr><th ${td}>Topic</th><th ${td}>Terms secure</th><th ${td}>Tried</th><th ${td}>Key points</th><th ${td}>Review list</th></tr>`+
+  rows.map(r=>`<tr><td ${td}>${esc(r.t.code+'. '+r.t.name)}</td><td ${td}>${r.sec}/${r.n}</td><td ${td}>${r.tried}</td><td ${td}>${r.got}/${r.all} (${pct(r.got,r.all)})</td><td ${td}>${esc(r.rev.join(', '))}</td></tr>`).join('')+'</table>';
+ return {txt,html};
+}
+$('copy').addEventListener('click',async()=>{
+ const m=$('copymsg');
+ if(!$('sname').value.trim()){m.textContent='Add your name first.';$('sname').focus();return}
+ const {txt,html}=results();$('copyfall').hidden=true;
+ try{
+  if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})])}
+  else await navigator.clipboard.writeText(txt);
+  m.textContent='Copied – now paste it into your OneNote page.';
+ }catch(e){
+  try{await navigator.clipboard.writeText(txt);m.textContent='Copied – now paste it into your OneNote page.'}
+  catch(_){const f=$('copyfall');f.value=txt;f.hidden=false;f.focus();f.select();m.textContent='Select all of the text below and copy it (Ctrl+C / Cmd+C).'}
+ }
+});
+tabs();jump();list();pn();
+}
+</script>
+</body>
+</html>

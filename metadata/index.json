@@ -1,7 +1,23 @@
 {
-  "generated": "2026-12-03T12:16:20+00:00",
-  "count": 6,
+  "generated": "2026-12-04T22:30:08Z",
+  "count": 7,
   "interactives": [
+    {
+      "id": "macro-glossary-aqa-copy",
+      "title": "Macro Glossary (AQA) (Copy)",
+      "subject": "Economics",
+      "topic": "Revision",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [],
+      "author": "Katharina Sennitt",
+      "dateAdded": "2026-12-04",
+      "introduction": "A revision tool for learning key terms from Macro material.",
+      "instructions": "",
+      "entry": "interactives/Econ_KS5_Macro Glossary (AQA).html",
+      "preview": ""
+    },
     {
       "id": "balancing-equations",
       "title": "Balancing Chemical Equations",
