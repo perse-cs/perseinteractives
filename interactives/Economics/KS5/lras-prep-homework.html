@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRAS Prep Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm, exam-paper feel with clear working parts
+   IDEA an answer booklet: parts A to D, a live diagram to work on, a hand-in slip at the end
+   PICTURE the AD/AS diagram students drag, drawn large in Part C
+   COLOUR deep green ground up top, white paper, lime-white highlights, coral for wrong
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT one calm column of parts, the diagram full width; a sticky hand-in bar at the foot */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#0d1f1b,#e6efeb);--soft:light-dark(#4b5f59,#a9bbb4);--green:#00463c;--lime:#e6f5c8;--coral:light-dark(#d9452f,#ff7f6b);--ok:light-dark(#16794f,#6fd6a3);--panel:light-dark(#f2f7f4,#15231f);--line:light-dark(#d3dfd9,#2b3c36);--acc:light-dark(#00463c,#bfe89a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header{background:var(--green);color:#fff}
+header h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+header p{color:#d6eadf;max-width:62ch;margin:10px 0 0}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:22px 0}
+.vid{background:#0b5a4d;border-radius:10px;padding:14px 16px;color:#fff;border:1px solid #1d7466;display:flex;flex-direction:column;gap:10px}
+.vid a{color:#fff;text-decoration:none;display:block;border-radius:6px}
+.vid a:hover b{text-decoration:underline}
+.vid a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.vid b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px}
+.vid span{font-size:14px;color:#cfe6dc}
+.seen{display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;min-height:44px;padding:0 12px;border-radius:8px;background:#00392f;cursor:pointer;margin-top:auto}
+.seen input{width:20px;height:20px;accent-color:#bfe89a;flex:none}
+.lead{font-size:18px;color:#fff!important}
+.sub{font-size:22px;margin-top:26px}
+.steps{list-style:none;padding:0;margin:20px 0 22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.steps li{background:#0b5a4d;border:2px solid #1d7466;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;color:#cfe6dc;font-size:14px;line-height:1.35}
+.steps li b{color:#fff;font-size:16px;font-family:"Inter Tight",sans-serif}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#00392f;color:#fff;font:700 16px "Inter Tight",sans-serif;margin-bottom:4px}
+.steps li.now{background:var(--lime);border-color:#fff;color:#0d1f1b;box-shadow:0 0 0 3px #bfe89a}
+.steps li.now b{color:#0d1f1b}
+.steps li.now .n{background:var(--green)}
+.steps li.ok{opacity:.75}
+.steps li.ok .n{background:#bfe89a;color:var(--green)}
+.steps li.ok .n::after{content:"✓"}
+.steps li.ok .n{font-size:0}
+.steps li.ok .n::after{font-size:16px}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px}.steps li span:last-child{flex-basis:100%;padding-left:40px}.steps .n{margin:0}}
+.next{font-weight:600}
+.next em{font-style:normal;color:var(--acc)}
+.hand{background:var(--panel)}
+.hand ol{margin:14px 0;padding-left:0;list-style:none;counter-reset:h;display:grid;gap:10px}
+.hand ol li{counter-increment:h;display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.hand ol li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 15px "Inter Tight",sans-serif}
+.big{font-size:17px;min-height:52px;padding:12px 22px}
+.locked{padding:14px 16px;border-radius:10px;border:2px dashed var(--line);color:var(--soft);margin:12px 0}
+.hand.ready .locked{display:none}
+.hand:not(.ready) .hbtns{display:none}
+kbd{font:600 14px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel)}
+.who{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.who label{font-size:14px;color:#d6eadf;display:grid;gap:4px;flex:1 1 220px}
+input[type=text],textarea{font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+header input[type=text]{border-color:#1d7466}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rules{font-size:14px;color:#d6eadf;margin-top:14px;padding:10px 14px;border-left:3px solid var(--lime);background:#00392f}
+section{border-top:1px solid var(--line)}
+section h2{font-size:clamp(24px,3.2vw,32px)}
+.intro{color:var(--soft);margin:6px 0 18px;max-width:64ch}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.qt{font-weight:600;margin:0 0 10px}
+.noc{user-select:none;-webkit-user-select:none}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;min-height:44px}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--green);flex:none}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--bg))}
+.fb{margin:10px 0 0;font-size:15px;display:none}
+.done .fb{display:block}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{font:600 15px Inter,sans-serif;padding:10px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.chip.right{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.fig{position:relative;height:clamp(300px,52vw,430px);background:var(--bg);border:1px solid var(--line);border-radius:10px;touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.meta{font-size:13px;color:var(--soft);margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.flag{color:var(--coral);font-weight:600}
+.check{display:none;margin-top:12px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--lime) 55%,var(--bg));color:#0d1f1b}
+:root[data-theme=dark] .check{background:#22362c;color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .check{background:#22362c;color:var(--ink)}}
+.done .check{display:block}
+.check label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:15px}
+.check input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--green)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(5vw,16px);z-index:5}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.score{font-weight:600}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:6}
+.toast.on{opacity:1}
+svg text{font:13px Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.howto{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:600px){.q{padding:14px}.bar .wrap{justify-content:stretch}.bar .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Long run aggregate supply: prep homework</h1>
+  <p class="lead">Follow these five steps in order. The highlighted step is the one you're on.</p>
+  <ol class="steps" id="steps">
+    <li data-st="1"><span class="n">1</span><b>Watch both videos</b><span>Tick each one when you've watched it.</span></li>
+    <li data-st="2"><span class="n">2</span><b>Answer Parts A to D</b><span>Scroll down. Answer every question in your own words.</span></li>
+    <li data-st="3"><span class="n">3</span><b>Press Submit and check</b><span>In the bar at the bottom. Your answers lock and you see your marks.</span></li>
+    <li data-st="4"><span class="n">4</span><b>Tick your self-check boxes</b><span>Green boxes appear under your written answers.</span></li>
+    <li data-st="5"><span class="n">5</span><b>Hand in on OneNote</b><span>Press Copy to OneNote, then paste on your homework page.</span></li>
+  </ol>
+  <div class="who">
+    <label for="nm">Your name<input type="text" id="nm" autocomplete="name"></label>
+    <label for="cl">Class<input type="text" id="cl"></label>
+  </div>
+  <h2 class="sub">Step 1: Watch both videos</h2>
+  <div class="vids">
+    <div class="vid"><a href="https://www.youtube.com/results?search_query=EconplusDal+Y1+10+Aggregate+Supply+SRAS+LRAS+Classical+Keynes" target="_blank" rel="noopener"><b>Video 1: EconplusDal ↗</b><span>Y1 10) Aggregate Supply: SRAS and LRAS (Classical and Keynes), about 14 min</span></a><label class="seen"><input type="checkbox" id="v1"> I've watched this</label></div>
+    <div class="vid"><a href="https://tutor2u.net/economics/reference/long-run-aggregate-supply-1" target="_blank" rel="noopener"><b>Video 2: tutor2u ↗</b><span>Long Run Aggregate Supply: factors that affect supply-side potential, about 10 min</span></a><label class="seen"><input type="checkbox" id="v2"> I've watched this</label></div>
+  </div>
+  <div class="rules"><b>Before you start:</b> you can't copy the questions. The page records how long you spend typing each answer, and any pasted text shows up in red when you hand in. Write in your own words: we'll retest these in class.</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Step 2 Part A: Quick check</h2>
+  <p class="intro">Choose one answer for each question. You'll see your marks after you submit.</p>
+  <div id="partA"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Step 2 Part B: Which curve shifts?</h2>
+  <p class="intro">For each event, choose the curve that is <b>most directly</b> affected and the direction. Then give a one-line reason.</p>
+  <div id="partB"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Step 2 Part C: Work the diagram</h2>
+  <div class="q" id="cq"><p class="qt noc" id="cScen"></p>
+    <p class="howto">Drag LRAS or SRAS sideways (or use the buttons) to show the effect. AD stays fixed. The faint dashed lines show where the curves started.</p>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="AD/AS diagram with draggable LRAS and SRAS curves"></svg></div>
+    <div class="ctrl">
+      <button class="btn" data-mv="l,-3">LRAS left</button><button class="btn" data-mv="l,3">LRAS right</button>
+      <button class="btn" data-mv="s,-3">SRAS left</button><button class="btn" data-mv="s,3">SRAS right</button>
+      <button class="btn" id="rst">Reset</button>
+    </div>
+    <p class="qt noc">Explain what happens to the price level and real national output, and why.</p>
+    <textarea id="w_c" rows="4" data-w></textarea>
+    <div class="meta" id="m_w_c"></div>
+    <p class="fb" id="cFb"></p>
+    <div class="check" id="k_w_c"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Step 2 Part D: Explain it</h2>
+  <p class="intro">Aim for three to five sentences each. Use the terms from the videos.</p>
+  <div id="partD"></div>
+</div></section>
+
+<section class="band" id="s34"><div class="wrap">
+  <h2>Step 3: Submit and check</h2>
+  <p class="intro" id="s3txt">When you've answered every question in Parts A to D, press the button. Your answers will lock, so check them first.</p>
+  <button class="btn main big" id="sub2">Submit and check</button>
+  <h2 style="margin-top:34px">Step 4: Tick your self-check boxes</h2>
+  <p class="intro" id="s4txt">After you submit, green self-check boxes appear under your Part C and Part D answers. Tick each point you actually included. Be honest: your teacher will check.</p>
+  <div class="ctrl" id="jump"></div>
+</div></section>
+
+<section class="band hand" id="hand"><div class="wrap">
+  <h2>Step 5: Hand in on OneNote</h2>
+  <p class="intro" id="handIntro">This unlocks after you press <b>Submit and check</b> and tick your self-check boxes.</p>
+  <div class="locked">Locked until you submit.</div>
+  <ol>
+    <li><span>Press <b>Copy to OneNote</b> below. You'll see a message saying it's copied.</span></li>
+    <li><span>Open <b>OneNote</b> and go to your Class Notebook, then your <b>Homework</b> section and the <b>LRAS prep</b> page.</span></li>
+    <li><span>Click on the page where you want your work, then press <kbd>Ctrl</kbd> + <kbd>V</kbd> (on a Mac, <kbd>Cmd</kbd> + <kbd>V</kbd>).</span></li>
+    <li><span>Check your diagram appeared. If it didn't, press <b>Copy diagram image</b> and paste again.</span></li>
+  </ol>
+  <div class="hbtns" style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn main big" id="cp">Copy to OneNote</button>
+    <button class="btn big" id="cpi">Copy diagram image</button>
+  </div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <span class="next" id="next"></span>
+  <span style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <span class="score" id="score"></span>
+    <button class="btn main" id="sub">Submit and check</button>
+  </span>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='lras-prep-v4';
+if(location.hash==='#reset'){try{localStorage.removeItem(KEY)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+let S=store.get(KEY)||{};
+if(!S.seed){S.seed=Math.floor(Math.random()*2147483646)+1}
+let seed=S.seed;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const MCQ=[
+ {q:'In macroeconomics, the long run is a period in which…',o:['all factors of production are variable','at least one factor of production is fixed','the price level cannot change','more than one year has passed'],e:'In the long run every factor, including capital, can be changed.'},
+ {q:'Why is the classical LRAS curve vertical?',o:['Long-run output depends on the quantity and quality of factors of production, not the price level','Firms are not allowed to raise prices in the long run','Aggregate demand never changes in the long run','Wages are sticky in the long run'],e:'A higher price level does not create more labour, capital or technology, so potential output is unchanged.'},
+ {q:'Which of these would shift the LRAS curve to the right?',o:['An improvement in the technology firms use','A fall in the world price of oil','A rise in consumer confidence','A depreciation of the pound'],e:'Technology raises productive capacity. Oil prices affect costs (SRAS); confidence affects AD.'},
+ {q:'On the Keynesian AS curve, the horizontal section shows…',o:['lots of spare capacity, so output can rise without the price level rising','the economy at full capacity','rapidly rising prices','the economy in long-run equilibrium at Yfe'],e:'With mass unemployment, firms can expand using idle resources without bidding up costs.'},
+ {q:'A fall in the cost of imported raw materials would most directly…',o:['shift SRAS to the right','shift LRAS to the right','shift AD to the right','cause a movement along LRAS'],e:'Lower costs of production shift SRAS; they do not change the economy’s capacity.'},
+ {q:'The position of the LRAS curve represents…',o:['the economy’s productive potential (Yfe)','actual real output this year','the equilibrium price level','total planned spending in the economy'],e:'LRAS sits at the maximum sustainable output when all factors are fully used.'},
+ {q:'On the Keynesian AS curve, the vertical section shows…',o:['full capacity: extra AD only raises the price level','mass unemployment','falling prices','the short run only'],e:'At full employment no more output can be produced, so extra demand is inflationary.'},
+ {q:'Which is an improvement in the QUALITY of a factor of production?',o:['Better education and training of the workforce','A rise in the size of the population','A fall in wage rates','A rise in interest rates'],e:'Training raises the productivity of each worker. Population growth is a change in quantity.'}
+];
+const CH=['SRAS left','SRAS right','LRAS left','LRAS right','AD left','AD right'];
+const SCN=[
+ {s:'A large rise in global oil prices',a:'SRAS left',e:'Higher energy costs raise firms’ costs of production.'},
+ {s:'New AI software raises productivity across UK firms',a:'LRAS right',e:'Better technology raises the economy’s productive capacity.'},
+ {s:'Net emigration of skilled workers from the UK',a:'LRAS left',e:'A fall in the quantity and quality of labour lowers capacity.'},
+ {s:'A rise in employers’ National Insurance contributions',a:'SRAS left',e:'A tax on employing workers raises labour costs.'},
+ {s:'A long-term government programme of apprenticeships',a:'LRAS right',e:'Over time it improves the quality of labour (with a time lag).'},
+ {s:'A fall in the price of imported raw materials',a:'SRAS right',e:'Lower input costs reduce firms’ costs of production.'},
+ {s:'Repeated flooding destroys factories and transport links',a:'LRAS left',e:'Capital is destroyed, so capacity falls.'},
+ {s:'Cutting red tape for business start-ups',a:'LRAS right',e:'Better organisation and more enterprise raise capacity.'},
+ {s:'A cut in business rates paid to local councils',a:'SRAS right',e:'Lower costs for firms (it may also encourage investment).'},
+ {s:'A sharp rise in consumer confidence',a:'AD right',e:'Trap! This raises consumption, a component of AD, not AS.'}
+];
+const DIA=[
+ {s:'A wave of investment in automation and AI raises productivity across UK firms.',d:1,k:['LRAS shifts right (and SRAS with it)','Productive capacity / Yfe increases','Real output rises','Price level falls or inflation pressure eases','Reason: technology raises productivity (quality of capital)']},
+ {s:'Large numbers of skilled workers emigrate from the UK.',d:-1,k:['LRAS shifts left (and SRAS with it)','Productive capacity / Yfe falls','Real output falls','Price level rises','Reason: lower quantity and quality of labour']},
+ {s:'Inward foreign direct investment builds several large new factories in the UK.',d:1,k:['LRAS shifts right (and SRAS with it)','Productive capacity / Yfe increases','Real output rises','Price level falls or inflation pressure eases','Reason: more capital stock (quantity of capital)']},
+ {s:'Repeated flooding permanently damages UK transport links and factories.',d:-1,k:['LRAS shifts left (and SRAS with it)','Productive capacity / Yfe falls','Real output falls','Price level rises','Reason: capital destroyed and organisation disrupted']}
+];
+const WR=[
+ {id:'w1',q:'Explain why the classical LRAS curve is vertical.',k:['Long-run output depends on the quantity, quality and organisation of the factors of production','A change in the price level does not change productive capacity','In the long run, wages and prices are flexible, so the economy returns to Yfe','Used the term productive potential or full capacity']},
+ {id:'w2',q:'How does the Keynesian view of LRAS differ from the classical view? Refer to the shape of the curve.',k:['Keynesian curve is a reverse L: horizontal, then upward sloping, then vertical','With spare capacity, more AD raises output without raising prices','Wages and prices can be sticky, so the economy may stay below Yfe for a long time','Only vertical at full capacity, where it matches the classical view']},
+ {id:'w3',q:'Can an economy produce beyond its LRAS in the short run? Explain why this cannot last.',k:['Yes, temporarily, for example through overtime or running machines harder','This is a positive output gap','It is unsustainable: costs and wages rise, causing inflation','Rising costs shift SRAS left, so output returns to Yfe']}
+];
+
+/* fixed order: easiest first, following the videos (Video 1: long run, LRAS, classical vs Keynesian, SRAS vs LRAS; Video 2: shifting LRAS) */
+const ORDER=[0,1,3,4,7];
+const mOrder=S.mOrder||(S.mOrder=ORDER.map(i=>({i,o:shuffle([0,1,2,3])})));
+const bPick=S.bPick||(S.bPick=shuffle(SCN.map((_,i)=>i)).slice(0,4));
+const dPick=S.dPick??(S.dPick=Math.floor(rnd()*DIA.length));
+S.a=S.a||{};S.b=S.b||{};S.w=S.w||{};S.t=S.t||{};S.k=S.k||{};S.pos=S.pos||{l:52.5,s:0};
+const save=()=>store.set(KEY,S);
+save();
+
+$('#partA').innerHTML=mOrder.map((m,n)=>`<div class="q" id="qa${n}"><p class="qt noc">${n+1}. ${esc(MCQ[m.i].q)}</p><div class="opts">${m.o.map(oi=>`<label class="opt noc" data-o="${oi}"><input type="radio" name="a${n}" value="${oi}"><span>${esc(cap(MCQ[m.i].o[oi]))}</span></label>`).join('')}</div><p class="fb" id="fa${n}"></p></div>`).join('');
+$('#partB').innerHTML=bPick.map((si,n)=>`<div class="q" id="qb${n}"><p class="qt noc">${n+1}. ${esc(SCN[si].s)}</p><div class="chips">${CH.map(c=>`<button class="chip" type="button" data-b="${n}" data-c="${c}" aria-pressed="false">${c}</button>`).join('')}</div><textarea id="w_b${n}" rows="2" data-w placeholder="Reason"></textarea><div class="meta" id="m_w_b${n}"></div><p class="fb" id="fb${n}"></p></div>`).join('');
+$('#partD').innerHTML=WR.map((w,n)=>`<div class="q" id="qd${n}"><p class="qt noc">${n+1}. ${esc(w.q)}</p><textarea id="w_${w.id}" rows="5" data-w></textarea><div class="meta" id="m_w_${w.id}"></div><div class="check" id="k_w_${w.id}"></div></div>`).join('');
+$('#cScen').textContent='Scenario: '+DIA[dPick].s;
+
+const kHtml=(id,list)=>`<b>Self-check: tick each point you included</b>${list.map((t,j)=>`<label><input type="checkbox" data-k="${id}" data-j="${j}"><span>${esc(t)}</span></label>`).join('')}`;
+$('#k_w_c').innerHTML=kHtml('w_c',DIA[dPick].k);
+WR.forEach(w=>{$('#k_w_'+w.id).innerHTML=kHtml('w_'+w.id,w.k)});
+
+/* restore */
+$('#nm').value=S.nm||'';$('#cl').value=S.cl||'';
+$('#nm').oninput=e=>{S.nm=e.target.value;save()};$('#cl').oninput=e=>{S.cl=e.target.value;save()};
+mOrder.forEach((m,n)=>{if(S.a[n]!=null){const r=document.querySelector(`input[name=a${n}][value="${S.a[n]}"]`);if(r)r.checked=true}});
+document.querySelectorAll('#partA input').forEach(r=>r.onchange=e=>{S.a[e.target.name.slice(1)]=+e.target.value;save()});
+const paintChips=()=>document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',S.b[c.dataset.b]===c.dataset.c));
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(S.done)return;S.b[c.dataset.b]=c.dataset.c;paintChips();save()});
+paintChips();
+
+/* typed-answer tracking */
+const T=id=>S.t[id]||(S.t[id]={ms:0,keys:0,paste:0});
+let focusAt={};
+const meta=id=>{const t=T(id),v=($('#'+id).value||'').trim();const words=v?v.split(/\s+/).length:0;$('#m_'+id).innerHTML=`<span>${words} words</span><span>${Math.round(t.ms/60000*10)/10} min writing</span>${t.paste?`<span class="flag">Pasted text: ${t.paste} chars</span>`:''}`};
+document.querySelectorAll('[data-w]').forEach(ta=>{
+  const id=ta.id;ta.value=S.w[id]||'';meta(id);
+  ta.addEventListener('focus',()=>{focusAt[id]=Date.now()});
+  ta.addEventListener('blur',()=>{if(focusAt[id]){T(id).ms+=Date.now()-focusAt[id];focusAt[id]=0;meta(id);save()}});
+  ta.addEventListener('keydown',()=>{T(id).keys++});
+  ta.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData)?.getData('text')||'';T(id).paste+=t.length;setTimeout(()=>{meta(id);save()},0)});
+  ta.addEventListener('input',()=>{S.w[id]=ta.value;meta(id);save()});
+});
+
+/* block copying question text */
+let exporting=false;
+document.addEventListener('copy',e=>{if(exporting)return;const sel=document.getSelection();const n=sel&&sel.anchorNode;const el=n&&(n.nodeType===1?n:n.parentElement);if(el&&el.closest('.noc')){e.preventDefault();toast('Question text can’t be copied')}});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.noc'))e.preventDefault()});
+
+/* diagram */
+const svg=$('#svg'),fig=$('#fig');
+const L0=52.5,M={l:46,r:18,t:16,b:38};
+let W=0,H=0,drag=null;
+const X=v=>M.l+(W-M.l-M.r)*v/100, Y=v=>H-M.b-(H-M.t-M.b)*v/100;
+const xv=px=>(px-M.l)/(W-M.l-M.r)*100;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function geom(pos){const sx=pos.s;const ex=(105+sx)/2;return{ex,ey:105-ex}}
+function svgMarkup(w,h,pos,fixed){
+  const c=fixed?{ink:'#0d1f1b',soft:'#6b7d77',ad:'#2a6fdb',sr:'#d9452f',lr:'#00463c',bg:'#ffffff'}:{ink:'var(--ink)',soft:'var(--soft)',ad:'light-dark(#2a6fdb,#7fb0ff)',sr:'var(--coral)',lr:'var(--acc)',bg:'var(--bg)'};
+  const ow=W,oh=H;W=w;H=h;
+  const g=geom(pos),g0=geom({s:0});
+  const ts=`font:13px Inter,sans-serif;paint-order:stroke;stroke:${c.bg};stroke-width:4px`;
+  const line=(x1,y1,x2,y2,col,wd,da)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col}" stroke-width="${wd}" ${da?`stroke-dasharray="${da}"`:''} stroke-linecap="round"/>`;
+  const txt=(x,y,t,col,anc='start',wt=600)=>`<text x="${x}" y="${y}" fill="${col}" text-anchor="${anc}" font-weight="${wt}" style="${ts}">${t}</text>`;
+  let o=fixed?`<rect width="${w}" height="${h}" fill="${c.bg}"/>`:'';
+  o+=`<line x1="${M.l}" y1="${M.t-6}" x2="${M.l}" y2="${H-M.b}" stroke="${c.ink}" stroke-width="1.5"/><line x1="${M.l}" y1="${H-M.b}" x2="${W-M.r+6}" y2="${H-M.b}" stroke="${c.ink}" stroke-width="1.5"/>`;
+  o+=`<text transform="translate(16 ${(M.t+H-M.b)/2}) rotate(-90)" fill="${c.soft}" text-anchor="middle" style="${ts}">Price level</text>`;
+  o+=txt((M.l+W-M.r)/2,H-8,'Real national output',c.soft,'middle',400);
+  const moved=Math.abs(pos.l-L0)>.5||Math.abs(pos.s)>.5;
+  if(Math.abs(pos.l-L0)>.5)o+=line(L0,4,L0,96,c.lr,1.5,'5 5')+txt(X(L0),Y(98),'LRAS₁',c.soft,'middle',400);
+  if(Math.abs(pos.s)>.5)o+=line(15,15,85,85,c.sr,1.5,'5 5');
+  o+=line(20,85,90,15,c.ad,3)+txt(X(90)+4,Y(15)+4,'AD',c.ad);
+  const s1=clamp(15+pos.s,0,100),s2=clamp(85+pos.s,0,100);
+  o+=line(s1,s1-pos.s,s2,s2-pos.s,c.sr,3)+txt(X(s2)+4,Y(s2-pos.s)+4,moved&&Math.abs(pos.s)>.5?'SRAS₂':'SRAS',c.sr);
+  o+=line(pos.l,4,pos.l,96,c.lr,3)+txt(X(pos.l),Y(98),Math.abs(pos.l-L0)>.5?'LRAS₂':'LRAS',c.lr,'middle');
+  o+=line(0,g.ey,g.ex,g.ey,c.soft,1,'3 4')+line(g.ex,0,g.ex,g.ey,c.soft,1,'3 4');
+  o+=`<circle cx="${X(g.ex)}" cy="${Y(g.ey)}" r="5" fill="${c.ink}"/>`;
+  o+=txt(M.l-6,Y(g.ey)+4,moved?'P₂':'P₁',c.ink,'end')+txt(X(g.ex),H-M.b+16,moved?'Y₂':'Y₁',c.ink,'middle');
+  if(Math.abs(pos.l-L0)>.5)o+=txt(X(pos.l)+(pos.l>g.ex?4:-4),H-M.b-6,'Yfe₂',c.lr,pos.l>g.ex?'start':'end',400);
+  if(!fixed){o+=`<line data-h="l" x1="${X(pos.l)}" y1="${Y(4)}" x2="${X(pos.l)}" y2="${Y(96)}" stroke="transparent" stroke-width="30" style="cursor:ew-resize"/><line data-h="s" x1="${X(s1)}" y1="${Y(s1-pos.s)}" x2="${X(s2)}" y2="${Y(s2-pos.s)}" stroke="transparent" stroke-width="30" style="cursor:ew-resize"/>`}
+  if(fixed){W=ow;H=oh}
+  return o;
+}
+const draw=()=>{W=fig.clientWidth;H=fig.clientHeight;svg.innerHTML=svgMarkup(W,H,S.pos,false)};
+const fro=new ResizeObserver(draw);fro.observe(fig);
+svg.addEventListener('pointerdown',e=>{if(S.done)return;const h=e.target.dataset&&e.target.dataset.h;if(!h)return;drag={h,x:e.clientX,start:h==='l'?S.pos.l:S.pos.s};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const dv=(e.clientX-drag.x)/(W-M.l-M.r)*100;if(drag.h==='l')S.pos.l=clamp(drag.start+dv,25,85);else S.pos.s=clamp(drag.start+dv,-30,30);draw()});
+const endDrag=()=>{if(drag){drag=null;save()}};
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(S.done)return;const[k,d]=b.dataset.mv.split(',');if(k==='l')S.pos.l=clamp(S.pos.l+ +d,25,85);else S.pos.s=clamp(S.pos.s+ +d,-30,30);draw();save()});
+$('#rst').onclick=()=>{if(S.done)return;S.pos={l:L0,s:0};draw();save()};
+
+
+/* steps */
+['v1','v2'].forEach(v=>{const c=$('#'+v);c.checked=!!S[v];c.onchange=()=>{S[v]=c.checked;save();steps()}});
+function answered(){const a=mOrder.filter((_,n)=>S.a[n]==null).length,b=bPick.filter((_,n)=>!S.b[n]).length;const w=document.querySelectorAll('[data-w]');let wb=0;w.forEach(t=>{if(!(S.w[t.id]||'').trim())wb++});return a+b+wb}
+function steps(){
+  let cur=1;
+  if(S.v1&&S.v2)cur=2;
+  if(cur===2&&answered()===0)cur=3;
+  if(S.done)cur=S.ticked?5:4;
+  document.querySelectorAll('#steps li').forEach(li=>{const n=+li.dataset.st;li.classList.toggle('now',n===cur&&!S.copied);li.classList.toggle('ok',!!(n<cur||(S.copied&&n<=5)))});
+  const left=answered();
+  const msg={1:'Next: <em>Step 1</em> – watch both videos and tick them',2:`Next: <em>Step 2</em> – answer the questions (${left} left)`,3:'Next: <em>Step 3</em> – press Submit and check',4:'Next: <em>Step 4</em> – tick your self-check boxes',5:S.copied?'Done. Now paste into OneNote if you haven\u2019t yet':'Next: <em>Step 5</em> – scroll down and press Copy to OneNote'};
+  $('#next').innerHTML=msg[cur];
+}
+document.addEventListener('input',()=>steps());document.addEventListener('click',()=>setTimeout(steps,0));
+steps();
+
+/* marking */
+function mark(){
+  let a=0,b=0;
+  mOrder.forEach((m,n)=>{const ok=S.a[n]===0;if(ok)a++;const q=$('#qa'+n);q.classList.add('done');q.querySelectorAll('.opt').forEach(o=>{const oi=+o.dataset.o;if(oi===0)o.classList.add('right');else if(oi===S.a[n])o.classList.add('wrong')});const f=$('#fa'+n);f.className='fb '+(ok?'good':'bad');f.textContent=(ok?'Correct. ':'Not quite. ')+MCQ[m.i].e});
+  bPick.forEach((si,n)=>{const sc=SCN[si],ok=S.b[n]===sc.a;if(ok)b++;$('#qb'+n).classList.add('done');document.querySelectorAll(`.chip[data-b="${n}"]`).forEach(c=>{if(c.dataset.c===sc.a)c.classList.add('right')});const f=$('#fb'+n);f.className='fb '+(ok?'good':'bad');f.textContent=(ok?'Correct. ':`Answer: ${sc.a}. `)+sc.e});
+  const D=DIA[dPick],dl=S.pos.l-L0,cOk=Math.sign(dl)===D.d&&Math.abs(dl)>=4;
+  $('#cq').classList.add('done');const cf=$('#cFb');cf.className='fb '+(cOk?'good':'bad');cf.textContent=cOk?'Correct direction for LRAS. Check your explanation against the self-check points below.':`Look again: LRAS should shift ${D.d>0?'right':'left'}, because the event changes the economy’s productive capacity.`;
+  document.querySelectorAll('.q').forEach(q=>q.classList.add('done'));
+  return{a,b,c:cOk?1:0};
+}
+function lock(){
+  document.querySelectorAll('input[type=radio],textarea,[data-mv],#rst').forEach(el=>el.disabled=true);
+  $('#sub').disabled=true;
+  const r=S.res;$('#score').textContent=`A ${r.a}/${mOrder.length} · B ${r.b}/4 · Diagram ${r.c?'✓':'✗'}`;
+  $('#sub').style.display='none';$('#sub2').style.display='none';
+  $('#s3txt').textContent='Submitted. Your marks are shown under each question in Parts A to C.';
+  $('#s4txt').textContent='Use these buttons to jump to each set of self-check boxes. Tick each point you actually included.';
+  jump();
+  $('#hand').classList.add('ready');
+  $('#handIntro').innerHTML='Your work is marked. Make sure you\u2019ve ticked your self-check boxes, then follow these steps.';
+  steps();
+}
+document.addEventListener('change',e=>{if(e.target.dataset.k){S.k[e.target.dataset.k+':'+e.target.dataset.j]=e.target.checked;S.ticked=true;save();steps()}});
+const restoreChecks=()=>document.querySelectorAll('[data-k]').forEach(c=>c.checked=!!S.k[c.dataset.k+':'+c.dataset.j]);
+
+let confirmArm=false;
+const doSubmit=()=>{
+  if(!S.nm||!S.nm.trim()){toast('Add your name at the top first');$('#nm').focus();return}
+  const blank=mOrder.filter((_,n)=>S.a[n]==null).length+bPick.filter((_,n)=>!S.b[n]).length;
+  if(blank&&!confirmArm){confirmArm=true;toast(`${blank} unanswered. Press Submit again to hand in anyway.`);setTimeout(()=>confirmArm=false,5000);return}
+  document.activeElement&&document.activeElement.blur();
+  S.done=true;S.doneAt=new Date().toISOString();S.res=mark();save();lock();restoreChecks();
+  toast('Submitted! Step 4: tick the green self-check boxes under your written answers.');setTimeout(()=>$('#k_w_c').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}),300);
+};
+$('#sub').onclick=doSubmit;$('#sub2').onclick=doSubmit;
+function jump(){const ids=[['w_c','Part C'],...WR.map((w,n)=>['w_'+w.id,'Part D, Q'+(n+1)])];const box=$('#jump');box.innerHTML=ids.map(([id,l])=>{const tot=document.querySelectorAll(`[data-k="${id}"]`).length,t=document.querySelectorAll(`[data-k="${id}"]:checked`).length;return `<button class="btn" data-go="${id}">${l}: ${t}/${tot} ticked</button>`}).join('');box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$('#k_'+b.dataset.go).scrollIntoView({block:'center'}))}
+document.addEventListener('change',e=>{if(e.target.dataset.k&&S.done)jump()});
+if(S.done){S.res=mark();lock();restoreChecks();jump()}
+
+/* export */
+function pngData(){return new Promise(res=>{const w=640,h=420;const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${svgMarkup(w,h,S.pos,true)}</svg>`;const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const x=cv.getContext('2d');x.scale(2,2);x.drawImage(img,0,0);res(cv)};img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
+const fmtT=id=>{const t=T(id);return `${Math.round(t.ms/6000)/10} min writing, ${t.keys} keystrokes${t.paste?` — <b style="color:#d9452f">PASTED ${t.paste} chars</b>`:''}`};
+const ticks=(id,list)=>list.map((t,j)=>`${S.k[id+':'+j]?'☑':'☐'} ${esc(t)}`).join('<br>');
+function buildHtml(png){
+  const r=S.res||{a:'–',b:'–',c:0};
+  let h=`<h2>LRAS prep homework</h2><p><b>${esc(S.nm||'')}</b> ${S.cl?'· '+esc(S.cl):''} · ${S.doneAt?new Date(S.doneAt).toLocaleString('en-GB'):'not submitted'}<br>Score: Part A ${r.a}/${mOrder.length} · Part B ${r.b}/4 · Diagram ${r.c?'correct':'incorrect'}</p>`;
+  h+=`<h3>Part A: Quick check</h3><ol>${mOrder.map((m,n)=>`<li>${esc(MCQ[m.i].q)}<br>Answer: ${S.a[n]!=null?esc(cap(MCQ[m.i].o[S.a[n]])):'(blank)'} ${S.a[n]===0?'✔':'✘'}</li>`).join('')}</ol>`;
+  h+=`<h3>Part B: Which curve shifts?</h3><ol>${bPick.map((si,n)=>`<li>${esc(SCN[si].s)}<br>Chose: ${esc(S.b[n]||'(blank)')} ${S.b[n]===SCN[si].a?'✔':'✘ (answer: '+esc(SCN[si].a)+')'}<br>Reason: ${esc(S.w['w_b'+n]||'')}<br><small>${fmtT('w_b'+n)}</small></li>`).join('')}</ol>`;
+  h+=`<h3>Part C: Diagram</h3><p>${esc(DIA[dPick].s)}</p>${png?`<img src="${png}" width="480" alt="AD/AS diagram">`:''}<p>${esc(S.w.w_c||'').replace(/\n/g,'<br>')}</p><p><small>${fmtT('w_c')}</small></p><p>${ticks('w_c',DIA[dPick].k)}</p>`;
+  h+=`<h3>Part D: Explain it</h3>${WR.map((w,n)=>`<p><b>${n+1}. ${esc(w.q)}</b><br>${esc(S.w['w_'+w.id]||'').replace(/\n/g,'<br>')}<br><small>${fmtT('w_'+w.id)}</small><br>${ticks('w_'+w.id,w.k)}</p>`).join('')}`;
+  return h;
+}
+const toText=html=>{const d=document.createElement('div');d.innerHTML=html.replace(/<br>/g,'\n').replace(/<\/(p|li|h2|h3)>/g,'\n');return d.textContent};
+async function copyRich(html){
+  const text=toText(html);
+  try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);return true}}catch(e){}
+  try{exporting=true;const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0;user-select:text';d.innerHTML=html;document.body.appendChild(d);const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand('copy');s.removeAllRanges();d.remove();exporting=false;if(ok)return true}catch(e){exporting=false}
+  try{await navigator.clipboard.writeText(text);return true}catch(e){return false}
+}
+$('#cp').onclick=async()=>{
+  if(!S.done){toast('Press Submit and check first');return}
+  const cv=await pngData();const png=cv?cv.toDataURL('image/png'):'';
+  const ok=await copyRich(buildHtml(png));
+  if(ok){S.copied=true;save();steps()}
+  toast(ok?'Copied. Open your OneNote homework page and press Ctrl+V (Cmd+V on Mac).':'Copy was blocked. Select your answers and copy them manually.');
+};
+$('#cpi').onclick=async()=>{
+  const cv=await pngData();if(!cv){toast('Couldn’t make the image');return}
+  try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('Diagram copied. Paste it into OneNote.')}
+  catch(e){toast('Image copy is blocked here. Use a screenshot (Win+Shift+S or Cmd+Shift+4).')}
+};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)}
+}
+</script>
+</body>
+</html>

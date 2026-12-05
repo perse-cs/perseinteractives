@@ -9,7 +9,8 @@ index.html            Home: latest interactives + subject tiles
 subject.html          ?subject=maths  – all interactives for one subject
 interactive.html      ?id=unit-circle – info page with "Open interactive" button
 configure/            Editor for adding/editing interactives (Edge or Chrome)
-interactives/         The interactives themselves: a single .html file, or a folder
+interactives/         The interactives, grouped as <Subject>/<KS>/ e.g. interactives/Economics/KS5/
+                        each one a single .html file, or a folder
 metadata/
   index.json          Everything the site reads (rebuilt automatically by /configure)
   <id>.json           One metadata file per interactive (the source of truth)
@@ -19,8 +20,11 @@ assets/               Site CSS, JS and the Perse crest
 
 ## Adding a new interactive
 
-1. Copy the interactive into `interactives/` — either `my-thing.html` or a folder `my-thing/` containing
-   `index.html` plus any CSS, JS or images it needs (use relative paths inside it).
+1. Copy the interactive into `interactives/<Subject>/<KS>/` — either `my-thing.html` or a folder `my-thing/`
+   containing `index.html` plus any CSS, JS or images it needs (use relative paths inside it).
+   Key-stage folders: `KS2`, `KS3`, `KS4` (GCSE/IGCSE), `KS5` (A Level/IB). An interactive spanning several levels goes
+   in the folder for its lowest level. Create subject and key-stage folders only as they're needed. (If you drop it
+   straight into `interactives/`, `/configure` offers to move it into the right folder when you save.)
 2. Run the site locally (see below) and open **http://localhost:8000/configure/** in Edge or Chrome.
 3. Click **Connect site folder** and choose the repository folder (the one containing `metadata` and `interactives`).
    The browser remembers it, so next time it's one click.
@@ -55,7 +59,7 @@ then open http://localhost:8000.
   "dateAdded": "2026-10-21",
   "introduction": "Plain text. A blank line starts a new paragraph.",
   "instructions": "Optional plain text, one step per line.",
-  "entry": "interactives/unit-circle.html",
+  "entry": "interactives/Maths/KS4/unit-circle.html",
   "preview": "metadata/previews/unit-circle.png"
 }
 ```

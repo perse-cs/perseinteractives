@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Curve Shifts?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a focused classroom game, one event at a time
+   IDEA a deck of event cards you sort onto the AD/AS diagram, then the diagram proves you right or wrong
+   PICTURE the AD/AS diagram, redrawn with the correct shifts after each check
+   COLOUR deep green band (matches the prep homework), white paper, lime highlights, coral for wrong
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT card and choices left, live diagram right on a laptop; stacked card, choices, diagram on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1916);--ink:light-dark(#0d1f1b,#e6efeb);--soft:light-dark(#4b5f59,#a9bbb4);--green:#00463c;--lime:#e6f5c8;--coral:light-dark(#d9452f,#ff7f6b);--ok:light-dark(#16794f,#6fd6a3);--panel:light-dark(#f2f7f4,#15231f);--line:light-dark(#d3dfd9,#2b3c36);--acc:light-dark(#00463c,#bfe89a);--ad:light-dark(#2a6fdb,#7fb0ff);--sr:light-dark(#d9452f,#ff7f6b);--lr:light-dark(#00463c,#bfe89a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--green);color:#fff}
+header h1{font-size:clamp(30px,4.6vw,46px)}
+header p{color:#d6eadf;margin:8px 0 0;max-width:70ch}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:#fff}
+.how span{display:flex;gap:8px;align-items:center}
+.how b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--green);font:700 14px "Inter Tight",sans-serif;flex:none}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.who label{display:grid;gap:4px;font-size:14px;color:#d6eadf;flex:1 1 200px;max-width:320px}
+input[type=text],textarea{font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Inter Tight",sans-serif;cursor:pointer}
+.dot.ext{border-style:dashed;border-color:var(--acc)}
+.extl{align-self:center;font-size:14px;font-weight:600;color:var(--soft);margin-left:8px}
+.dot.cur{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.dot.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.part{background:color-mix(in srgb,var(--ok) 35%,var(--bg))}
+.dot.bad{background:var(--coral);border-color:var(--coral);color:#fff}
+.game{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.kicker{font-size:14px;color:var(--soft);margin:0 0 6px}
+.event{font:700 clamp(22px,2.8vw,28px)/1.2 "Inter Tight",sans-serif;margin:0 0 16px;user-select:none;-webkit-user-select:none}
+.q{font-weight:600;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ch{font:600 15px Inter,sans-serif;min-height:48px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:center;text-align:center}
+.ch[aria-pressed=true]{border-color:var(--green);background:var(--green);color:#fff}
+.ch.right{border-color:var(--ok);background:var(--ok);color:#fff}
+.ch.miss{border-color:var(--ok);border-style:dashed;background:color-mix(in srgb,var(--ok) 12%,var(--bg));color:var(--ink)}
+.ch.wrong{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 15%,var(--bg));color:var(--ink);text-decoration:line-through}
+.ch:disabled{cursor:default}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.hint{font-size:14px;color:var(--soft);margin:-6px 0 12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{font:600 15px Inter,sans-serif;min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.fb{margin-top:14px;padding:14px 16px;border-radius:10px;border-left:5px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg));display:none}
+.fb.bad{border-left-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,var(--bg))}
+.fb.on{display:block}
+.fb h3{font-size:19px;margin-bottom:6px}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li{margin:4px 0}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft);margin-top:10px}
+.key span{display:flex;align-items:center;gap:6px}
+.fig{position:relative;height:clamp(300px,40vw,420px);border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{font-size:14px;color:var(--soft);margin:8px 2px 0}
+svg text{font:13px Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.end{display:none}
+.end.on{display:block}
+.score{font:700 clamp(40px,7vw,64px)/1 "Inter Tight",sans-serif;color:var(--acc)}
+.sumt{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+.sumt th,.sumt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sumt th{font-size:14px;color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:6}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:780px){.game{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Which curve shifts?</h1>
+  <p>Five events. For each one, decide whether it shifts <b>SRAS</b> (a change in firms’ costs) or <b>LRAS</b> (a change in productive capacity), and which way. Then check your answer on the diagram.</p>
+  <div class="how">
+    <span><b>1</b>Read the event</span>
+    <span><b>2</b>Pick the curve and direction</span>
+    <span><b>3</b>Write your reason</span>
+    <span><b>4</b>Check, then see the diagram</span>
+  </div>
+</div></header>
+
+<main class="band" id="play"><div class="wrap">
+  <div class="top"><div class="dots" id="dots" aria-label="Events"></div><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rs1">Start again</button><button class="btn" id="cp2">Copy to OneNote</button></span></div>
+  <div class="game">
+    <div class="card">
+      <p class="kicker" id="kick"></p>
+      <p class="event" id="event"></p>
+      <p class="q">Which curve shifts, and which way?</p>
+      <p class="hint" id="hint">Ask yourself: does this change firms’ costs, or the economy’s capacity?</p>
+      <div class="grid" id="grid"></div>
+      <label class="q" for="why">Why? Explain in one or two sentences.</label>
+      <textarea id="why" rows="3"></textarea>
+      <div class="row">
+        <button class="btn main" id="check" disabled>Check</button>
+        <button class="btn" id="next" hidden>Next event</button>
+        <span class="hint" id="need" style="margin:0"></span>
+      </div>
+      <div class="fb" id="fb" role="status"></div>
+    </div>
+    <div>
+      <div class="fig" id="fig"><svg id="svg" role="img" aria-label="AD/AS diagram"></svg></div>
+      <p class="figcap" id="cap">The diagram updates when you check. Dashed lines show where the curves started.</p>
+      <div class="key"><span><i class="sw" style="background:var(--ad)"></i>AD (fixed)</span><span><i class="sw" style="background:var(--sr)"></i>SRAS</span><span><i class="sw" style="background:var(--lr)"></i>LRAS</span></div>
+    </div>
+  </div>
+</div></main>
+
+<section class="band end" id="end"><div class="wrap">
+  <h2>Your results</h2>
+  <p class="score" id="tot"></p>
+  <div class="scroll"><table class="sumt"><thead><tr><th>Event</th><th>You chose</th><th>Answer</th></tr></thead><tbody id="sum"></tbody></table></div>
+  <div class="row">
+    <button class="btn main" id="cp">Copy to OneNote</button>
+    <button class="btn" id="review">Review events</button>
+    <button class="btn" id="rs2">Start again</button>
+    <button class="btn main" id="extbtn">Finished? Try 2 harder extension questions</button>
+  </div>
+  <p class="hint" style="margin-top:12px">Press Copy to OneNote, then paste on your OneNote page with Ctrl+V (Cmd+V on a Mac).</p>
+</div></section>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const KEY='curve-sort-v5';
+if(location.hash==='#reset'){try{localStorage.removeItem(KEY)}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+
+const CH=[{k:'SRL',t:'← SRAS left',c:'--sr'},{k:'SRR',t:'SRAS right →',c:'--sr'},{k:'LRL',t:'← LRAS left',c:'--lr'},{k:'LRR',t:'LRAS right →',c:'--lr'}];
+const name=k=>CH.find(c=>c.k===k).t;
+const EV=[
+ {e:'A significant fall in global shipping and freight costs',a:['SRR'],sh:{s:12},
+  why:['<b>SRAS shifts right:</b> it becomes cheaper to import raw materials and move goods, so firms’ costs fall and they supply more at every price level.'],
+  trap:'Lower costs don’t change the economy’s productive capacity, so LRAS stays put.'},
+ {e:'The value of the pound falls on the foreign exchange market',a:['SRL'],sh:{s:-12},
+  why:['<b>SRAS shifts left:</b> imported raw materials and components cost more in pounds, raising firms’ costs of production.'],
+  trap:'It’s a change in costs, not capacity, so LRAS doesn’t move. (A fall in the pound also affects AD through exports and imports, which you’ll meet later.)'},
+ {e:'The government raises the standard rate of VAT from 20% to 22%',a:['SRL'],sh:{s:-12},
+  why:['<b>SRAS shifts left:</b> VAT is an indirect tax on goods and services, so it adds to the cost of supplying them. Firms supply less at every price level.'],
+  trap:'A tax rise changes costs, not the economy’s capacity, so LRAS stays put.'},
+ {e:'The government announces a large increase in spending on apprenticeships',a:['LRR'],sh:{l:12},
+  why:['<b>LRAS shifts right:</b> better-trained workers raise the quality of labour, so productive capacity increases.'],
+  trap:'Watch the time lag: apprenticeships take years to produce skilled workers, so LRAS shifts in the long run, not straight away.'},
+ {e:'Negative net migration of skilled labour: more skilled workers leave the UK than arrive',a:['LRL'],sh:{l:-12},
+  why:['<b>LRAS shifts left:</b> the quantity of labour falls, and so does its quality, because the workers leaving are skilled. Productive capacity falls.'],
+  trap:'Not SRAS: this changes how much the economy can produce, not just firms’ costs.'},
+ {ext:1,e:'Oil prices fall sharply. At the same time, a large number of older workers take early retirement and leave the workforce',a:['SRR','LRL'],sh:{s:10,l:-8},
+  why:['<b>SRAS shifts right:</b> cheaper oil cuts firms’ energy and transport costs.','<b>LRAS shifts left:</b> fewer people in the workforce reduces the quantity of labour, so productive capacity falls.'],
+  trap:'Two separate events, two curves, opposite directions. Treat each event on its own: is it about costs or capacity?'},
+ {ext:1,e:'Employers’ National Insurance contributions rise. At the same time, new AI tools make workers across the economy much more productive',a:['SRL','LRR'],sh:{s:-10,l:8},
+  why:['<b>SRAS shifts left:</b> higher National Insurance raises the cost of employing workers.','<b>LRAS shifts right:</b> AI raises the quality of capital and the productivity of labour, so productive capacity rises.'],
+  trap:'The overall effect on output and prices depends on which shift is bigger, and on the time period.'}
+];
+const MAIN=EV.filter(e=>!e.ext).length;
+
+let S=store.get(KEY)||{};
+S.pick=S.pick||{};S.why=S.why||{};S.done=S.done||{};S.cur=S.cur||0;
+const save=()=>store.set(KEY,S);
+
+
+/* copy guard on event text */
+document.addEventListener('copy',e=>{const n=getSelection().anchorNode;const el=n&&(n.nodeType===1?n:n.parentElement);if(el&&el.closest('.event')&&!window.__exp){e.preventDefault()}});
+
+const res=i=>{const p=S.pick[i]||[],a=EV[i].a;const right=p.filter(k=>a.includes(k)).length,wrong=p.filter(k=>!a.includes(k)).length;return{right,wrong,miss:a.length-right,full:right===a.length&&wrong===0}};
+const score=i=>{const r=res(i);return r.full?1:(r.right>0&&r.wrong===0?.5:0)};
+
+function dots(){$('#dots').innerHTML=EV.map((_,i)=>{let c='dot';if(i===S.cur&&!S.end)c+=' cur';if(S.done[i]){const r=res(i);c+=r.full?' good':(score(i)?' part':' bad')}return (i===MAIN?'<span class="extl">Extension</span>':'')+`<button class="${c}${i>=MAIN?' ext':''}" data-i="${i}" aria-label="${i<MAIN?'Event '+(i+1):'Extension '+(i-MAIN+1)}">${i<MAIN?i+1:'E'+(i-MAIN+1)}</button>`}).join('');
+ document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{S.cur=+d.dataset.i;S.end=false;save();render()})}
+
+function render(){
+ const i=S.cur,ev=EV[i],done=!!S.done[i],p=S.pick[i]||[];
+ $('#play').hidden=false;$('#end').classList.toggle('on',!!S.end);
+ $('#kick').textContent=i<MAIN?`Event ${i+1} of ${MAIN}`:`Extension ${i-MAIN+1} of ${EV.length-MAIN}: harder`;$('#hint').textContent=i<MAIN?'Ask yourself: does this change firms’ costs, or the economy’s capacity?':'Careful: this event may shift more than one curve. Think about the short run and the long run.';$('#event').textContent=ev.e;
+ $('#grid').innerHTML=CH.map(c=>{let cls='ch';if(done){const inA=ev.a.includes(c.k),inP=p.includes(c.k);if(inA&&inP)cls+=' right';else if(inA)cls+=' miss';else if(inP)cls+=' wrong'}return `<button class="${cls}" data-k="${c.k}" aria-pressed="${p.includes(c.k)}" ${done?'disabled':''}><i class="sw" style="background:var(${c.c})"></i>${c.t}</button>`}).join('');
+ document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let q=S.pick[i]||[];q=q.includes(k)?q.filter(x=>x!==k):[...q,k];const opp={SRR:'SRL',SRL:'SRR',LRR:'LRL',LRL:'LRR'}[k];q=q.filter(x=>x!==opp||x===k);S.pick[i]=q;save();render()});
+ $('#why').value=S.why[i]||'';$('#why').disabled=done;
+ gate();
+ $('#check').hidden=done;$('#next').hidden=!done;$('#next').textContent=(i===MAIN-1||i===EV.length-1)?'See results':'Next event';
+ const fb=$('#fb');
+ if(done){const r=res(i);fb.className='fb on'+(r.full?'':' bad');
+  const head=r.full?'Correct!':(score(i)?'Partly right':'Not quite');
+  fb.innerHTML=`<h3>${head}</h3><ul>${ev.why.map(w=>`<li>${w}</li>`).join('')}</ul><p style="margin:8px 0 0"><b>Remember:</b> ${ev.trap}</p>`;
+  $('#cap').textContent=(ev.sh.l&&!ev.sh.s)?'Correct shift shown. When LRAS shifts, SRAS usually shifts with it, so the economy settles where AD meets the new LRAS. Dashed lines show where the curves started.':(ev.sh.l&&ev.sh.s?'Correct shifts shown: SRAS (short run) and LRAS (long run). Dashed lines show where the curves started.':'Correct shift shown. Dashed lines show where the curves started.');
+ }else{fb.className='fb';fb.innerHTML='';$('#cap').textContent='The diagram updates when you check. Dashed lines show where the curves started.'}
+ dots();draw();
+}
+function gate(){const i=S.cur;const w=(S.why[i]||'').trim().split(/\s+/).filter(Boolean).length;const ok=(S.pick[i]||[]).length>0&&w>=5;$('#check').disabled=!ok;$('#need').textContent=S.done[i]?'':((S.pick[i]||[]).length?'':'Pick at least one curve. ')+(w<5?'Write at least 5 words.':'')}
+$('#why').addEventListener('input',e=>{S.why[S.cur]=e.target.value;save();gate()});
+$('#check').onclick=()=>{S.done[S.cur]=true;save();render()};
+$('#next').onclick=()=>{if(S.cur!==MAIN-1&&S.cur<EV.length-1){S.cur++;save();render();$('#play').scrollIntoView({block:'start'})}else{finish()}};
+function finish(){S.end=true;save();
+ const t=EV.slice(0,MAIN).reduce((a,_,i)=>a+score(i),0);const te=EV.slice(MAIN).reduce((a,_,k)=>a+score(MAIN+k),0);$('#tot').textContent=`${t} / ${MAIN}`+(EV.slice(MAIN).some((_,k)=>S.done[MAIN+k])?`  ·  Extension ${te} / ${EV.length-MAIN}`:'');$('#extbtn').hidden=EV.slice(MAIN).every((_,k)=>S.done[MAIN+k]);
+ $('#sum').innerHTML=EV.map((ev,i)=>(i>=MAIN&&!S.done[i])?'':`<tr><td>${i>=MAIN?'<b>Extension:</b> ':''}${esc(ev.e)}</td><td>${esc((S.pick[i]||[]).map(name).join(', ')||'–')}</td><td>${esc(ev.a.map(name).join(', '))} ${res(i).full?'✔':''}</td></tr>`).join('');
+ $('#end').classList.add('on');dots();$('#end').scrollIntoView({block:'start'})}
+$('#extbtn').onclick=()=>{S.ext=true;S.end=false;S.cur=MAIN;save();render();$('#play').scrollIntoView({block:'start'})};
+const resetBtn=b=>{let armed=false,tm;b.onclick=()=>{if(!armed){armed=true;b.textContent='Click again to clear all answers';b.style.borderColor='var(--coral)';tm=setTimeout(()=>{armed=false;b.textContent='Start again';b.style.borderColor=''},4000);return}clearTimeout(tm);armed=false;b.textContent='Start again';b.style.borderColor='';S={pick:{},why:{},done:{},cur:0};save();$('#end').classList.remove('on');render();$('#play').scrollIntoView({block:'start'});toast('Cleared. You can start again.')}};
+resetBtn($('#rs1'));resetBtn($('#rs2'));
+$('#review').onclick=()=>{S.cur=0;save();render();$('#play').scrollIntoView({block:'start'})};
+
+/* diagram */
+const svg=$('#svg'),fig=$('#fig');let W=0,H=0;const M={l:46,r:22,t:22,b:40};
+const X=v=>M.l+(W-M.l-M.r)*v/100,Y=v=>H-M.b-(H-M.t-M.b)*v/100;
+const FIX={'--ink':'#0d1f1b','--soft':'#4b5f59','--ad':'#2a6fdb','--sr':'#d9452f','--lr':'#00463c'};
+function markup(w,h,sh,fixed){const oW=W,oH=H;W=w;H=h;const C=k=>fixed?FIX[k]:`var(${k})`;const a=sh.a||0,l=sh.l||0,s=sh.s||(l?2*l:0);
+ const ln=(x1,y1,x2,y2,c,w,d)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${C(c)}" stroke-width="${w}" ${d?'stroke-dasharray="6 5" opacity=".55"':''} stroke-linecap="round"/>`;
+ const tx=(x,y,t,c,anc='start')=>`<text x="${x}" y="${y}" fill="${C(c)}" text-anchor="${anc}" font-weight="600">${t}</text>`;
+ let o=`<line x1="${M.l}" y1="${M.t-8}" x2="${M.l}" y2="${H-M.b}" stroke="${C('--ink')}" stroke-width="1.5"/><line x1="${M.l}" y1="${H-M.b}" x2="${W-M.r+6}" y2="${H-M.b}" stroke="${C('--ink')}" stroke-width="1.5"/>`;
+ o+=`<text transform="translate(16 ${(M.t+H-M.b)/2}) rotate(-90)" fill="${C('--soft')}" text-anchor="middle">Price level</text><text x="${(M.l+W-M.r)/2}" y="${H-8}" fill="${C('--soft')}" text-anchor="middle">Real national output</text>`;
+ // base: AD y=105-x through (20,85)-(90,15); SRAS y=x-0 through (15,15)-(85,85); LRAS x=52.5
+ const L0=52.5;
+ if(l){o+=ln(L0,0,L0,95,'--lr',2,1)}
+ if(s){o+=ln(15,15,85,85,'--sr',2,1)}
+ if(a){o+=ln(20,85,90,15,'--ad',2,1)}
+ o+=ln(L0+l,0,L0+l,95,'--lr',3.5)+tx(X(L0+l),Y(97),l?'LRAS₂':'LRAS','--lr','middle');
+ o+=ln(15+s,15,85+s,85,'--sr',3)+tx(Math.min(X(85+s)+2,W-54),Math.max(Y(86),M.t+12),s?'SRAS₂':'SRAS','--sr');
+ o+=ln(20+a,85,90+a,15,'--ad',3)+tx(Math.min(X(90+a)+2,W-40),Y(14),a?'AD₂':'AD','--ad');
+ // equilibria
+ const eq=(a,s)=>{const x=(105+a+s)/2;return{x,y:x-s}};
+ const e0=eq(0,0),e1=eq(a,s);
+ const dotp=(e,py,yx)=>`<line x1="${M.l}" y1="${Y(e.y)}" x2="${X(e.x)}" y2="${Y(e.y)}" stroke="${C('--soft')}" stroke-dasharray="3 4"/><line x1="${X(e.x)}" y1="${Y(e.y)}" x2="${X(e.x)}" y2="${H-M.b}" stroke="${C('--soft')}" stroke-dasharray="3 4"/><circle cx="${X(e.x)}" cy="${Y(e.y)}" r="5" fill="${C('--ink')}"/>${py?`<text x="${M.l-6}" y="${Y(e.y)+4}" fill="${C('--ink')}" text-anchor="end">${py}</text>`:''}${yx?`<text x="${X(e.x)}" y="${H-M.b+16}" fill="${C('--ink')}" text-anchor="middle">${yx}</text>`:''}`;
+ if(!(a||s)){o+=dotp(e0,'P','Y')}else{
+  const sameY=Math.abs(X(e1.x)-X(e0.x))<26,sameP=Math.abs(Y(e1.y)-Y(e0.y))<16;
+  o+=dotp(e0,sameP?'':'P₁',sameY?'':'Y₁');
+  o+=dotp(e1,sameP?'P₁ = P₂':'P₂',sameY?'Y₁ ≈ Y₂':'Y₂')}
+ W=oW;H=oH;return o}
+function draw(){W=fig.clientWidth;H=fig.clientHeight;const done=!!S.done[S.cur];svg.innerHTML=markup(W,H,done?EV[S.cur].sh:{},false)}
+function png(i){return new Promise(res=>{const w=520,h=360;const svgs=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><style>text{font:13px Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px}</style><rect width="${w}" height="${h}" fill="#fff"/>${markup(w,h,EV[i].sh,true)}</svg>`;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);x.drawImage(im,0,0);res(c.toDataURL('image/png'))};im.onerror=()=>res('');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgs)})}
+
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+/* export */
+const copyAll=async()=>{
+ const t=EV.slice(0,MAIN).reduce((a,_,i)=>a+score(i),0);
+ const imgs=await Promise.all(EV.map((_,i)=>S.done[i]?png(i):Promise.resolve('')));
+ const html=`<h2>Which curve shifts?</h2><p>${new Date().toLocaleString('en-GB')} · Score ${t}/${MAIN}</p>`+EV.map((ev,i)=>(i>=MAIN&&!S.done[i])?'':`<p><b>${i<MAIN?i+1:'Extension '+(i-MAIN+1)}. ${esc(ev.e)}</b><br>I chose: ${esc((S.pick[i]||[]).map(name).join(', ')||'–')}<br>${S.done[i]?`Answer: ${esc(ev.a.map(name).join(', '))} ${res(i).full?'✔':'✘'}`:'(not checked yet)'}<br>My reason: ${esc(S.why[i]||'')}</p>${imgs[i]?`<p><img src="${imgs[i]}" width="390" height="270" alt="AD/AS diagram"></p>`:''}`).join('');
+ const text=html.replace(/<br>/g,'\n').replace(/<\/p>/g,'\n\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+ let ok=false;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);ok=true}catch(e){}
+ if(!ok){try{window.__exp=true;const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0';d.innerHTML=html;document.body.appendChild(d);const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');s.removeAllRanges();d.remove()}catch(e){}window.__exp=false}
+ if(!ok){try{await navigator.clipboard.writeText(text);ok=true}catch(e){}}
+ toast(ok?'Copied. Paste it on your OneNote page.':'Copy was blocked. Take a screenshot instead.')};
+$('#cp').onclick=copyAll;$('#cp2').onclick=copyAll;
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)}
+
+render();if(S.end)finish();
+}
+</script>
+</body>
+</html>

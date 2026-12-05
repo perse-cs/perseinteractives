@@ -15,6 +15,6 @@
   "dateAdded": "2026-09-29",
   "introduction": "Explore how price elasticity of demand changes along a straight-line demand curve, and why it matters for a firm's total revenue.\n\nThe revenue rectangle and total revenue curve update as you move along the demand curve.",
   "instructions": "Drag the point up and down the demand curve, or use the price slider.\nRead the 'what if' box to see how a 10% price rise affects revenue.\nFind the point where total revenue is greatest.",
-  "entry": "interactives/price-elasticity.html",
+  "entry": "interactives/Economics/KS5/price-elasticity.html",
   "preview": "metadata/previews/price-elasticity.png"
 }

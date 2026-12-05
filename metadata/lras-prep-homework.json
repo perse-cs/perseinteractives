@@ -1,0 +1,23 @@
+{
+  "id": "lras-prep-homework",
+  "title": "Long Run Aggregate Supply: Prep Homework",
+  "subject": "Economics",
+  "topic": "Macroeconomics: Aggregate Supply",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "LRAS",
+    "SRAS",
+    "AD/AS diagram",
+    "Classical vs Keynesian",
+    "Flipped learning",
+    "Homework"
+  ],
+  "author": "Katharina Sennitt",
+  "dateAdded": "2026-12-05",
+  "introduction": "A flipped-learning prep homework on long run aggregate supply. Students watch two short videos, then work through a booklet: quick multiple-choice checks, a 'which curve shifts?' sort, a live AD/AS diagram where they drag LRAS and SRAS to show a scenario, and three short written explanations comparing the classical and Keynesian views.\n\nWhen they submit, answers lock and are marked, and self-check points appear under each written answer. The page notes how long was spent writing each answer and flags any pasted text.\n\nTo hand in, 'Copy to OneNote' puts the whole booklet on the clipboard (answers, marks, self-checks and an image of their diagram) ready to paste straight into a OneNote Class Notebook page. 'Copy diagram image' copies just the diagram. This gives a tidy, consistent record of their work without screenshots; the same idea could be extended to an 'Export to PDF' button for students who submit work elsewhere.",
+  "instructions": "Enter your name and class, watch both videos and tick them off.\nAnswer Parts A to D: drag LRAS or SRAS on the diagram in Part C.\nPress 'Submit and check', then tick the self-check boxes that match what you wrote.\nPress 'Copy to OneNote' and paste (Ctrl+V) onto your LRAS prep page.",
+  "entry": "interactives/Economics/KS5/lras-prep-homework.html",
+  "preview": "metadata/previews/lras-prep-homework.png"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "which-curve-shifts",
+  "title": "Which Curve Shifts?",
+  "subject": "Economics",
+  "topic": "Macroeconomics: Aggregate Supply",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "SRAS",
+    "LRAS",
+    "AD/AS diagram",
+    "Supply-side shocks",
+    "Classroom game"
+  ],
+  "author": "Katharina Sennitt",
+  "dateAdded": "2026-12-05",
+  "introduction": "A classroom sorting game on aggregate supply. For each real-world event, students decide whether it shifts SRAS (a change in firms' costs) or LRAS (a change in productive capacity), and which way, and justify their choice in a sentence. On checking, the AD/AS diagram redraws with the correct shift and the new price level and output, alongside a short explanation and a common trap to avoid.\n\nFive core events are followed by two harder extension questions where two curves move at once. At the end, 'Copy to OneNote' copies every answer, reason and diagram so students can paste their work straight into their OneNote notebook as a record of the lesson.",
+  "instructions": "Read the event and pick the curve and direction.\nWrite at least five words explaining why, then press Check.\nStudy the diagram and the 'Remember' note, then go to the next event.\nAt the end, try the extension questions and press 'Copy to OneNote' to save your work.",
+  "entry": "interactives/Economics/KS5/which-curve-shifts.html",
+  "preview": "metadata/previews/which-curve-shifts.png"
+}

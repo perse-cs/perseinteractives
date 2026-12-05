@@ -1,7 +1,52 @@
 {
-  "generated": "2026-12-04T22:32:30Z",
-  "count": 7,
+  "generated": "2026-12-05T23:11:05Z",
+  "count": 9,
   "interactives": [
+    {
+      "id": "lras-prep-homework",
+      "title": "Long Run Aggregate Supply: Prep Homework",
+      "subject": "Economics",
+      "topic": "Macroeconomics: Aggregate Supply",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "LRAS",
+        "SRAS",
+        "AD/AS diagram",
+        "Classical vs Keynesian",
+        "Flipped learning",
+        "Homework"
+      ],
+      "author": "Katharina Sennitt",
+      "dateAdded": "2026-12-05",
+      "introduction": "A flipped-learning prep homework on long run aggregate supply. Students watch two short videos, then work through a booklet: quick multiple-choice checks, a 'which curve shifts?' sort, a live AD/AS diagram where they drag LRAS and SRAS to show a scenario, and three short written explanations comparing the classical and Keynesian views.\n\nWhen they submit, answers lock and are marked, and self-check points appear under each written answer. The page notes how long was spent writing each answer and flags any pasted text.\n\nTo hand in, 'Copy to OneNote' puts the whole booklet on the clipboard (answers, marks, self-checks and an image of their diagram) ready to paste straight into a OneNote Class Notebook page. 'Copy diagram image' copies just the diagram. This gives a tidy, consistent record of their work without screenshots; the same idea could be extended to an 'Export to PDF' button for students who submit work elsewhere.",
+      "instructions": "Enter your name and class, watch both videos and tick them off.\nAnswer Parts A to D: drag LRAS or SRAS on the diagram in Part C.\nPress 'Submit and check', then tick the self-check boxes that match what you wrote.\nPress 'Copy to OneNote' and paste (Ctrl+V) onto your LRAS prep page.",
+      "entry": "interactives/Economics/KS5/lras-prep-homework.html",
+      "preview": "metadata/previews/lras-prep-homework.png"
+    },
+    {
+      "id": "which-curve-shifts",
+      "title": "Which Curve Shifts?",
+      "subject": "Economics",
+      "topic": "Macroeconomics: Aggregate Supply",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "SRAS",
+        "LRAS",
+        "AD/AS diagram",
+        "Supply-side shocks",
+        "Classroom game"
+      ],
+      "author": "Katharina Sennitt",
+      "dateAdded": "2026-12-05",
+      "introduction": "A classroom sorting game on aggregate supply. For each real-world event, students decide whether it shifts SRAS (a change in firms' costs) or LRAS (a change in productive capacity), and which way, and justify their choice in a sentence. On checking, the AD/AS diagram redraws with the correct shift and the new price level and output, alongside a short explanation and a common trap to avoid.\n\nFive core events are followed by two harder extension questions where two curves move at once. At the end, 'Copy to OneNote' copies every answer, reason and diagram so students can paste their work straight into their OneNote notebook as a record of the lesson.",
+      "instructions": "Read the event and pick the curve and direction.\nWrite at least five words explaining why, then press Check.\nStudy the diagram and the 'Remember' note, then go to the next event.\nAt the end, try the extension questions and press 'Copy to OneNote' to save your work.",
+      "entry": "interactives/Economics/KS5/which-curve-shifts.html",
+      "preview": "metadata/previews/which-curve-shifts.png"
+    },
     {
       "id": "macro-glossary-aqa-copy",
       "title": "Macro Glossary (AQA) (Copy)",
@@ -15,7 +60,7 @@
       "dateAdded": "2026-12-04",
       "introduction": "A revision tool for learning key terms from Macro material.",
       "instructions": "",
-      "entry": "interactives/Econ_KS5_Macro Glossary (AQA).html",
+      "entry": "interactives/Economics/KS5/macro-glossary-aqa.html",
       "preview": "metadata/previews/macro-glossary-aqa-copy.png"
     },
     {
@@ -36,7 +81,7 @@
       "dateAdded": "2026-11-26",
       "introduction": "Practise balancing symbol equations with instant feedback. A live table counts the atoms of each element on both sides, so students can see exactly what still needs fixing.\n\nEleven equations of increasing difficulty, from hydrogen burning to the reduction of iron oxide.",
       "instructions": "Use + and − to change the coefficient in front of each formula.\nWatch the atom table: red numbers don't match yet, green ones do.\nUse 'Show answer' if you are stuck, then try the next equation.",
-      "entry": "interactives/balancing-equations.html",
+      "entry": "interactives/Chemistry/KS3/balancing-equations.html",
       "preview": "metadata/previews/balancing-equations.png"
     },
     {
@@ -58,7 +103,7 @@
       "dateAdded": "2026-11-12",
       "introduction": "Shift supply and demand curves and see the effect on equilibrium price and quantity. Consumer and producer surplus are shaded and measured, and a maximum price can be added to show shortages.\n\nIncludes ready-made scenarios with short explanations.",
       "instructions": "Move the demand and supply sliders to shift each curve.\nTry the scenario buttons and read the explanations.\nTick 'Maximum price' and lower it below equilibrium to create a shortage.",
-      "entry": "interactives/supply-demand/index.html",
+      "entry": "interactives/Economics/KS4/supply-demand/index.html",
       "preview": "metadata/previews/supply-demand.png"
     },
     {
@@ -80,7 +125,7 @@
       "dateAdded": "2026-10-21",
       "introduction": "See where the sine and cosine graphs come from. As a point moves around the unit circle, its height and horizontal distance are traced out as sin θ and cos θ.\n\nIdeal for introducing trigonometric graphs, exact values and the CAST diagram.",
       "instructions": "Drag the white point around the circle, or use the θ slider.\nPress 'Animate' to watch the graphs being drawn.\nTick 'Snap to 15°' to explore exact values.",
-      "entry": "interactives/unit-circle.html",
+      "entry": "interactives/Maths/KS4/unit-circle.html",
       "preview": "metadata/previews/unit-circle.png"
     },
     {
@@ -102,7 +147,7 @@
       "dateAdded": "2026-10-08",
       "introduction": "A live particle simulation of a gas in a container. Change the temperature, the number of particles and the volume, and watch the pressure respond.\n\nA built-in speed histogram shows the spread of particle speeds, and the pV ÷ nT readout stays roughly constant — the ideal gas equation in action.",
       "instructions": "Use the sliders to change temperature, amount of gas and volume.\nCompare the pressure before and after each change.\nPress 'Trace one particle' to follow a single particle's random path.",
-      "entry": "interactives/gas-particles/index.html",
+      "entry": "interactives/Chemistry/KS4/gas-particles/index.html",
       "preview": "metadata/previews/gas-particles.png"
     },
     {
@@ -122,7 +167,7 @@
       "dateAdded": "2026-09-29",
       "introduction": "Explore how price elasticity of demand changes along a straight-line demand curve, and why it matters for a firm's total revenue.\n\nThe revenue rectangle and total revenue curve update as you move along the demand curve.",
       "instructions": "Drag the point up and down the demand curve, or use the price slider.\nRead the 'what if' box to see how a 10% price rise affects revenue.\nFind the point where total revenue is greatest.",
-      "entry": "interactives/price-elasticity.html",
+      "entry": "interactives/Economics/KS5/price-elasticity.html",
       "preview": "metadata/previews/price-elasticity.png"
     },
     {
@@ -143,7 +188,7 @@
       "dateAdded": "2026-09-14",
       "introduction": "Change the coefficients a, b and c of y = ax² + bx + c and watch the parabola respond instantly.\n\nStudents can see how each coefficient affects the shape and position of the graph, and how the roots, turning point and discriminant are connected.",
       "instructions": "Drag the a, b and c sliders.\nTick or untick the boxes to show the line of symmetry, roots and y-intercept.\nPress 'Random quadratic', predict the roots and turning point, then check.",
-      "entry": "interactives/quadratic-explorer/index.html",
+      "entry": "interactives/Maths/KS4/quadratic-explorer/index.html",
       "preview": "metadata/previews/quadratic-explorer.png"
     }
   ]

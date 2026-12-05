@@ -16,6 +16,6 @@
   "dateAdded": "2026-11-26",
   "introduction": "Practise balancing symbol equations with instant feedback. A live table counts the atoms of each element on both sides, so students can see exactly what still needs fixing.\n\nEleven equations of increasing difficulty, from hydrogen burning to the reduction of iron oxide.",
   "instructions": "Use + and − to change the coefficient in front of each formula.\nWatch the atom table: red numbers don't match yet, green ones do.\nUse 'Show answer' if you are stuck, then try the next equation.",
-  "entry": "interactives/balancing-equations.html",
+  "entry": "interactives/Chemistry/KS3/balancing-equations.html",
   "preview": "metadata/previews/balancing-equations.png"
 }

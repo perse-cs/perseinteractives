@@ -74,6 +74,34 @@
   }
   const isHtml = n => /\.html?$/i.test(n);
 
+  /* ================= folder layout: interactives/<Subject>/<KS>/<item> ================= */
+  const LEVEL_DIR_RE = /^(KS\d|Post-16|Other)$/i;
+  const LEVEL_DIR = { "KS3": "KS3", "GCSE": "KS4", "IGCSE": "KS4", "A Level": "KS5", "IB": "KS5", "Beyond A Level": "Post-16" };
+  /** Folder an interactive belongs in, from its subject and lowest level, e.g. "interactives/Economics/KS5". */
+  function homeFolder(subject, levels) {
+    const s = String(subject || "").trim().replace(/[\\/:*?"<>|]+/g, "-") || "Other";
+    const first = sortLevels([...levels])[0];
+    return `interactives/${s}/${LEVEL_DIR[first] || (LEVEL_DIR_RE.test(first || "") ? first : "Other")}`;
+  }
+  /** Move a file or folder (path relative to root) into destPath; returns the new path. */
+  async function moveEntry(path, destPath) {
+    const parts = path.split("/");
+    const name = parts.pop();
+    const srcDir = await dirAt(root, parts.join("/"));
+    const destDir = await dirAt(root, destPath, true);
+    const newName = await freeName(destDir, name);
+    let isDir = false;
+    try { await srcDir.getDirectoryHandle(name); isDir = true; } catch { }
+    if (isDir) {
+      await copyDir(await srcDir.getDirectoryHandle(name), await destDir.getDirectoryHandle(newName, { create: true }));
+      await srcDir.removeEntry(name, { recursive: true });
+    } else {
+      await writeFile(destDir, newName, await (await srcDir.getFileHandle(name)).getFile());
+      await srcDir.removeEntry(name);
+    }
+    return `${destPath}/${newName}`;
+  }
+
   /* ================= connection ================= */
   async function verify(handle, ask) {
     const opts = { mode: "readwrite" };
@@ -217,23 +245,31 @@
     $("dl-topics").innerHTML = [...new Set(topics.filter(Boolean))].sort(byText).map(v => `<option value="${esc(v)}">`).join("");
   }
 
-  /** Interactives sitting in /interactives that no metadata file points at. */
+  /** Interactives sitting in /interactives that no metadata file points at.
+      Layout is interactives/<Subject>/<KS>/<item>, but anything placed directly in
+      interactives/ (or a subject folder) is found too. A folder is treated as a
+      container (subject or key-stage folder) if it has no .html files of its own
+      or is named like a key stage; otherwise it is a folder interactive. */
   async function findUnlisted() {
     const used = items.map(i => i.entry || "");
     const found = [];
-    const dir = await dirAt(root, "interactives");
-    for await (const [name, h] of dir.entries()) {
-      if (SKIP_DIRS.has(name)) continue;
-      if (h.kind === "file" && isHtml(name)) {
-        const p = `interactives/${name}`;
-        if (!used.includes(p)) found.push({ path: p, label: name, handle: h });
-      } else if (h.kind === "directory") {
-        const prefix = `interactives/${name}/`;
-        if (used.some(u => u.startsWith(prefix))) continue;
-        const pages = await htmlFilesIn(h);
-        if (pages.length) found.push({ path: prefix + pickDefault(pages), label: name + "/", handle: h, pages });
+    async function walk(dir, rel, depth) {
+      for await (const [name, h] of dir.entries()) {
+        if (SKIP_DIRS.has(name)) continue;
+        const p = `${rel}${name}`;
+        if (h.kind === "file" && isHtml(name)) {
+          if (!used.includes(p)) found.push({ path: p, label: p.slice(13), handle: h });
+        } else if (h.kind === "directory") {
+          const prefix = p + "/";
+          const pages = await htmlFilesIn(h);
+          const container = depth < 3 && (!pages.length || LEVEL_DIR_RE.test(name));
+          if (container) { await walk(h, prefix, depth + 1); continue; }
+          if (used.some(u => u.startsWith(prefix))) continue;
+          found.push({ path: prefix + pickDefault(pages), label: prefix.slice(13), handle: h, pages });
+        }
       }
     }
+    await walk(await dirAt(root, "interactives"), "interactives/", 0);
     found.sort((a, b) => byText(a.label, b.label));
     $("unlisted").hidden = !found.length;
     $("unlisted-list").innerHTML = found.map((f, i) =>
@@ -447,6 +483,17 @@
       } else if (!image && preview) {
         await removeIfExists(prevDir, preview.split("/").pop());
         preview = "";
+      }
+
+      // Keep interactives tidy: file anything not yet in a subject folder under interactives/<Subject>/<KS>/.
+      const home = homeFolder(F.subject.value, levels);
+      const subjectDir = home.split("/").slice(0, 2).join("/") + "/";
+      const segs = entry.path.startsWith("interactives/") ? entry.path.slice(13).split("/") : [];
+      if (segs.length && segs.length <= 2 && !entry.path.startsWith(subjectDir) &&
+          confirm(`Move this interactive into “${home}/” to keep the interactives folder organised?`)) {
+        if (segs.length === 1) entry.path = await moveEntry(entry.path, home);
+        else entry.path = (await moveEntry(`interactives/${segs[0]}`, home)) + "/" + segs[1];
+        setEntry({ path: entry.path });
       }
 
       const rec = {
