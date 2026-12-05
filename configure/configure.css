@@ -13,20 +13,22 @@ code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; backg
 
 .dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
 
-.unlisted { margin-bottom: 20px; padding: 18px 22px; border-color: #e6d9f3; background: #fbf8fe; }
-.unlisted h3 { font-family: var(--sans); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.unlisted { margin-bottom: 20px; padding: 18px 22px; border-color: var(--purple-line); background: var(--lav); }
+.unlisted h3 { color: var(--purple-deep); font-family: var(--sans); font-size: 15px; font-weight: 700; margin-bottom: 8px; }
 .unlisted ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .unlisted li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 table.list { width: 100%; border-collapse: collapse; font-size: 15px; }
-.list th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.list th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--purple); font-weight: 600; padding: 12px 14px; }
+.list tbody tr:nth-child(even) td { background: var(--lav); }
+.list tbody tr:hover td { background: var(--purple-soft); }
 .list td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .list tr:last-child td { border-bottom: 0; }
 .list .thumb { width: 76px; aspect-ratio: 16/10; border-radius: 6px; overflow: hidden; background: var(--purple-soft); }
 .list .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .list .thumb .ph { font-size: 18px; }
-.list .t { font-weight: 700; }
+.list .t { font-weight: 700; color: var(--purple-deep); }
 .list .ok { color: #2f7a46; font-size: 13px; }
 .list .missing { color: #a33; font-size: 13px; font-weight: 700; }
 .list .actions { white-space: nowrap; text-align: right; }
@@ -41,7 +43,7 @@ dialog#editor {
 dialog::backdrop { background: rgba(42, 26, 64, .45); backdrop-filter: blur(2px); }
 #form { display: flex; flex-direction: column; max-height: calc(100vh - 40px); }
 .ed-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 26px; border-bottom: 1px solid var(--line); }
-.ed-head h2 { font-size: 28px; }
+.ed-head h2 { font-size: 24px; }
 .x { border: 0; background: none; font-size: 30px; line-height: 1; color: var(--muted); cursor: pointer; }
 .ed-body { overflow-y: auto; padding: 20px 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
 .ed-body .full { grid-column: 1 / -1; }

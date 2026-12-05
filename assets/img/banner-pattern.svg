@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid slice">
+  <!-- Decorative banner motifs for Perse Interactives: maths, science, economics and computing, drawn as white line-art. -->
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="320" fill="url(#g)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <!-- sine wave across the banner -->
+    <path d="M0 230 C60 170 120 170 180 230 S300 290 360 230 S480 170 540 230 S660 290 720 230 S840 170 900 230 S1020 290 1080 230 S1200 170 1260 230 S1380 290 1440 230" stroke-opacity=".22" stroke-width="3"/>
+    <!-- axes with a supply/demand cross, left -->
+    <g stroke-opacity=".38" stroke-width="2.5">
+      <path d="M70 40V180H230"/>
+      <path d="M90 60L215 165" />
+      <path d="M90 165L215 60" />
+      <circle cx="152.5" cy="112.5" r="5" fill="#fff" fill-opacity=".5"/>
+    </g>
+    <!-- molecule, centre-left -->
+    <g stroke-opacity=".34" stroke-width="2.5">
+      <path d="M360 70L410 100L460 70M410 100V150M410 150L370 180M410 150L455 182"/>
+      <circle cx="360" cy="70" r="12"/><circle cx="410" cy="100" r="16"/><circle cx="460" cy="70" r="12"/>
+      <circle cx="410" cy="150" r="13"/><circle cx="370" cy="180" r="10"/><circle cx="455" cy="182" r="10"/>
+    </g>
+    <!-- unit circle with angle, right-centre -->
+    <g stroke-opacity=".34" stroke-width="2.5">
+      <circle cx="1000" cy="115" r="70"/>
+      <path d="M915 115H1085M1000 30V200"/>
+      <path d="M1000 115L1050 66"/>
+      <path d="M1025 115A25 25 0 0 0 1018 97"/>
+      <circle cx="1050" cy="66" r="5" fill="#fff" fill-opacity=".6"/>
+    </g>
+    <!-- circuit traces, right -->
+    <g stroke-opacity=".3" stroke-width="2.5">
+      <path d="M1190 40H1260L1290 70V150"/>
+      <path d="M1230 40V20M1290 150L1320 180H1400"/>
+      <path d="M1340 60H1400M1340 60L1310 90V120"/>
+      <circle cx="1190" cy="40" r="6"/><circle cx="1400" cy="180" r="6"/><circle cx="1400" cy="60" r="6"/><circle cx="1310" cy="120" r="6"/>
+    </g>
+    <!-- bar chart, centre-right -->
+    <g stroke-opacity=".3" stroke-width="2.5">
+      <path d="M640 160V120H664V160M676 160V90H700V160M712 160V60H736V160M748 160V100H772V160M628 160H786"/>
+    </g>
+    <!-- triangle and compass arc, centre -->
+    <g stroke-opacity=".26" stroke-width="2.5">
+      <path d="M520 40L590 40L540 110Z"/>
+      <path d="M840 50A60 60 0 0 1 880 160"/>
+      <path d="M840 50L860 170"/>
+    </g>
+  </g>
+</svg>
