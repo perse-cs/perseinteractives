@@ -19,7 +19,7 @@
   }
 
   const subject = items[0].subject;
-  document.title = `${subject} · Perse Learning Interactives`;
+  document.title = `${subject} · Perse Interactives`;
   document.getElementById("subject-title").textContent = subject;
   document.getElementById("crumb-subject").textContent = subject;
   document.getElementById("subject-count").textContent = `${items.length} interactive${items.length === 1 ? "" : "s"}`;

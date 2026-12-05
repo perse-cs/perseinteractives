@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T23:11:05Z",
+  "generated": "2026-12-05T23:41:38Z",
   "count": 9,
   "interactives": [
     {
@@ -49,13 +49,16 @@
     },
     {
       "id": "macro-glossary-aqa-copy",
-      "title": "Macro Glossary (AQA) (Copy)",
+      "title": "Macro Glossary",
       "subject": "Economics",
       "topic": "Revision",
       "levels": [
         "A Level"
       ],
-      "tags": [],
+      "tags": [
+        "AQA",
+        "Key terms"
+      ],
       "author": "Katharina Sennitt",
       "dateAdded": "2026-12-04",
       "introduction": "A revision tool for learning key terms from Macro material.",

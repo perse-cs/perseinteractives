@@ -1,4 +1,4 @@
-# Perse Learning Interactives
+# Perse Interactives
 
 A static website (no server needed, works on GitHub Pages) for sharing learning interactives made by Perse teachers.
 

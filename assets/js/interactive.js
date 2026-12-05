@@ -16,7 +16,7 @@
     return;
   }
 
-  document.title = `${it.title} · Perse Learning Interactives`;
+  document.title = `${it.title} · Perse Interactives`;
   const subjectHref = `subject.html?subject=${encodeURIComponent(slug(it.subject))}`;
   crumbs.innerHTML = `<a href="./">Home</a><span>/</span><a href="${subjectHref}">${esc(it.subject)}</a><span>/</span><b>${esc(it.title)}</b>`;
 
