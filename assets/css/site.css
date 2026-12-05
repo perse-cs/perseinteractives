@@ -1,6 +1,6 @@
 /* Perse Interactives — site styles
    Palette and type follow perse.co.uk and research.perse.co.uk:
-   Perse purple #5C338E, deep purple #331C50, lavender #F5F3F8, Montserrat throughout. */
+   Perse purple #5C338E, deep purple #331C50, light purple #AE9BD0 banners on white, Montserrat throughout. */
 
 :root {
   --purple: #5c338e;
@@ -10,7 +10,6 @@
   --purple-mid: #a796c7;
   --purple-soft: #eee9f5;
   --purple-line: #d9cfe8;
-  --lav: #f5f3f8;
   --paper: #ffffff;
   --card: #ffffff;
   --ink: #212121;
@@ -46,52 +45,51 @@ button { font: inherit; }
 
 .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
 
-/* ---------- Header (lavender bar with a white wedge, as on Perse Research) ---------- */
-.site-header { background: var(--lav); position: relative; overflow: hidden; }
-.site-header::after {
-  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: min(30vw, 420px);
-  background: #fff; clip-path: polygon(42px 0, 100% 0, 100% 100%, 0 100%);
-}
-.site-header .bar {
-  position: relative; z-index: 1;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 96px;
-}
-.logo { display: inline-flex; align-items: flex-end; gap: 2px; color: var(--purple-logo); }
+/* ---------- Header: white, logo left, crest right (as on Perse Research) ---------- */
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 92px; }
+.logo { display: inline-flex; align-items: flex-end; color: var(--purple-logo); line-height: 1; font-size: clamp(21px, 2.6vw, 27px); }
 .logo:hover { text-decoration: none; }
-.logo-word { font-size: clamp(22px, 3vw, 28px); font-weight: 400; letter-spacing: -.01em; line-height: 1; padding-bottom: 4px; }
+.logo-word { font-size: 1em; font-weight: 400; letter-spacing: -.015em; }
 .logo-word b { font-weight: 700; }
-.logo-mark { width: clamp(36px, 4.4vw, 44px); height: auto; margin-bottom: 2px; flex: none; }
+/* Bulb sits on the text baseline and stands about twice the cap height, as in the Perse Research logo. */
+.logo-mark { height: 1.52em; width: auto; margin: 0 0 .14em 1px; }
 .logo-tag {
-  align-self: center; margin-left: 12px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  align-self: center; margin-left: 14px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
   color: #fff; background: var(--purple); padding: 4px 10px; border-radius: 4px;
 }
-.crest img { width: 64px; height: auto; }
+.crest img { width: 60px; height: auto; }
 .crest:hover { text-decoration: none; }
 
-/* ---------- Banner: light purple strip with line-art motifs ---------- */
-.banner {
-  position: relative; color: #fff;
-  background: url("../img/banner-pattern.svg") center / cover no-repeat, linear-gradient(100deg, #b3a2d1 0%, #a28dc6 55%, #9a84c0 100%);
-  padding: 30px 0 34px;
+/* ---------- Banners ---------- */
+/* Home: illustrated strip of classroom objects on Perse light purple, title across it. */
+.banner { position: relative; color: #fff; background: #ae9bd0; padding: 28px 0 30px; }
+.banner.hero {
+  display: grid; place-items: center; padding: 0 16px;
+  height: clamp(170px, 18vw, 320px);
+  background: #b2a1d3 url("../img/hero.svg") center / cover no-repeat;
 }
-.banner h1 { color: #fff; font-weight: 700; text-shadow: 0 2px 14px rgba(51, 28, 80, .28); }
-.banner.hero { padding: clamp(44px, 6vw, 76px) 0; text-align: center; }
 .banner.hero h1 {
-  font-size: clamp(34px, 6.2vw, 68px); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.05;
+  color: #fff; font-weight: 700; text-transform: uppercase; text-align: center; line-height: 1;
+  font-size: clamp(21px, 6.2vw, 104px); letter-spacing: .1em; margin-right: -.1em;
+  text-shadow: 0 2px 3px rgba(51, 28, 80, .25), 0 6px 24px rgba(51, 28, 80, .35);
 }
-.banner.hero p { max-width: 760px; margin: 16px auto 0; font-size: clamp(15px, 1.6vw, 18px); font-weight: 500; text-shadow: 0 1px 8px rgba(51, 28, 80, .35); }
+/* Inner pages: plain light purple band holding breadcrumb and title. */
+.banner h1 { color: #fff; font-weight: 700; }
 .banner.slim { padding: 18px 0; }
-.banner.slim h1 { font-size: clamp(24px, 3vw, 32px); }
-.banner .crumbs { padding-top: 0; color: rgba(255, 255, 255, .85); }
-.banner .crumbs a { color: #fff; }
-.banner .crumbs b { color: #fff; }
-.banner .page-title { color: rgba(255, 255, 255, .92); font-weight: 500; }
+.banner.slim h1 { font-size: clamp(22px, 2.8vw, 30px); }
+.banner .crumbs { padding-top: 0; color: rgba(255, 255, 255, .9); }
+.banner .crumbs a, .banner .crumbs b { color: #fff; }
+.banner .page-title { color: #fff; font-weight: 500; }
 .banner .page-title h1 { color: #fff; }
+.intro {
+  max-width: 760px; margin: 38px auto 0; text-align: center;
+  font-size: clamp(16px, 1.5vw, 18.5px); line-height: 1.65; color: #212121;
+}
 
 /* ---------- Generic ---------- */
 .section { padding: 44px 0 8px; }
 .section:last-of-type { padding-bottom: 64px; }
-.band-lav { background: var(--lav); margin-top: 44px; padding: 44px 0 56px !important; }
 .section-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
   margin-bottom: 18px;
@@ -111,7 +109,7 @@ h2 .ellipsis { color: var(--purple); }
   white-space: nowrap;
 }
 .tag.level { background: transparent; border: 1px solid var(--purple-line); color: var(--purple); }
-.tag.subtle { background: #f3f1f5; color: var(--muted); font-weight: 500; }
+.tag.subtle { background: #fff; border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .empty, .error {
@@ -132,7 +130,8 @@ h2 .ellipsis { color: var(--purple); }
   align-items: center; gap: 16px; padding: 15px 22px; color: inherit;
   transition: background .15s;
 }
-.latest a:hover { background: var(--lav); text-decoration: none; }
+.latest a:hover { background: #fff; text-decoration: none; }
+.latest a:hover .name { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
 .latest .date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .latest .subject { font-weight: 600; color: var(--purple-deep); }
 .latest .title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; }
@@ -146,7 +145,7 @@ h2 .ellipsis { color: var(--purple); }
   border: 1px solid var(--purple-line); background: var(--card); color: var(--purple);
   cursor: pointer; font-size: 16px; line-height: 1;
 }
-.pager button:hover:not(:disabled) { background: var(--purple-soft); }
+.pager button:hover:not(:disabled) { border-color: var(--purple); }
 .pager button:disabled { opacity: .35; cursor: default; }
 
 /* ---------- Subject tiles ---------- */
@@ -186,12 +185,12 @@ h2 .ellipsis { color: var(--purple); }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
   margin: 26px 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
 }
-.seg { display: inline-flex; background: var(--lav); border-radius: 999px; padding: 3px; }
+.seg { display: inline-flex; background: #fff; border: 1px solid var(--purple-line); border-radius: 999px; padding: 3px; }
 .seg button {
   border: 0; background: transparent; color: var(--muted); cursor: pointer;
   padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
 }
-.seg button[aria-pressed="true"] { background: var(--card); color: var(--purple-deep); box-shadow: 0 1px 3px rgba(42,26,64,.12); }
+.seg button[aria-pressed="true"] { background: var(--purple); color: #fff; }
 .toolbar label { font-size: 14px; color: var(--muted); margin-right: 6px; }
 .toolbar select {
   font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px;
@@ -254,32 +253,32 @@ h2 .ellipsis { color: var(--purple); }
 }
 .btn:hover { background: var(--purple-deep); text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(92, 51, 142, .32); }
 .btn.secondary { background: var(--card); color: var(--purple); border: 1px solid var(--purple-line); box-shadow: none; }
-.btn.secondary:hover { background: var(--purple-soft); }
+.btn.secondary:hover { border-color: var(--purple); }
 .btn.danger { background: #fff; color: #9b2c2c; border: 1px solid #efcaca; box-shadow: none; }
-.btn.danger:hover { background: #fdf2f2; }
+.btn.danger:hover { border-color: #9b2c2c; }
 .btn.small { padding: 7px 14px; font-size: 14px; }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 .open-row { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 
-/* ---------- Footer: Perse purple with a V-shaped top edge ---------- */
+/* ---------- Footer: Perse purple with a deep V-shaped top edge (as on Perse Research) ---------- */
 .site-footer {
   position: relative; background: var(--purple); color: #fff;
-  padding-top: clamp(90px, 11vw, 150px); margin-top: 0;
+  margin-top: 40px; padding-top: clamp(120px, 12vw, 210px);
 }
 .site-footer::before {
-  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: clamp(80px, 10vw, 140px);
-  background: var(--paper); clip-path: polygon(0 0, 100% 0, 100% 28%, 50% 100%, 0 28%);
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: clamp(110px, 11.5vw, 200px);
+  background: #fff; clip-path: polygon(0 0, 100% 0, 100% 34%, 50% 100%, 0 34%);
 }
 .site-footer .foot {
-  display: flex; justify-content: center; align-items: flex-start; gap: clamp(28px, 6vw, 72px); flex-wrap: wrap;
-  padding-bottom: 36px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 3vw, 48px);
+  align-items: start; padding-bottom: 44px;
 }
-.foot-brand { text-align: center; max-width: 220px; }
-.foot-brand img { width: 104px; height: auto; margin: 0 auto 14px; }
+.foot-brand { justify-self: end; width: 200px; text-align: center; }
+.foot-brand img { width: 100px; height: auto; margin: 0 auto 16px; }
 .foot-brand p { margin: 0; font-size: 13.5px; line-height: 1.5; }
-.foot-links { list-style: none; margin: 0; padding: 14px 0 0; display: grid; gap: 12px; font-size: 14px; }
+.foot-links { justify-self: start; list-style: none; margin: 0; padding: 18px 0 0; display: grid; gap: 14px; font-size: 13.5px; }
 .site-footer a { color: #fff; }
-.site-footer .copy { margin: 0; padding: 0 16px 26px; text-align: center; font-size: 12.5px; color: rgba(255, 255, 255, .85); }
+.site-footer .copy { margin: 0; padding: 0 16px 30px; text-align: center; font-size: 12px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 820px) {
@@ -290,8 +289,11 @@ h2 .ellipsis { color: var(--purple); }
   .latest .title-line { grid-column: 1; }
   .latest .arrow { grid-column: 2; grid-row: 1 / span 3; }
   .crest img { width: 50px; }
-  .site-header .bar { min-height: 78px; }
-  .site-header::after { width: 110px; }
+  .site-header .bar { min-height: 74px; }
 }
-@media (max-width: 560px) { h2 { font-size: 23px; } .pager { white-space: nowrap; flex: none; } }
+@media (max-width: 560px) {
+  h2 { font-size: 23px; } .pager { white-space: nowrap; flex: none; }
+  .site-footer .foot { grid-template-columns: 1fr; row-gap: 22px; }
+  .foot-brand, .foot-links { justify-self: center; text-align: center; padding-top: 0; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
