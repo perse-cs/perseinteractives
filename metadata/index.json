@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T23:41:38Z",
+  "generated": "2026-12-05T23:45:04Z",
   "count": 9,
   "interactives": [
     {
@@ -48,7 +48,7 @@
       "preview": "metadata/previews/which-curve-shifts.png"
     },
     {
-      "id": "macro-glossary-aqa-copy",
+      "id": "macro-glossary",
       "title": "Macro Glossary",
       "subject": "Economics",
       "topic": "Revision",
@@ -64,7 +64,7 @@
       "introduction": "A revision tool for learning key terms from Macro material.",
       "instructions": "",
       "entry": "interactives/Economics/KS5/macro-glossary-aqa.html",
-      "preview": "metadata/previews/macro-glossary-aqa-copy.png"
+      "preview": "metadata/previews/macro-glossary.png"
     },
     {
       "id": "balancing-equations",

@@ -79,7 +79,7 @@ button { font: inherit; }
 .banner.hero h1 {
   font-size: clamp(34px, 6.2vw, 68px); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.05;
 }
-.banner.hero p { max-width: 640px; margin: 16px auto 0; font-size: clamp(15px, 1.6vw, 18px); font-weight: 500; text-shadow: 0 1px 8px rgba(51, 28, 80, .35); }
+.banner.hero p { max-width: 760px; margin: 16px auto 0; font-size: clamp(15px, 1.6vw, 18px); font-weight: 500; text-shadow: 0 1px 8px rgba(51, 28, 80, .35); }
 .banner.slim { padding: 18px 0; }
 .banner.slim h1 { font-size: clamp(24px, 3vw, 32px); }
 .banner .crumbs { padding-top: 0; color: rgba(255, 255, 255, .85); }
