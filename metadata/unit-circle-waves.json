@@ -1,0 +1,21 @@
+{
+  "id": "unit-circle-waves",
+  "title": "Unit Circle to Sine and Cosine Waves",
+  "subject": "Maths",
+  "topic": "Trigonometry",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "Sine",
+    "Cosine",
+    "Unit circle",
+    "Graphs"
+  ],
+  "author": "Ed Wiseman",
+  "dateAdded": "2026-12-06",
+  "introduction": "Drag a point around the unit circle and watch the sine and cosine graphs update together. The point's vertical coordinate is sin(a) and its horizontal coordinate is cos(a), and the matching points are marked on both graphs.\n\nUseful for showing where the graphs of sin and cos come from, why they repeat every 360°, and how their values change sign around the circle.",
+  "instructions": "Drag point P around the circle, or move the angle slider.\nUse the buttons to jump to 0°, 30°, 45°, 90°, 180°, 270° or 360°.\nPress 'Animate' to send P round the circle.",
+  "entry": "interactives/Maths/KS5/unit-circle-waves.html",
+  "preview": "metadata/previews/unit-circle-waves.png"
+}

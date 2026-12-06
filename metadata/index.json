@@ -1,7 +1,28 @@
 {
-  "generated": "2026-12-06T18:45:47Z",
-  "count": 14,
+  "generated": "2026-12-06T18:51:55Z",
+  "count": 17,
   "interactives": [
+    {
+      "id": "cuboid-line-plane-angle",
+      "title": "Angle Between a Line and a Plane",
+      "subject": "Maths",
+      "topic": "Trigonometry: 3D",
+      "levels": [
+        "GCSE"
+      ],
+      "tags": [
+        "3D trigonometry",
+        "Line and plane",
+        "Projection",
+        "Cuboids"
+      ],
+      "author": "Ed Wiseman",
+      "dateAdded": "2026-12-06",
+      "introduction": "Students pick a face of a cuboid and a line from a vertex on that face to a vertex off it, then click the vertex that completes the right-angled triangle needed to find the angle between the line and the plane.\n\nA wrong choice gets feedback explaining why that triangle doesn't give the angle. A correct choice draws the projection onto the plane and the perpendicular in 3D, alongside the right-angled triangle in 2D with the tan ratio. The cuboid's dimensions can be changed.",
+      "instructions": "Choose a face and the two vertices of the line from the menus.\nDrag the cuboid to rotate it.\nClick the vertex that completes the right-angled triangle.\nTick 'Show angle value' to reveal the angle, and change AB, AD and AE to try other cuboids.",
+      "entry": "interactives/Maths/KS4/cuboid-line-plane-angle.html",
+      "preview": "metadata/previews/cuboid-line-plane-angle.png"
+    },
     {
       "id": "binomial-expansion-lab",
       "title": "Binomial Expansion Lab",
@@ -22,6 +43,27 @@
       "instructions": "Choose an expansion from the menu in the title bar.\nPress 'Add a term' (or 'Play') and compare the expansion with the exact curve.\nWatch the two test values of x: one inside the valid range, one outside.\nWork through the nine questions in 'Check your understanding'.",
       "entry": "interactives/Maths/KS5/binomial-expansion-lab/index.html",
       "preview": "metadata/previews/binomial-expansion-lab.png"
+    },
+    {
+      "id": "cuboid-sections",
+      "title": "Cuboid Sections: 3D Trigonometry",
+      "subject": "Maths",
+      "topic": "Trigonometry: 3D",
+      "levels": [
+        "GCSE"
+      ],
+      "tags": [
+        "3D trigonometry",
+        "Pythagoras",
+        "Space diagonal",
+        "Cuboids"
+      ],
+      "author": "Ed Wiseman",
+      "dateAdded": "2026-12-06",
+      "introduction": "A cuboid that students can rotate in any direction, with a triangle drawn through any three of its vertices. It helps students see the right-angled triangles inside a 3D shape before they use Pythagoras or trigonometry on them.\n\nThe default triangle ACG joins a base diagonal, a vertical edge and the space diagonal, the classic set-up for finding the length of a space diagonal or the angle it makes with the base.",
+      "instructions": "Drag the cuboid to rotate it.\nChoose three vertices to draw the triangle through them.\nPress 'Face-on to triangle' to see the triangle in its true shape.\nUse 'View from above' to see the base diagonal as a plan view.",
+      "entry": "interactives/Maths/KS4/cuboid-sections.html",
+      "preview": "metadata/previews/cuboid-sections.png"
     },
     {
       "id": "dijkstra-tracer",
@@ -94,6 +136,27 @@
       "instructions": "Load an example from the title bar, or select START and click blocks in the palette to build your own.\nDouble-click a block (or select it and type) to edit it.\nOpen the Code tab to see the flowchart as Python.\nPress Simulate, then Step or Run, and watch the variables and trace table.\nUse Save… to keep your flowchart and Image to export it.",
       "entry": "interactives/Computer Science/KS5/flowchart-designer/index.html",
       "preview": "metadata/previews/flowchart-designer.png"
+    },
+    {
+      "id": "unit-circle-waves",
+      "title": "Unit Circle to Sine and Cosine Waves",
+      "subject": "Maths",
+      "topic": "Trigonometry",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "Sine",
+        "Cosine",
+        "Unit circle",
+        "Graphs"
+      ],
+      "author": "Ed Wiseman",
+      "dateAdded": "2026-12-06",
+      "introduction": "Drag a point around the unit circle and watch the sine and cosine graphs update together. The point's vertical coordinate is sin(a) and its horizontal coordinate is cos(a), and the matching points are marked on both graphs.\n\nUseful for showing where the graphs of sin and cos come from, why they repeat every 360°, and how their values change sign around the circle.",
+      "instructions": "Drag point P around the circle, or move the angle slider.\nUse the buttons to jump to 0°, 30°, 45°, 90°, 180°, 270° or 360°.\nPress 'Animate' to send P round the circle.",
+      "entry": "interactives/Maths/KS5/unit-circle-waves.html",
+      "preview": "metadata/previews/unit-circle-waves.png"
     },
     {
       "id": "zeta-primes",

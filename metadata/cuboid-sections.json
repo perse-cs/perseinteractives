@@ -1,0 +1,21 @@
+{
+  "id": "cuboid-sections",
+  "title": "Cuboid Sections: 3D Trigonometry",
+  "subject": "Maths",
+  "topic": "Trigonometry: 3D",
+  "levels": [
+    "GCSE"
+  ],
+  "tags": [
+    "3D trigonometry",
+    "Pythagoras",
+    "Space diagonal",
+    "Cuboids"
+  ],
+  "author": "Ed Wiseman",
+  "dateAdded": "2026-12-06",
+  "introduction": "A cuboid that students can rotate in any direction, with a triangle drawn through any three of its vertices. It helps students see the right-angled triangles inside a 3D shape before they use Pythagoras or trigonometry on them.\n\nThe default triangle ACG joins a base diagonal, a vertical edge and the space diagonal, the classic set-up for finding the length of a space diagonal or the angle it makes with the base.",
+  "instructions": "Drag the cuboid to rotate it.\nChoose three vertices to draw the triangle through them.\nPress 'Face-on to triangle' to see the triangle in its true shape.\nUse 'View from above' to see the base diagonal as a plan view.",
+  "entry": "interactives/Maths/KS4/cuboid-sections.html",
+  "preview": "metadata/previews/cuboid-sections.png"
+}

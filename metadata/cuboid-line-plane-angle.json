@@ -1,0 +1,21 @@
+{
+  "id": "cuboid-line-plane-angle",
+  "title": "Angle Between a Line and a Plane",
+  "subject": "Maths",
+  "topic": "Trigonometry: 3D",
+  "levels": [
+    "GCSE"
+  ],
+  "tags": [
+    "3D trigonometry",
+    "Line and plane",
+    "Projection",
+    "Cuboids"
+  ],
+  "author": "Ed Wiseman",
+  "dateAdded": "2026-12-06",
+  "introduction": "Students pick a face of a cuboid and a line from a vertex on that face to a vertex off it, then click the vertex that completes the right-angled triangle needed to find the angle between the line and the plane.\n\nA wrong choice gets feedback explaining why that triangle doesn't give the angle. A correct choice draws the projection onto the plane and the perpendicular in 3D, alongside the right-angled triangle in 2D with the tan ratio. The cuboid's dimensions can be changed.",
+  "instructions": "Choose a face and the two vertices of the line from the menus.\nDrag the cuboid to rotate it.\nClick the vertex that completes the right-angled triangle.\nTick 'Show angle value' to reveal the angle, and change AB, AD and AE to try other cuboids.",
+  "entry": "interactives/Maths/KS4/cuboid-line-plane-angle.html",
+  "preview": "metadata/previews/cuboid-line-plane-angle.png"
+}
