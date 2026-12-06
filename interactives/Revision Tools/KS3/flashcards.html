@@ -127,10 +127,22 @@ select{padding-right:28px;appearance:none;
 .stats td{border-bottom:1px solid var(--line);padding:9px 10px}
 .stats td.n,.stats th.n{text-align:right;font-variant-numeric:tabular-nums}
 .session{max-width:780px;margin:0 auto}
-.session-head{display:flex;gap:14px;align-items:baseline;margin-bottom:14px;font-size:14px}
+.session.wide{max-width:1080px}
+.session-head{display:flex;gap:14px;align-items:center;margin-bottom:14px;font-size:14px;flex-wrap:wrap}
+.session-head select{height:30px;font-size:13px;padding:0 26px 0 9px;background-position:right 9px center}
+.tag{font-size:11.5px;border:1px solid var(--warn);color:var(--warn);border-radius:999px;padding:0 8px;line-height:18px}
 .flash{border:1px solid var(--line-2);border-radius:14px;min-height:300px;padding:36px 40px;display:flex;flex-direction:column;justify-content:center}
+.flash.can-flip{cursor:pointer}
+.flash.can-flip:hover{border-color:var(--ink-2)}
 .flash .vdraw img{max-width:100%;margin:0 auto}
-.flash-divider{border-top:1px dashed var(--line-2);margin:26px -40px}
+.flash-face{min-width:0}
+.flash.stack #sAWrap{border-top:1px dashed var(--line-2);margin:26px -40px 0;padding:26px 40px 0}
+.flash.side.revealed{flex-direction:row;align-items:center}
+.flash.side.revealed .flash-face{flex:1 1 0}
+.flash.side #sAWrap{border-left:1px dashed var(--line-2);margin-left:32px;padding-left:32px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.flash.side #sAWrap[hidden]{display:none}
+#sAWrap:not([hidden]){animation:faceIn .2s ease}
+@keyframes faceIn{from{opacity:0;transform:translateY(4px)}}
 .flash-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
 .session-actions{display:flex;gap:10px;justify-content:center;margin-top:20px}
 .session-actions .btn{height:44px;padding:0 22px;min-width:180px}
@@ -166,6 +178,9 @@ dialog h2{font-size:21px;font-weight:650;letter-spacing:-.02em;margin:0 0 6px}
   .card-row .face + .face{border-left:0;border-top:1px solid var(--line)}
   .top,main,.banner{padding-left:14px;padding-right:14px}
   .flash{padding:24px}
+  .flash.stack #sAWrap{margin:22px -24px 0;padding:22px 24px 0}
+  .flash.side.revealed{flex-direction:column;align-items:stretch}
+  .flash.side #sAWrap{border-left:0;margin:22px -24px 0;padding:22px 24px 0;border-top:1px dashed var(--line-2)}
 }
 
 #printArea{display:none}
@@ -264,7 +279,13 @@ dialog h2{font-size:21px;font-weight:650;letter-spacing:-.02em;margin:0 0 6px}
             <option value="">All cards</option>
           </select></label>
         <label class="field"><span>Order</span>
-          <select id="pOrder"><option value="shuffle">Shuffled</option><option value="order">In order</option></select></label>
+          <select id="pOrder" data-pref><option value="shuffle">Shuffled</option><option value="order">In order</option></select></label>
+        <label class="field"><span>How many</span>
+          <select id="pLimit" data-pref><option value="0">All matching cards</option><option value="10">10 cards</option><option value="20">20 cards</option><option value="50">50 cards</option></select></label>
+        <label class="field"><span>Show first</span>
+          <select id="pDir" data-pref><option value="front">Front (answer with back)</option><option value="back">Back (answer with front)</option><option value="mixed">Mixed — either side</option></select></label>
+        <label class="field"><span>Not yet secure cards</span>
+          <select id="pRepeat" data-pref><option value="repeat">Repeat later this session</option><option value="once">Don't repeat</option></select></label>
       </div>
       <div style="display:flex;gap:14px;align-items:center">
         <button class="btn primary" id="pStart">Start</button><span class="muted" id="pCount"></span>
@@ -273,11 +294,18 @@ dialog h2{font-size:21px;font-weight:650;letter-spacing:-.02em;margin:0 0 6px}
     </div>
 
     <div id="prSession" class="session" hidden>
-      <div class="session-head"><strong id="sProgress"></strong><span class="muted" id="sTags"></span><span class="spacer"></span><button class="link" id="sEnd">End session</button></div>
+      <div class="session-head"><strong id="sProgress"></strong><span class="muted" id="sTags"></span><span class="tag" id="sAgainTag" hidden>Again</span><span class="spacer"></span>
+        <select id="sView" data-pref aria-label="When the card is flipped" title="When the card is flipped">
+          <option value="answer">Flip: show answer only</option>
+          <option value="stack">Flip: both sides, stacked</option>
+          <option value="side">Flip: both sides, side by side</option>
+        </select>
+        <button class="link" id="sUndo" title="Undo last answer (Z)" hidden>Undo</button>
+        <button class="link" id="sEnd">End session</button></div>
       <div class="progress"><i id="sBar"></i></div>
-      <div class="flash">
-        <div><div class="flash-label">Front</div><div id="sFront"></div></div>
-        <div id="sBackWrap" hidden><div class="flash-divider"></div><div class="flash-label">Back</div><div id="sBack"></div></div>
+      <div class="flash" id="sCard">
+        <div class="flash-face" id="sQWrap"><div class="flash-label" id="sQLabel">Front</div><div id="sQ"></div></div>
+        <div class="flash-face" id="sAWrap" hidden><div class="flash-label" id="sALabel">Back</div><div id="sA"></div></div>
       </div>
       <div class="session-actions" id="sReveal"><button class="btn primary" id="sShow">Show answer<kbd>Space</kbd></button></div>
       <div class="session-actions" id="sJudge" hidden>
@@ -291,6 +319,7 @@ dialog h2{font-size:21px;font-weight:650;letter-spacing:-.02em;margin:0 0 6px}
       <div class="big" id="dScore"></div>
       <p class="muted" id="dDetail"></p>
       <div class="session-actions">
+        <button class="btn" id="dUndo">Undo last answer</button>
         <button class="btn" id="dAgain">Practise the ones not yet secure</button>
         <button class="btn primary" id="dBack">Done</button>
       </div>
@@ -854,12 +883,24 @@ function updatePracticeCount() {
   $('#pCount').textContent = state.cards.length ? `${n} card${n === 1 ? '' : 's'} match` : 'Make some cards first.';
   $('#pStart').disabled = !n;
 }
+/* Practice options are remembered between visits. */
+const PREF_IDS = ['pOrder', 'pLimit', 'pDir', 'pRepeat', 'sView'];
+function savePrefs() { Store.set('practicePrefs', Object.fromEntries(PREF_IDS.map(id => [id, $('#' + id).value]))).catch(() => {}); }
+async function loadPrefs() {
+  let p; try { p = await Store.get('practicePrefs'); } catch {}
+  if (!p || typeof p !== 'object') return;
+  for (const id of PREF_IDS) { const s = $('#' + id); if ([...s.options].some(o => o.value === p[id])) s.value = p[id]; }
+}
 function startPractice(ids) {
   let cards = ids ? ids.map(id => state.cards.find(c => c.id === id)).filter(Boolean) : practiceMatches();
   if (!cards.length) return;
   if ($('#pOrder').value === 'shuffle') { for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; } }
   else cards = sortCards(cards);
-  state.practice = { ids: cards.map(c => c.id), i: 0, revealed: false, secure: 0, notyet: 0, missed: [] };
+  const limit = +$('#pLimit').value;
+  if (!ids && limit) cards = cards.slice(0, limit);
+  const dir = $('#pDir').value, flip = {};
+  for (const c of cards) flip[c.id] = dir === 'back' || (dir === 'mixed' && Math.random() < 0.5);
+  state.practice = { ids: cards.map(c => c.id), i: 0, revealed: false, flip, repeat: $('#pRepeat').value === 'repeat', history: [], missed: [] };
   $('#prSetup').hidden = true; $('#prDone').hidden = true; $('#prSession').hidden = false;
   showPracticeCard();
 }
@@ -867,22 +908,40 @@ function showPracticeCard() {
   const P = state.practice, c = state.cards.find(x => x.id === P.ids[P.i]);
   if (!c) { P.i++; return P.i < P.ids.length ? showPracticeCard() : finishPractice(); }
   P.revealed = false;
+  const rev = P.flip[c.id], blank = '<span class="muted">(blank)</span>';
   $('#sProgress').textContent = `Card ${P.i + 1} of ${P.ids.length}`;
   $('#sTags').textContent = [c.topic, ...(c.subtopics || [])].join(' · ');
+  $('#sAgainTag').hidden = P.ids.indexOf(c.id) === P.i; // an earlier copy means this card is being repeated
   $('#sBar').style.width = (P.i / P.ids.length * 100) + '%';
-  $('#sFront').innerHTML = sideHTML(c.front) || '<span class="muted">(blank)</span>';
-  $('#sBack').innerHTML = sideHTML(c.back) || '<span class="muted">(blank)</span>';
-  $('#sBackWrap').hidden = true; $('#sReveal').hidden = false; $('#sJudge').hidden = true;
+  $('#sQLabel').textContent = rev ? 'Back' : 'Front';
+  $('#sALabel').textContent = rev ? 'Front' : 'Back';
+  $('#sQ').innerHTML = sideHTML(rev ? c.back : c.front) || blank;
+  $('#sA').innerHTML = sideHTML(rev ? c.front : c.back) || blank;
+  $('#sUndo').hidden = !P.history.length;
+  $('#sReveal').hidden = false; $('#sJudge').hidden = true;
+  layoutFlash();
+}
+/* How the card looks: before flipping only the question shows; after, the answer alone or both sides. */
+function layoutFlash() {
+  const P = state.practice, view = $('#sView').value, revealed = !!(P && P.revealed);
+  const card = $('#sCard');
+  card.className = 'flash ' + view + (revealed ? ' revealed' : ' can-flip');
+  $('#sQWrap').hidden = revealed && view === 'answer';
+  $('#sAWrap').hidden = !revealed;
+  $('#prSession').classList.toggle('wide', view === 'side');
 }
 function revealPractice() {
   const P = state.practice; if (!P || P.revealed) return;
-  P.revealed = true; $('#sBackWrap').hidden = false; $('#sReveal').hidden = true; $('#sJudge').hidden = false;
+  P.revealed = true; $('#sReveal').hidden = true; $('#sJudge').hidden = false;
+  layoutFlash();
 }
 async function judgePractice(result) {
   const P = state.practice; if (!P || !P.revealed) return;
   P.revealed = false; // block double-judging while saving
-  const c = state.cards.find(x => x.id === P.ids[P.i]);
-  P[result]++; if (result === 'notyet') P.missed.push(P.ids[P.i]);
+  const id = P.ids[P.i], c = state.cards.find(x => x.id === id);
+  const h = { i: P.i, id, result, requeued: false, prev: c ? { status: c.status, reviews: c.reviews, updated: c.updated } : null };
+  if (result === 'notyet' && P.repeat) { P.ids.push(id); h.requeued = true; }
+  P.history.push(h);
   P.i++;
   if (P.i < P.ids.length) showPracticeCard(); else finishPractice();
   if (c) {
@@ -890,12 +949,33 @@ async function judgePractice(result) {
     try { await Store.putCard(c); await markChanged(); } catch (e) { toast('Could not save progress: ' + e.message, 6000); }
   }
 }
+async function undoPractice() {
+  const P = state.practice; if (!P || !P.history.length) return;
+  const h = P.history.pop();
+  if (h.requeued) P.ids.pop();
+  P.i = h.i;
+  $('#prDone').hidden = true; $('#prSession').hidden = false;
+  showPracticeCard();
+  toast('Undone — try this card again');
+  const c = state.cards.find(x => x.id === h.id);
+  if (c && h.prev) {
+    Object.assign(c, h.prev);
+    try { await Store.putCard(c); await markChanged(); } catch (e) { toast('Could not save: ' + e.message, 6000); }
+  }
+}
 function finishPractice() {
   const P = state.practice;
+  const first = new Map(), last = new Map();
+  for (const h of P.history) { if (!first.has(h.id)) first.set(h.id, h.result); last.set(h.id, h.result); }
+  const n = first.size, secure = [...first.values()].filter(r => r === 'secure').length;
+  P.missed = [...last].filter(([, r]) => r === 'notyet').map(([id]) => id);
   $('#prSession').hidden = true; $('#prDone').hidden = false;
-  $('#dScore').textContent = `${P.secure} / ${P.secure + P.notyet}`;
-  $('#dDetail').textContent = `${P.secure} secure · ${P.notyet} not yet secure`;
+  $('#dScore').textContent = `${secure} / ${n}`;
+  $('#dDetail').textContent = P.repeat
+    ? `${secure} secure first time · ${n - secure} needed another go` + (P.missed.length ? ` · ${P.missed.length} still not yet secure` : '')
+    : `${secure} secure · ${n - secure} not yet secure`;
   $('#dAgain').hidden = !P.missed.length;
+  $('#dUndo').hidden = !P.history.length;
 }
 
 /* ---------- export (clipboard + PDF) ---------- */
@@ -1255,15 +1335,23 @@ function wire() {
   $('#sShow').addEventListener('click', revealPractice);
   $('#sSecure').addEventListener('click', () => judgePractice('secure'));
   $('#sNotYet').addEventListener('click', () => judgePractice('notyet'));
-  $('#sEnd').addEventListener('click', () => (state.practice && state.practice.i > 0 ? finishPractice() : renderPracticeSetup()));
+  $('#sEnd').addEventListener('click', () => (state.practice && state.practice.history.length ? finishPractice() : renderPracticeSetup()));
+  $('#sCard').addEventListener('click', () => { if (!getSelection().toString()) revealPractice(); });
+  $('#sUndo').addEventListener('click', undoPractice);
+  $('#dUndo').addEventListener('click', undoPractice);
+  $$('[data-pref]').forEach(s => s.addEventListener('change', () => { savePrefs(); s.blur(); }));
+  $('#sView').addEventListener('change', layoutFlash);
   $('#dAgain').addEventListener('click', () => startPractice(state.practice.missed));
   $('#dBack').addEventListener('click', renderPracticeSetup);
   document.addEventListener('keydown', e => {
-    if (state.view !== 'practice' || !state.practice || $('#prSession').hidden || anyDialogOpen()) return;
+    if (state.view !== 'practice' || !state.practice || anyDialogOpen()) return;
     if (e.target.closest('input,select,textarea,[contenteditable],button')) return;
-    if ((e.key === ' ' || e.key === 'Enter') && !state.practice.revealed) { e.preventDefault(); revealPractice(); }
-    else if (e.key === '1' && state.practice.revealed) judgePractice('notyet');
-    else if (e.key === '2' && state.practice.revealed) judgePractice('secure');
+    const P = state.practice;
+    if ((e.key === 'z' || e.key === 'Z') && !e.altKey && P.history.length && !($('#prSession').hidden && $('#prDone').hidden)) { e.preventDefault(); undoPractice(); return; }
+    if ($('#prSession').hidden) return;
+    if ((e.key === ' ' || e.key === 'Enter') && !P.revealed) { e.preventDefault(); revealPractice(); }
+    else if (e.key === '1' && P.revealed) judgePractice('notyet');
+    else if (e.key === '2' && P.revealed) judgePractice('secure');
   });
 
   $('#bdDownload').addEventListener('click', downloadBackup);
@@ -1287,6 +1375,7 @@ async function init() {
   catch (e) { console.error(e); toast('Could not read saved cards: ' + e.message, 8000); }
   for (const k of ['lastBackupAt', 'lastFolderBackupAt', 'lastChangeAt', 'activeMs']) B[k] = +(await Store.get(k)) || 0;
   B.lastFile = (await Store.get('lastFile')) || '';
+  await loadPrefs();
   if (Store.mode === 'ls') $('#storeNote').textContent = 'This browser is storing cards in a limited way — keep regular backups, or use Chrome or Edge.';
   await restoreFolderOnStartup();
   updateBackupUI();
