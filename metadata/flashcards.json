@@ -1,0 +1,25 @@
+{
+  "id": "flashcards",
+  "title": "Flashcards",
+  "subject": "Revision Tools",
+  "topic": "Independent Consolidation",
+  "levels": [
+    "KS3",
+    "GCSE",
+    "IGCSE",
+    "A Level",
+    "IB"
+  ],
+  "tags": [
+    "Retrieval practice",
+    "Self-testing",
+    "Browser storage",
+    "Backups"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-12-06",
+  "introduction": "A flashcard app students can use in any subject to consolidate their learning independently. Each card can hold formatted text boxes (bold, bullets, superscripts and subscripts) and hand-drawn diagrams on either side. Cards are organised by topic and optional sub-topic tags, and students practise a filtered set, marking each card Secure or Not yet secure so they can focus on what still needs work.\n\nIt also demonstrates the principles of using local browser storage. Cards are saved only in the student's own browser on their own computer: nothing is stored on any web server, so there are no personal data issues. Because browser data can be cleared or left behind on another computer, the app reduces the risk of lost work in two ways. Export copies the cards as tables to paste into OneNote, Word or Teams, or saves them as a PDF. Back up downloads a backup file or, in Chrome and Edge, saves backups automatically to a chosen folder such as OneDrive, and a backup can be restored at any time.",
+  "instructions": "Press 'New card', give it a topic, then add text boxes or diagrams to the front and back.\nOn the Cards page, search and filter by topic, sub-topic or status.\nOpen 'Practise', choose which cards to revise and mark each one Secure or Not yet secure.\nUse 'Back up' to download a backup or connect a backup folder (Chrome or Edge).\nUse 'Export' to copy the cards as a table or save them as a PDF.\nOn another computer or browser, use 'Restore from a backup file…' to bring the cards back.",
+  "entry": "interactives/Revision Tools/KS3/flashcards.html",
+  "preview": "metadata/previews/flashcards.png"
+}
