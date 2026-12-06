@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06T19:59:56Z",
-  "count": 20,
+  "generated": "2026-12-06T20:16:27Z",
+  "count": 19,
   "interactives": [
     {
       "id": "cuboid-line-plane-angle",
@@ -348,28 +348,6 @@
       "instructions": "Move the demand and supply sliders to shift each curve.\nTry the scenario buttons and read the explanations.\nTick 'Maximum price' and lower it below equilibrium to create a shortage.",
       "entry": "interactives/Economics/KS4/supply-demand/index.html",
       "preview": "metadata/previews/supply-demand.png"
-    },
-    {
-      "id": "unit-circle",
-      "title": "Unit Circle Explorer",
-      "subject": "Maths",
-      "topic": "Trigonometry",
-      "levels": [
-        "GCSE",
-        "A Level"
-      ],
-      "tags": [
-        "Sine",
-        "Cosine",
-        "Tangent",
-        "CAST"
-      ],
-      "author": "Paul Baker",
-      "dateAdded": "2026-10-21",
-      "introduction": "See where the sine and cosine graphs come from. As a point moves around the unit circle, its height and horizontal distance are traced out as sin θ and cos θ.\n\nIdeal for introducing trigonometric graphs, exact values and the CAST diagram.",
-      "instructions": "Drag the white point around the circle, or use the θ slider.\nPress 'Animate' to watch the graphs being drawn.\nTick 'Snap to 15°' to explore exact values.",
-      "entry": "interactives/Maths/KS4/unit-circle.html",
-      "preview": "metadata/previews/unit-circle.png"
     },
     {
       "id": "gas-particles",
