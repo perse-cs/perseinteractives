@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Equilibrium by Radiation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom tool for the board: big, calm, legible from the back row
+   IDEA two baize trays of the dice-and-counters game facing each other, with photons flying across the gap
+   PICTURE one live canvas: object A, the radiation gap, object B; below it the two mean energies converging
+   COLOUR white ground, baize green trays, object A orange-red, object B blue, photons yellow
+   TYPE Rubik 800 for titles + Atkinson Hyperlegible for everything read
+   LAYOUT controls strip, then the two objects side by side with the gap between; charts below; on a phone the objects stack and photons travel vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14201a,#eaf1ec);--soft:light-dark(#55635b,#a9b8af);--line:light-dark(#d5ddd8,#2c3b33);--panel:light-dark(#f3f6f4,#16221b);--felt:light-dark(#1f6b47,#1b5a3d);--feltdk:light-dark(#174f35,#123b28);--a:light-dark(#d9480f,#ff7a45);--b:light-dark(#1f5fbf,#6ea3ff);--counter:#f5c518;--hot:#fff6cf;--gap:light-dark(#eef1ef,#121c16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font:800 clamp(30px,4vw,46px)/1.05 Rubik,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:600 21px/1.2 Rubik,system-ui,sans-serif;margin:0 0 8px}
+.lede{margin:0;max-width:72ch;color:var(--soft)}
+.lede b{color:var(--ink)}
+.ca{color:var(--a)}.cb{color:var(--b)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:16px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.field{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+select,button{font:inherit;font-size:16px;color:var(--ink);min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+select{padding:6px 10px}
+button{padding:6px 16px;cursor:pointer;font-weight:700}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+button.go{background:var(--felt);border-color:var(--felt);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.grp{display:flex;flex-wrap:wrap;gap:10px;padding-right:14px;border-right:1px solid var(--line)}
+.grp:last-of-type{border-right:0}
+.stage{position:relative;margin-top:18px;background:var(--gap);border-radius:16px;min-height:440px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.event{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:52px;margin-top:8px;font-size:15px}
+.dice{display:flex;gap:5px}
+.die{width:34px;height:34px;border-radius:7px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:4px;gap:1px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);background:#55635b}
+.die i{border-radius:50%;margin:1px}
+.die i.on{background:#fff}
+.die.a{background:var(--a)}.die.b{background:var(--b)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
+.card{padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--line)}
+.card.a{border-top-color:var(--a)}.card.b{border-top-color:var(--b)}.card.m{border-top-color:var(--counter)}
+.card h3{margin:0 0 6px;font:600 17px/1.2 Rubik,system-ui,sans-serif}
+.big{font:800 clamp(26px,3vw,36px)/1.1 Rubik,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:5px;margin-top:5px}
+.row b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin-bottom:4px}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px}
+.sw.box{width:16px;height:14px;border-radius:3px}
+.sw.dash{height:0;border-top:3px dashed var(--soft);border-radius:0}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.lower ul,.lower ol{margin:0;padding-left:1.2em}
+.lower li{margin-bottom:8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:900px){.charts,.lower{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.stage{min-height:640px}.grp{border-right:0;padding-right:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Two objects, one temperature</h1>
+<p class="lede">Inside each object, molecules play the dice game and pass quanta between themselves. Between the objects, a molecule can <b>emit</b> a quantum as a photon, and a molecule in the other object <b>absorbs</b> it. Both objects emit, but the hotter one emits more, so energy flows from <b class="ca">object A</b> to <b class="cb">object B</b> until their mean energies per molecule match.</p>
+<div class="controls">
+  <div class="grp">
+    <label class="field" for="na">Object A: molecules<select id="na"><option value="36">36</option><option value="100" selected>100</option><option value="400">400</option></select></label>
+    <label class="field" for="qa">A: quanta each at start<select id="qa"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+  </div>
+  <div class="grp">
+    <label class="field" for="nb">Object B: molecules<select id="nb"><option value="36">36</option><option value="100" selected>100</option><option value="400">400</option></select></label>
+    <label class="field" for="qb">B: quanta each at start<select id="qb"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  </div>
+  <label class="field" for="rad">Radiation<select id="rad"><option value="0.3333">1 move in 3</option><option value="0.1" selected>1 move in 10</option><option value="0.02">1 move in 50</option><option value="0">Off (objects insulated)</option></select></label>
+  <label class="field" for="speed">Run speed<select id="speed"><option value="slow">Slow: watch each move</option><option value="med">Medium</option><option value="fast" selected>Fast</option></select></label>
+  <div class="btns">
+    <button id="step" type="button">One move</button>
+    <button id="run" class="go" type="button">Run</button>
+    <button id="reset" type="button">Reset</button>
+  </div>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="stage"><canvas id="cv" role="img" aria-label="Two grids of molecules with photons passing between them"></canvas></div>
+<div class="event" id="event" aria-live="polite"></div>
+
+<div class="cards">
+  <div class="card a"><h3 class="ca">Object A</h3><div class="big" id="mA">3.00</div><div style="font-size:14px;color:var(--soft)">mean energy, quanta per molecule</div>
+    <div class="row"><span>Temperature from mean</span><b id="tA"></b></div><div class="row"><span>Total energy</span><b id="eA"></b></div></div>
+  <div class="card m"><h3>Radiation between them</h3><div class="big" id="net">0</div><div style="font-size:14px;color:var(--soft)">net quanta transferred from A to B</div>
+    <div class="row"><span>Photons A → B</span><b id="pAB">0</b></div><div class="row"><span>Photons B → A</span><b id="pBA">0</b></div></div>
+  <div class="card b"><h3 class="cb">Object B</h3><div class="big" id="mB">0.00</div><div style="font-size:14px;color:var(--soft)">mean energy, quanta per molecule</div>
+    <div class="row"><span>Temperature from mean</span><b id="tB"></b></div><div class="row"><span>Total energy</span><b id="eB"></b></div></div>
+</div>
+
+<div class="charts">
+  <section>
+    <h2>Mean energy per molecule over time</h2>
+    <div class="legend"><span class="key"><span class="sw" style="background:var(--a)"></span>Object A</span><span class="key"><span class="sw" style="background:var(--b)"></span>Object B</span><span class="key"><span class="sw dash"></span>Shared final value</span></div>
+    <div class="fig"><svg id="line" role="img" aria-label="Line chart of the mean energy per molecule of each object against the number of moves"></svg></div>
+  </section>
+  <section>
+    <h2>Spread of energies now</h2>
+    <div class="legend"><span class="key"><span class="sw box" style="background:var(--a)"></span>Object A</span><span class="key"><span class="sw box" style="background:var(--b)"></span>Object B</span></div>
+    <div class="fig"><svg id="hist" role="img" aria-label="Bar chart of the share of each object's molecules at each energy"></svg></div>
+  </section>
+</div>
+
+<div class="lower">
+  <section class="box">
+    <h2>What to look for</h2>
+    <ul>
+      <li>Photons go <b>both ways</b>. The cold object radiates too, but its molecules are less likely to hold a quantum, so fewer photons leave it. The <b>net</b> flow is from hot to cold: that net flow is the thermal energy transferred.</li>
+      <li>The total energy of the two objects never changes. What A loses, B gains.</li>
+      <li>At equilibrium the mean energies match, so the temperatures match, and both spreads take the same exponential shape. The photons keep flying, but equally in each direction.</li>
+      <li>Make B four times bigger (400 molecules). A cools a lot and B warms only a little: the bigger object has the bigger heat capacity.</li>
+      <li>Small objects never settle exactly. Their means wobble about the shared value, and the wobble shrinks as the objects get bigger.</li>
+      <li>Set radiation to <b>Off</b>: each object keeps its own energy, as if insulated.</li>
+    </ul>
+  </section>
+  <section class="box">
+    <h2>Play it with dice</h2>
+    <ol>
+      <li>Two pairs sit together. Table A puts 2 counters on every square of its 6 × 6 grid; table B starts empty.</li>
+      <li>Each table plays the usual game: dice pick a giver and a receiver on its own grid.</li>
+      <li>Every third move is a radiation move instead. The dice pick an emitter on your own grid. If it has a counter, hand the counter to the other table, whose dice pick the absorbing square.</li>
+      <li>Record the total counters on each table every 25 moves.</li>
+    </ol>
+    <p class="note">After 100 moves per table, A typically falls from 2 to about 1.5 quanta per molecule and B rises to about 0.5. The dice show the trend; set this page to 36 + 36 molecules, A at 2, B at 0 and radiation at 1 move in 3 to see it finish.</p>
+  </section>
+</div>
+</div></main>
+
+<span class="hide" id="c-felt" style="color:var(--felt)"></span><span class="hide" id="c-feltdk" style="color:var(--feltdk)"></span><span class="hide" id="c-counter" style="color:var(--counter)"></span><span class="hide" id="c-hot" style="color:var(--hot)"></span><span class="hide" id="c-a" style="color:var(--a)"></span><span class="hide" id="c-b" style="color:var(--b)"></span><span class="hide" id="c-ink" style="color:var(--ink)"></span>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const S={A:null,B:null,NA:100,NB:100,p:.1,events:0,pAB:0,pBA:0,QA0:0,hist:[],rec:5,last:null,running:false,t0:0,photons:[],speed:'fast'};
+let C={};
+const rgb=id=>(getComputedStyle($(id)).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
+function readColours(){C={felt:rgb('c-felt'),feltdk:rgb('c-feltdk'),counter:rgb('c-counter'),hot:rgb('c-hot'),a:rgb('c-a'),b:rgb('c-b'),ink:rgb('c-ink')}}
+const css=(a,al)=>al==null?`rgb(${a.map(Math.round).join(',')})`:`rgba(${a.map(Math.round).join(',')},${al})`;
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const mean=arr=>arr.reduce((s,v)=>s+v,0)/arr.length;
+function heatCol(e){if(e<=0)return css(C.feltdk);const t=Math.min(e/4,2);return t<=1?css(mix(mix(C.felt,C.counter,.25),C.counter,t)):css(mix(C.counter,C.hot,t-1))}
+const kT=q=>q<=0?'0':`${(1/Math.log(1+1/q)).toFixed(2)} ε`;
+
+function reset(){
+  S.NA=+$('na').value;S.NB=+$('nb').value;S.p=+$('rad').value;
+  S.A=new Int32Array(S.NA).fill(+$('qa').value);S.B=new Int32Array(S.NB).fill(+$('qb').value);
+  S.QA0=S.NA*+$('qa').value;S.events=0;S.pAB=0;S.pBA=0;S.rec=Math.max(2,Math.round((S.NA+S.NB)/40));S.last=null;S.photons=[];
+  S.hist=[[0,mean(S.A),mean(S.B)]];draw();
+}
+function move(){
+  const NA=S.NA,NB=S.NB,R=Math.random;let L;
+  if(R()<S.p){const i=Math.floor(R()*NA),j=Math.floor(R()*NB);
+    if(R()<.5){const ok=S.A[i]>0;if(ok){S.A[i]--;S.B[j]++;S.pAB++}L={k:'rad',from:'A',i,j,ok}}
+    else{const ok=S.B[j]>0;if(ok){S.B[j]--;S.A[i]++;S.pBA++}L={k:'rad',from:'B',i:j,j:i,ok}}
+    if(L.ok)S.photons.push({from:L.from,i:L.i,j:L.j,born:performance.now()});
+  }else{let g=Math.floor(R()*(NA+NB));const o=g<NA?'A':'B';if(o==='B')g-=NA;const arr=S[o],r=Math.floor(R()*arr.length),ok=arr[g]>0;if(ok){arr[g]--;arr[r]++}L={k:'shuf',o,g,r,ok}}
+  S.events++;S.last=L;
+  if(S.events%S.rec===0){S.hist.push([S.events,mean(S.A),mean(S.B)]);if(S.hist.length>700){S.hist=S.hist.filter((_,k)=>k%2===0);S.rec*=2}}
+}
+
+const cv=$('cv');let G=null;
+function layout(){
+  const W=cv.clientWidth,H=cv.clientHeight,vert=W<640;let boxes;
+  if(!vert){const gap=Math.max(70,W*.12),bw=(W-gap-32)/2;boxes={A:{x:16,y:44,w:bw,h:H-60},B:{x:16+bw+gap,y:44,w:bw,h:H-60}}}
+  else{const gap=80,bh=(H-gap-80)/2;boxes={A:{x:12,y:40,w:W-24,h:bh},B:{x:12,y:40+bh+gap+28,w:W-24,h:bh}}}
+  for(const k of ['A','B']){const b=boxes[k],n=k==='A'?S.NA:S.NB,c=Math.ceil(Math.sqrt(n)),r=Math.ceil(n/c),cell=Math.min((b.w-20)/c,(b.h-20)/r);b.c=c;b.cell=cell;b.ox=b.x+(b.w-cell*c)/2;b.oy=b.y+(b.h-cell*r)/2}
+  G={W,H,vert,boxes};
+}
+const centre=(k,i)=>{const b=G.boxes[k];return[b.ox+b.cell*(i%b.c+.5),b.oy+b.cell*(Math.floor(i/b.c)+.5)]};
+function drawCanvas(now){
+  const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  layout();const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  for(const k of ['A','B']){
+    const b=G.boxes[k],arr=S[k],col=k==='A'?C.a:C.b;
+    g.fillStyle=css(C.felt);g.beginPath();g.roundRect(b.x,b.y,b.w,b.h,14);g.fill();
+    g.lineWidth=5;g.strokeStyle=css(col);g.stroke();
+    g.fillStyle=css(col);g.font='800 18px Rubik,sans-serif';g.textAlign='left';g.textBaseline='alphabetic';
+    g.fillText(`Object ${k}`,b.x+4,b.y-12);
+    g.fillStyle=css(C.ink,.7);g.font='15px "Atkinson Hyperlegible",sans-serif';g.textAlign='right';
+    g.fillText(`${arr.length} molecules · mean ${mean(arr).toFixed(2)}`,b.x+b.w-4,b.y-12);
+    const cell=b.cell,L=S.last;
+    for(let i=0;i<arr.length;i++){const [cx,cy]=centre(k,i),e=arr[i];
+      if(cell>=40){const R=cell*.42;g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle=css(C.feltdk);g.fill();g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.3)';g.stroke();
+        const show=Math.min(e,7),cr=R*.42,step=Math.min(cr*.55,(R*1.2)/Math.max(show,1));
+        for(let q=0;q<show;q++){const y=cy+(show-1)*step/2-q*step;g.beginPath();g.ellipse(cx,y+2,cr,cr*.55,0,0,7);g.fillStyle='rgba(0,0,0,.35)';g.fill();g.beginPath();g.ellipse(cx,y,cr,cr*.55,0,0,7);g.fillStyle=css(C.counter);g.fill();g.lineWidth=1;g.strokeStyle='rgba(0,0,0,.45)';g.stroke()}
+        if(e>7){g.fillStyle='#fff';g.font='700 13px "Atkinson Hyperlegible",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('+'+(e-7),cx+R*.6,cy-R*.62)}
+      }else{const gp=cell>8?1.2:0;g.fillStyle=heatCol(e);g.fillRect(cx-cell/2+gp,cy-cell/2+gp,cell-2*gp,cell-2*gp);
+        if(cell>=20&&e>0){g.fillStyle='#14201a';g.font=`700 ${Math.min(14,cell*.5)}px "Atkinson Hyperlegible",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,cx,cy+1)}}
+      if(L&&S.speed==='slow'){let ring=null;
+        if(L.k==='shuf'&&L.o===k&&(i===L.g||i===L.r))ring=i===L.g?'#fff':'rgba(255,255,255,.75)';
+        if(L.k==='rad'&&((L.from===k&&i===L.i)||(L.from!==k&&i===L.j)))ring=css(C.counter);
+        if(ring){g.lineWidth=3.5;g.strokeStyle=ring;g.setLineDash(L.k==='shuf'&&i===L.r&&i!==L.g?[5,3]:[]);g.strokeRect(cx-cell/2+1.5,cy-cell/2+1.5,cell-3,cell-3);g.setLineDash([])}}
+    }
+  }
+  const life=S.speed==='slow'?900:S.speed==='med'?600:450;
+  S.photons=S.photons.filter(p=>now-p.born<life).slice(-40);
+  for(const p of S.photons){
+    const [x0,y0]=centre(p.from,p.i),[x1,y1]=centre(p.from==='A'?'B':'A',p.j),t=(now-p.born)/life,col=p.from==='A'?C.a:C.b;
+    const dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy,ny=ux,head=t*len,tail=Math.max(0,head-60);
+    g.beginPath();for(let s=tail;s<=head;s+=3){const w=Math.sin(s/6)*5,x=x0+ux*s+nx*w,y=y0+uy*s+ny*w;s===tail?g.moveTo(x,y):g.lineTo(x,y)}
+    g.lineWidth=5;g.strokeStyle=css(C.counter,.9);g.stroke();g.lineWidth=2;g.strokeStyle=css(col);g.stroke();
+    g.beginPath();g.arc(x0+ux*head,y0+uy*head,5,0,7);g.fillStyle=css(C.counter);g.fill();
+  }
+  if(S.p===0){g.fillStyle=css(C.ink,.6);g.font='700 15px "Atkinson Hyperlegible",sans-serif';g.textAlign='center';g.textBaseline='middle';
+    if(G.vert)g.fillText('Insulated: no radiation',W/2,G.boxes.A.y+G.boxes.A.h+40);else{const xm=(G.boxes.A.x+G.boxes.A.w+G.boxes.B.x)/2;g.save();g.translate(xm,H/2);g.rotate(-Math.PI/2);g.fillText('Insulated: no radiation',0,0);g.restore()}}
+}
+
+const dieHTML=(v,c)=>`<span class="die ${c}" aria-label="${v}">${[0,1,2,3,4,5,6,7,8].map(i=>`<i class="${PIPS[v].includes(i)?'on':''}"></i>`).join('')}</span>`;
+function where(k,i){const n=k==='A'?S.NA:S.NB;if(n===36){const r=Math.floor(i/6)+1,c=i%6+1;return{t:`row ${r}, column ${c}`,d:`<span class="dice">${dieHTML(r,k.toLowerCase())}${dieHTML(c,k.toLowerCase())}</span>`}}return{t:`molecule ${i+1}`,d:''}}
+function eventText(){
+  const L=S.last,el=$('event');
+  if(!L){el.innerHTML='<span>Most moves are collisions inside one object. Some moves are radiation: a molecule in one object emits a quantum and a molecule in the other absorbs it.</span>';return}
+  if(L.k==='shuf'){const a=where(L.o,L.g),b=where(L.o,L.r);el.innerHTML=`<b class="c${L.o.toLowerCase()}">Collision in object ${L.o}:</b>${a.d}<span>${a.t} gives to</span>${b.d}<span>${b.t}.</span><span>${L.ok?(L.g===L.r?'Same molecule: no change.':'One quantum moved.'):'The giver had nothing, so nothing happens.'}</span>`}
+  else{const to=L.from==='A'?'B':'A',a=where(L.from,L.i),b=where(to,L.j);el.innerHTML=`<b class="c${L.from.toLowerCase()}">Radiation from object ${L.from}:</b>${a.d}<span>${a.t} ${L.ok?'emits a photon, absorbed by':'has nothing to emit (would have gone to'}</span>${b.d}<span>${b.t} in object ${to}${L.ok?'.':').'}</span>`}
+}
+
+const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p};
+function drawLine(){
+  const s=$('line'),W=s.clientWidth,H=s.clientHeight,h=S.hist,m={l:52,r:74,t:12,b:46},pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const xmax=Math.max(S.events,100),eq=(sum(S.A)+sum(S.B))/(S.NA+S.NB);
+  const ymax=Math.max(1,...h.map(r=>Math.max(r[1],r[2])))*1.08,X=v=>m.l+pw*v/xmax,Y=v=>m.t+ph*(1-v/ymax);
+  let o='';const ys=ymax>3?1:ymax>1.5?.5:.25;
+  for(let v=0;v<=ymax;v+=ys)o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+5}" text-anchor="end">${+v.toFixed(2)}</text>`;
+  const xs=nice(xmax/(W<520?3:5));for(let v=0;v<=xmax;v+=xs)o+=`<text x="${X(v)}" y="${m.t+ph+20}" text-anchor="middle">${v.toLocaleString('en-GB')}</text>`;
+  o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
+  o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(eq)}" y2="${Y(eq)}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 5"/>`;
+  for(const [k,c] of [[1,'var(--a)'],[2,'var(--b)']])o+=`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" points="${h.map(r=>X(r[0]).toFixed(1)+','+Y(r[k]).toFixed(1)).join(' ')}"/>`;
+  const la=h.at(-1),ya=Y(la[1]),yb=Y(la[2]),sep=Math.abs(ya-yb)<18?(ya<yb?[-9,9]:[9,-9]):[0,0];
+  o+=`<text x="${m.l+pw+6}" y="${ya+5+sep[0]}" style="fill:var(--a);font-weight:700">A ${la[1].toFixed(2)}</text><text x="${m.l+pw+6}" y="${yb+5+sep[1]}" style="fill:var(--b);font-weight:700">B ${la[2].toFixed(2)}</text>`;
+  o+=`<text x="${m.l+pw/2}" y="${H-6}" text-anchor="middle">Moves</text><text transform="translate(14 ${m.t+ph/2}) rotate(-90)" text-anchor="middle">Quanta per molecule</text>`;
+  s.innerHTML=o;
+}
+const sum=a=>a.reduce((s,v)=>s+v,0);
+function counts(arr,L){const c=new Array(L+1).fill(0);for(const v of arr)c[Math.min(v,L)]++;return c.map(v=>100*v/arr.length)}
+function drawHist(){
+  const s=$('hist'),W=s.clientWidth,H=s.clientHeight;let mx=0;for(const v of S.A)mx=Math.max(mx,v);for(const v of S.B)mx=Math.max(mx,v);
+  const L=Math.min(Math.max(mx,5),12),ca=counts(S.A,L),cb=counts(S.B,L),m={l:44,r:10,t:12,b:46},pw=W-m.l-m.r,ph=H-m.t-m.b,band=pw/(L+1);
+  const ymax=Math.max(10,...ca,...cb),st=ymax>50?20:10,hi=Math.ceil(ymax/st)*st,Y=v=>m.t+ph*(1-v/hi);
+  let o='';for(let v=0;v<=hi;v+=st)o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+5}" text-anchor="end">${v}%</text>`;
+  const bw=Math.max(2,band*.36);
+  for(let e=0;e<=L;e++){const x=m.l+band*e+band/2;
+    o+=`<rect x="${x-bw-1}" y="${Y(ca[e])}" width="${bw}" height="${Y(0)-Y(ca[e])}" rx="2" fill="var(--a)"><title>A, ${e}${e===L&&L<mx?'+':''} quanta: ${ca[e].toFixed(1)}%</title></rect><rect x="${x+1}" y="${Y(cb[e])}" width="${bw}" height="${Y(0)-Y(cb[e])}" rx="2" fill="var(--b)"><title>B, ${e}${e===L&&L<mx?'+':''} quanta: ${cb[e].toFixed(1)}%</title></rect>`;
+    if(band>=18||e%2===0)o+=`<text x="${x}" y="${m.t+ph+20}" text-anchor="middle">${e}${e===L&&L<mx?'+':''}</text>`}
+  o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/><text x="${m.l+pw/2}" y="${H-6}" text-anchor="middle">Energy of a molecule (quanta)</text>`;
+  s.innerHTML=o;
+}
+function drawStats(){
+  const mA=mean(S.A),mB=mean(S.B),EA=sum(S.A),EB=sum(S.B);
+  $('mA').textContent=mA.toFixed(2);$('mB').textContent=mB.toFixed(2);$('tA').textContent='kT ≈ '+kT(mA);$('tB').textContent='kT ≈ '+kT(mB);
+  $('eA').textContent=EA.toLocaleString('en-GB')+' quanta';$('eB').textContent=EB.toLocaleString('en-GB')+' quanta';
+  $('net').textContent=(S.QA0-EA>0?'+':'')+(S.QA0-EA).toLocaleString('en-GB');$('pAB').textContent=S.pAB.toLocaleString('en-GB');$('pBA').textContent=S.pBA.toLocaleString('en-GB');
+}
+function draw(){drawCanvas(performance.now());drawLine();drawHist();drawStats();eventText()}
+
+let animating=false;
+function animatePhotons(){if(animating)return;animating=true;const f=t=>{drawCanvas(t);if(S.photons.length&&!S.running)requestAnimationFrame(f);else animating=false};requestAnimationFrame(f)}
+function loop(t){
+  if(!S.running)return;S.speed=$('speed').value;
+  if(S.speed==='slow'){if(t-S.t0>900){S.t0=t;move();draw()}else drawCanvas(t)}
+  else{const k=S.speed==='med'?1:Math.max(60,Math.round((S.NA+S.NB)/2));for(let i=0;i<k;i++)move();draw()}
+  requestAnimationFrame(loop);
+}
+function setRun(on){S.running=on;$('run').textContent=on?'Pause':'Run';if(on){S.t0=0;requestAnimationFrame(loop)}}
+
+$('step').onclick=()=>{S.speed='slow';move();draw();animatePhotons()};
+$('run').onclick=()=>setRun(!S.running);
+$('reset').onclick=()=>{setRun(false);reset()};
+for(const id of ['na','nb','qa','qb'])$(id).onchange=()=>{setRun(false);reset()};
+$('rad').onchange=()=>{S.p=+$('rad').value;draw()};
+$('speed').onchange=()=>{S.speed=$('speed').value};
+document.addEventListener('keydown',ev=>{if(ev.code==='Space'&&!/INPUT|SELECT|BUTTON|TEXTAREA/.test(ev.target.tagName)){ev.preventDefault();$('step').click()}});
+readColours();
+const ro=new ResizeObserver(()=>draw());ro.observe(cv);ro.observe($('line'));ro.observe($('hist'));
+const mo=new MutationObserver(()=>{readColours();draw()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColours();draw()});
+if(document.fonts)document.fonts.ready.then(draw);
+reset();
+}
+</script>
+</body>
+</html>

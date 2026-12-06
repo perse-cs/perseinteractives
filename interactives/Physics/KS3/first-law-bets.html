@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Law Bets for Pupils</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one left-aligned column of catalogue plates on Prussian blue, drawn like cyanotype
+     apparatus sheets. Question on the left, apparatus on the right. Sodium yellow marks whatever moves. */
+  --ground:#0d3355;
+  --deep:#082643;
+  --line:#eaf2f8;
+  --mute:#a9c1d4;
+  --rule:rgba(234,242,248,.24);
+  --sodium:#ffd257;
+  --rose:#ff9f8f;
+  --mint:#8ee6c2;
+  --display:"Old Standard TT","Iowan Old Style",Georgia,serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--line);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+a{color:var(--sodium);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sodium);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance}
+
+/* masthead */
+.mast{padding:clamp(36px,7vw,84px) 0 8px;display:grid;gap:22px}
+.mast .kicker{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--sodium)}
+.mast h1{font-style:italic;font-size:clamp(48px,9.5vw,116px);line-height:.92;letter-spacing:-.02em}
+.mast .lede{max-width:58ch;font-size:20px;color:var(--line)}
+.wave-fig{margin:0;display:grid;gap:10px}
+.wave-fig canvas{width:100%;aspect-ratio:1000/170;display:block;border:1px solid var(--rule);background:var(--deep)}
+.wave-cap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px}
+.wave-cap p{max-width:70ch}
+
+/* buttons */
+button,select,input{font:inherit;color:inherit}
+.ghost{background:none;border:1px solid var(--rule);color:var(--line);padding:8px 14px;min-height:44px;cursor:pointer}
+.ghost:hover{border-color:var(--line)}
+
+/* why + routine */
+.why{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,64px);padding:44px 0 52px;border-top:1px solid var(--rule);margin-top:36px}
+.why h2{font-size:34px;line-height:1.1;margin-bottom:14px}
+.why p{max-width:60ch}
+.why p+p{margin-top:12px}
+.why .cite{color:var(--mute);font-size:15px;margin-top:12px}
+.routine{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:step}
+.routine li{counter-increment:step;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:14px 0;border-top:1px solid var(--rule)}
+.routine li:first-child{border-top:0;padding-top:0}
+.routine li::before{content:counter(step);font-family:var(--display);font-style:italic;font-size:38px;line-height:1;color:var(--sodium)}
+.routine b{display:block;font-size:18px}
+.routine span{color:var(--mute)}
+
+/* plates */
+.plate{border-top:1px solid var(--line);padding:30px 0 46px;display:grid;gap:22px}
+.plate-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+.plate-no{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--sodium);min-width:92px}
+.plate-head h2{font-size:clamp(34px,5vw,52px);line-height:1.02;font-style:italic;flex:1 1 300px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute)}
+.tags span{border:1px solid var(--rule);padding:3px 10px}
+.plate-body{display:grid;grid-template-columns:minmax(280px,5fr) 8fr;gap:clamp(20px,3vw,36px);align-items:start}
+.ask{display:grid;gap:18px}
+.question{font-size:20px;line-height:1.45;max-width:46ch}
+.bets{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.bets legend{padding:0;margin-bottom:8px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.bet{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:9px 14px 9px 9px;background:transparent;border:1px solid var(--rule);cursor:pointer}
+.bet b{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule);font-family:var(--display);font-size:20px;font-weight:400}
+.bet em{font-style:normal;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.bet:hover:not(:disabled){border-color:var(--line)}
+.bet:disabled{cursor:default}
+.bet.picked{border-color:var(--sodium);background:rgba(255,210,87,.1)}
+.bet.picked b{background:var(--sodium);color:var(--deep);border-color:var(--sodium)}
+.bet.correct{border-color:var(--mint);background:rgba(142,230,194,.1)}
+.bet.correct b{background:var(--mint);color:var(--deep);border-color:var(--mint)}
+.bet.correct em{color:var(--mint)}
+.bet.wrong{border-color:var(--rose);border-style:dashed;background:none}
+.bet.wrong b{background:none;color:var(--rose);border-color:var(--rose)}
+.bet.wrong em{color:var(--rose)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.run{background:var(--sodium);color:var(--deep);border:1px solid var(--sodium);padding:10px 20px;min-height:48px;font-weight:700;cursor:pointer}
+.run:disabled{background:none;color:var(--mute);border:1px dashed var(--rule);font-weight:400;cursor:not-allowed}
+.extras{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--rule)}
+.extras[hidden]{display:none}
+.extras label{font-size:15px;color:var(--mute)}
+.extras output{color:var(--line);font-variant-numeric:tabular-nums}
+.extras select{background:var(--deep);border:1px solid var(--rule);padding:8px 10px;min-height:44px;width:100%}
+.extras input[type=range]{width:100%;accent-color:var(--sodium);min-height:32px}
+.verdict{min-height:1.55em;font-size:18px}
+.verdict strong{color:var(--mint)}
+.stage{margin:0;display:grid;gap:8px;min-width:0}
+.stage canvas{width:100%;aspect-ratio:720/380;display:block;border:1px solid var(--rule);background:var(--deep)}
+.stage figcaption{font-size:15px;color:var(--mute);max-width:70ch}
+
+.notes{border:1px solid var(--rule)}
+.notes summary{cursor:pointer;padding:12px 16px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;min-height:44px}
+.notes summary span{color:var(--mute);letter-spacing:.08em}
+.notes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule)}
+.notes-grid section{padding:16px 18px 20px;border-left:1px solid var(--rule)}
+.notes-grid section:first-child{border-left:0}
+.notes-grid h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:21px;margin-bottom:6px;color:var(--sodium)}
+.notes-grid p{font-size:16px;line-height:1.5}
+
+/* closing */
+.coda{border-top:1px solid var(--line);padding:44px 0 30px;display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,64px)}
+.coda h2{font-size:clamp(34px,5vw,52px);font-style:italic;line-height:1.02}
+.coda div{display:grid;gap:14px;max-width:60ch;font-size:19px}
+.foot{color:var(--mute);font-size:14px;padding:18px 0 48px;border-top:1px solid var(--rule)}
+
+@media (max-width:900px){
+  .why,.coda,.plate-body{grid-template-columns:1fr}
+  .notes-grid{grid-template-columns:1fr 1fr}
+  .notes-grid section:nth-child(odd){border-left:0}
+  .notes-grid section:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width:520px){
+  .notes-grid{grid-template-columns:1fr}
+  .notes-grid section{border-left:0;border-top:1px solid var(--rule)}
+  .notes-grid section:first-child{border-top:0}
+  .bet{grid-template-columns:34px 1fr}
+  .bet em{grid-column:2}
+  .bet em:empty{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker">Forces and motion, Year 7</p>
+  <h1>Place Your Bets</h1>
+  <p class="lede">Five questions about how things move. For each one, bet on what will happen before you run it. Being wrong is allowed.</p>
+</header>
+
+<section class="why">
+  <div>
+    <h2>How it works</h2>
+    <p>Each demonstration stays locked until you have chosen A, B or C. You get one bet, so think before you tap.</p>
+  </div>
+  <ol class="routine">
+    <li><div><b>Read</b><span>Read the question twice. Picture what will happen.</span></div></li>
+    <li><div><b>Bet</b><span>Choose A, B or C. Have a reason ready.</span></div></li>
+    <li><div><b>Run</b><span>Watch closely. Look at the numbers as well as the picture.</span></div></li>
+    <li><div><b>Explain</b><span>If your bet was wrong, work out why. Ask yourself what is doing the pushing or pulling.</span></div></li>
+  </ol>
+</section>
+
+<main id="plates"></main>
+
+<p class="foot">These simulations leave out air resistance, and include friction only where the question says so.</p>
+</div>
+
+<script>
+(() => {
+'use strict';
+const cssv = getComputedStyle(document.documentElement);
+const tok = n => cssv.getPropertyValue(n).trim();
+const C = {line:tok('--line'), mute:tok('--mute'), sodium:tok('--sodium'), rose:tok('--rose'), mint:tok('--mint'),
+           deep:tok('--deep'), grid:'rgba(234,242,248,0.06)', rule:'rgba(234,242,248,0.32)'};
+const FONT = '"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif';
+const W = 720, H = 380;
+
+function sizeCanvas(cv, w, h){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = cv.clientWidth || w;
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(cw * dpr * h / w);
+  const ctx = cv.getContext('2d'); const s = cv.width / w;
+  ctx.setTransform(s, 0, 0, s, 0, 0);
+  return ctx;
+}
+function bg(ctx, w = W, h = H){
+  ctx.setLineDash([]);
+  ctx.fillStyle = C.deep; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath();
+  for (let x = 40; x < w; x += 40){ ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); }
+  for (let y = 40; y < h; y += 40){ ctx.moveTo(0, y + .5); ctx.lineTo(w, y + .5); }
+  ctx.stroke();
+}
+function text(ctx, s, x, y, o = {}){
+  ctx.font = `${o.weight || 400} ${o.size || 15}px ${FONT}`;
+  ctx.fillStyle = o.color || C.line; ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'alphabetic';
+  ctx.fillText(s, x, y);
+}
+function disc(ctx, x, y, r, fill, stroke){
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke){ ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function seg(ctx, x1, y1, x2, y2, color, width = 1.5, dashed = false){
+  ctx.setLineDash(dashed ? [6, 6] : []); ctx.strokeStyle = color; ctx.lineWidth = width;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+}
+
+function arrow(ctx, x1, y, x2, color, dashed){
+  if (Math.abs(x2 - x1) < 3) return;
+  const d = x2 > x1 ? 1 : -1;
+  seg(ctx, x1, y, x2, y, color, 3, dashed);
+  ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(x2 + d * 11, y); ctx.lineTo(x2, y - 7); ctx.lineTo(x2, y + 7); ctx.closePath(); ctx.fill();
+}
+
+/* ---------- Plate I: smoother and smoother ---------- */
+function simSurfaces(){
+  const lanes = [{n: 'carpet', a: 4}, {n: 'wood', a: 1}, {n: 'ice', a: 0.4}, {n: 'no friction at all', a: 0}];
+  const v0 = 2, x0 = 70, S = 100, Tend = 7;
+  let t;
+  const st = (L, tt) => { if (!L.a) return {x: v0 * tt, v: v0}; const u = Math.min(tt, v0 / L.a); return {x: v0 * u - 0.5 * L.a * u * u, v: v0 - L.a * u}; };
+  return {
+    reset(){ t = 0; },
+    step(dt){ t = Math.min(Tend, t + dt); return t >= Tend; },
+    draw(ctx){
+      bg(ctx);
+      seg(ctx, x0, 36, x0, 352, C.mute, 1, true);
+      text(ctx, 'same push, 2 m/s', x0 + 8, 28, {color: C.mute, size: 13});
+      lanes.forEach((L, i) => {
+        const y = 78 + i * 82, idle = t === 0, ts = L.a ? v0 / L.a : Infinity;
+        const tc = idle ? (L.a ? ts : 0) : Math.min(t, ts);
+        const s = st(L, tc), col = L.a ? C.line : C.sodium;
+        seg(ctx, 30, y + 13, W, y + 13, C.rule, L.a ? 1 + L.a * 1.2 : 1);
+        for (let tm = 0.5; tm <= tc + 1e-6; tm += 0.5){ const mx = x0 + st(L, tm).x * S; if (mx < W) seg(ctx, mx, y + 13, mx, y + 25, col, 2); }
+        const px = x0 + s.x * S;
+        ctx.globalAlpha = idle && L.a ? 0.55 : 1;
+        if (px < W + 12) disc(ctx, px, y, 11, col);
+        ctx.globalAlpha = 1;
+        text(ctx, L.n, 30, y - 24, {weight: 700, color: col});
+        let r;
+        if (!L.a) r = idle ? 'where does it stop?' : s.x.toFixed(1) + ' m and still moving at 2.0 m/s';
+        else r = tc >= ts ? 'stopped at ' + s.x.toFixed(1) + ' m' : s.x.toFixed(1) + ' m, ' + s.v.toFixed(1) + ' m/s';
+        text(ctx, r, 700, y - 24, {align: 'right', color: L.a ? C.mute : C.sodium});
+      });
+    }
+  };
+}
+
+/* ---------- Plate II: engine off ---------- */
+function simRocket(){
+  const burn = 3, acc = 10, Tend = 9;
+  const rnd = (i, n) => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const stars = Array.from({length: 70}, (_, i) => [rnd(i, 1) * W, 18 + rnd(i, 2) * 190, 1 + rnd(i, 3) * 1.6]);
+  const v = tt => acc * Math.min(tt, burn);
+  let t, off;
+  return {
+    reset(){ t = 0; off = 0; },
+    step(dt){ t = Math.min(Tend, t + dt); off += v(t) * 6 * dt; return t >= Tend; },
+    draw(ctx){
+      bg(ctx);
+      ctx.fillStyle = C.line; ctx.globalAlpha = .75;
+      stars.forEach(([sx, sy, r]) => ctx.fillRect((((sx - off) % W) + W) % W, sy, r, r));
+      ctx.globalAlpha = 1;
+      const on = t > 0 && t < burn, rx = 260, ry = 122;
+      if (on){ ctx.fillStyle = C.sodium; ctx.beginPath(); ctx.moveTo(rx - 44, ry - 9); ctx.lineTo(rx - 82 - 8 * Math.sin(t * 40), ry); ctx.lineTo(rx - 44, ry + 9); ctx.closePath(); ctx.fill(); }
+      ctx.fillStyle = C.rose; ctx.beginPath();
+      ctx.moveTo(rx - 44, ry - 14); ctx.lineTo(rx - 56, ry - 28); ctx.lineTo(rx - 22, ry - 14);
+      ctx.moveTo(rx - 44, ry + 14); ctx.lineTo(rx - 56, ry + 28); ctx.lineTo(rx - 22, ry + 14); ctx.fill();
+      ctx.fillStyle = C.line; ctx.beginPath();
+      ctx.moveTo(rx + 52, ry); ctx.lineTo(rx + 18, ry - 14); ctx.lineTo(rx - 44, ry - 14); ctx.lineTo(rx - 44, ry + 14); ctx.lineTo(rx + 18, ry + 14); ctx.closePath(); ctx.fill();
+      text(ctx, t === 0 ? 'Engine ready' : on ? 'Engine ON' : 'Engine OFF', 20, 30, {weight: 700, color: on ? C.sodium : C.line});
+      text(ctx, 'speed ' + v(t).toFixed(0) + ' m/s', 20, 52, {color: C.mute});
+      const gx0 = 70, gx1 = 690, gy0 = 252, gy1 = 344, px = tt => gx0 + tt / Tend * (gx1 - gx0), py = s => gy1 - s / 40 * (gy1 - gy0);
+      seg(ctx, 0, 226, W, 226, C.rule, 1);
+      ctx.fillStyle = 'rgba(255,210,87,0.12)'; ctx.fillRect(gx0, gy0, px(burn) - gx0, gy1 - gy0);
+      text(ctx, 'engine on', gx0 + 8, gy0 + 16, {size: 13, color: C.sodium});
+      text(ctx, 'engine off', px(burn) + 8, gy0 + 16, {size: 13, color: C.mute});
+      seg(ctx, gx0, gy0, gx0, gy1, C.line, 1.5); seg(ctx, gx0, gy1, gx1, gy1, C.line, 1.5);
+      [0, 20, 40].forEach(s => text(ctx, String(s), gx0 - 8, py(s) + 5, {align: 'right', size: 13, color: C.mute}));
+      [0, 3, 6, 9].forEach(q => text(ctx, q + ' s', px(q), gy1 + 20, {align: 'center', size: 13, color: C.mute}));
+      text(ctx, 'speed in m/s', gx0 - 50, gy0 - 10, {size: 13, color: C.mute});
+      ctx.strokeStyle = C.sodium; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(px(0), py(0));
+      for (let tt = 0.05; tt < t; tt += 0.05) ctx.lineTo(px(tt), py(v(tt)));
+      ctx.lineTo(px(t), py(v(t))); ctx.stroke();
+      disc(ctx, px(t), py(v(t)), 4, C.sodium);
+    }
+  };
+}
+
+/* ---------- Plate III: what is still pushing ---------- */
+function simBook(){
+  const S = 200, x0 = 120, tp = 0.8, ap = 2, mu = 0.8, v1 = ap * tp, d1 = 0.5 * ap * tp * tp, ts = v1 / mu, Tend = tp + ts + 0.7;
+  let t;
+  const st = tt => {
+    if (tt < tp) return {x: 0.5 * ap * tt * tt, v: ap * tt, ph: tt === 0 ? 'idle' : 'push'};
+    const u = Math.min(tt - tp, ts);
+    return {x: d1 + v1 * u - 0.5 * mu * u * u, v: v1 - mu * u, ph: u < ts ? 'slide' : 'rest'};
+  };
+  return {
+    reset(){ t = 0; },
+    step(dt){ t = Math.min(Tend, t + dt); return t >= Tend; },
+    draw(ctx){
+      bg(ctx);
+      const s = st(t), bx = x0 + s.x * S, ty = 250, bw = 84;
+      seg(ctx, 30, ty, 700, ty, C.line, 3); seg(ctx, 60, ty, 60, 340, C.line, 2); seg(ctx, 670, ty, 670, 340, C.line, 2);
+      const hx = x0 + Math.min(s.x, d1) * S - 40;
+      ctx.fillStyle = C.mute; ctx.fillRect(hx, ty - 26, 38, 20); ctx.fillRect(hx - 40, ty - 22, 42, 12);
+      ctx.fillStyle = C.line; ctx.fillRect(bx, ty - 28, bw, 26);
+      ctx.fillStyle = C.deep; ctx.fillRect(bx + 6, ty - 22, bw - 12, 3);
+      if (s.v > 0.01){
+        arrow(ctx, bx + bw / 2 - 20 * s.v, ty - 56, bx + bw / 2 + 20 * s.v, C.line, true);
+        text(ctx, 'speed ' + s.v.toFixed(1) + ' m/s (not a force)', bx + bw / 2, ty - 72, {align: 'center', color: C.mute, size: 13});
+        arrow(ctx, bx + bw / 2, ty + 22, bx + bw / 2 - 46, C.rose);
+        text(ctx, 'friction', bx + bw / 2 - 62, ty + 27, {align: 'right', color: C.rose});
+      }
+      if (s.ph === 'push'){ arrow(ctx, bx + bw + 4, ty - 15, bx + bw + 84, C.sodium); text(ctx, 'push', bx + bw + 102, ty - 10, {color: C.sodium}); }
+      text(ctx, 'Horizontal forces on the book now', 20, 30, {color: C.mute});
+      if (s.ph === 'idle') text(ctx, 'none yet', 20, 56, {size: 19, weight: 700});
+      if (s.ph === 'rest') text(ctx, 'none: the book has stopped', 20, 56, {size: 19, weight: 700});
+      if (s.ph === 'push'){ text(ctx, 'push from the hand, forwards', 20, 56, {size: 19, weight: 700, color: C.sodium}); text(ctx, 'friction from the table, backwards', 20, 82, {size: 19, weight: 700, color: C.rose}); }
+      if (s.ph === 'slide'){ text(ctx, 'friction from the table, backwards', 20, 56, {size: 19, weight: 700, color: C.rose}); text(ctx, 'the hand is no longer touching the book', 20, 82, {color: C.mute}); }
+    }
+  };
+}
+
+/* ---------- Plate IV: balanced but moving ---------- */
+function simCart(){
+  const m = 25, R = 50, v0 = 2, Tend = 6, PX = 80;
+  let F, t, v, x, hist, hold;
+  return {
+    reset(root){
+      const s = root && root.querySelector('#cart-force');
+      F = s ? +s.value : 50; t = 0; v = v0; x = 0; hist = [[0, v0]]; hold = 0;
+    },
+    step(dt){
+      if (t >= Tend || v === 0){ hold += dt; return hold > 0.4; }
+      t = Math.min(Tend, t + dt); v = Math.max(0, v + (F - R) / m * dt); x += v * dt; hist.push([t, v]);
+      return false;
+    },
+    draw(ctx){
+      bg(ctx);
+      const ry = 196, cx = 300, cw = 120;
+      seg(ctx, 0, ry, W, ry, C.line, 2);
+      for (let k = -1; k < 11; k++){ const px = ((k * PX - x * PX) % (PX * 10) + PX * 10) % (PX * 10) - 40; seg(ctx, px, ry, px, ry + 14, C.mute, 2); }
+      ctx.fillStyle = C.line; ctx.fillRect(cx, ry - 64, cw, 44);
+      disc(ctx, cx + 24, ry - 12, 12, C.deep, C.line); disc(ctx, cx + cw - 24, ry - 12, 12, C.deep, C.line);
+      ctx.lineWidth = 2; disc(ctx, cx + 24, ry - 12, 12, null, C.line); disc(ctx, cx + cw - 24, ry - 12, 12, null, C.line);
+      const moving = v > 0;
+      arrow(ctx, cx + cw + 4, ry - 42, cx + cw + 4 + F * 1.5, C.sodium);
+      text(ctx, 'forward ' + F.toFixed(0) + ' N', cx + cw + 22 + F * 1.5, ry - 37, {color: C.sodium});
+      if (moving){ arrow(ctx, cx - 4, ry - 42, cx - 4 - R * 1.5, C.rose); text(ctx, 'backward 50 N', cx - 22 - R * 1.5, ry - 37, {align: 'right', color: C.rose}); }
+      const res = F - R;
+      text(ctx, 'Resultant force: ' + (res === 0 ? '0 N' : Math.abs(res).toFixed(0) + ' N ' + (res > 0 ? 'forwards' : 'backwards')), 20, 30, {weight: 700});
+      text(ctx, 'speed ' + v.toFixed(1) + ' m/s', 20, 54, {color: C.sodium, size: 19, weight: 700});
+      const gx0 = 70, gx1 = 690, gy0 = 252, gy1 = 344, px = tt => gx0 + tt / Tend * (gx1 - gx0), py = s => gy1 - s / 8 * (gy1 - gy0);
+      seg(ctx, 0, 226, W, 226, C.rule, 1);
+      seg(ctx, gx0, gy0, gx0, gy1, C.line, 1.5); seg(ctx, gx0, gy1, gx1, gy1, C.line, 1.5);
+      [0, 2, 4, 6, 8].forEach(s => text(ctx, String(s), gx0 - 8, py(s) + 5, {align: 'right', size: 13, color: C.mute}));
+      [0, 2, 4, 6].forEach(q => text(ctx, q + ' s', px(q), gy1 + 20, {align: 'center', size: 13, color: C.mute}));
+      text(ctx, 'speed in m/s', gx0 + 10, gy0 + 6, {size: 13, color: C.mute});
+      ctx.strokeStyle = C.sodium; ctx.lineWidth = 2.5; ctx.beginPath();
+      hist.forEach(([tt, vv], i) => i ? ctx.lineTo(px(tt), py(vv)) : ctx.moveTo(px(tt), py(vv)));
+      ctx.stroke();
+      disc(ctx, px(t), py(v), 4, C.sodium);
+    }
+  };
+}
+
+/* ---------- Plate V: the braking bus ---------- */
+function simBus(){
+  const S = 40, vb = 5, tb = 0.8, a = 4, x0 = 24, slow = 0.6, Tend = tb + vb / a + 0.5;
+  let t;
+  const bus = tt => { if (tt < tb) return {x: vb * tt, v: vb}; const u = Math.min(tt - tb, vb / a); return {x: vb * tb + vb * u - 0.5 * a * u * u, v: vb - a * u}; };
+  const ball = tt => 1.5 + vb * tt;
+  return {
+    reset(){ t = 0; },
+    step(dt){ t = Math.min(Tend, t + dt * slow); return t >= Tend; },
+    draw(ctx){
+      bg(ctx);
+      const b = bus(t), bx = x0 + b.x * S, bl = 8 * S, top = 150, floor = 272, road = 304;
+      seg(ctx, 0, road, W, road, C.line, 2);
+      text(ctx, 'ball', 20, 72, {color: C.sodium, weight: 700}); text(ctx, 'front of bus', 20, 112, {color: C.rose, weight: 700});
+      for (let tm = 0; tm <= t + 1e-6; tm += 0.2){
+        seg(ctx, x0 + ball(tm) * S, 82, x0 + ball(tm) * S, 94, C.sodium, 2);
+        seg(ctx, x0 + (bus(tm).x + 8) * S, 122, x0 + (bus(tm).x + 8) * S, 134, C.rose, 2);
+      }
+      ctx.strokeStyle = C.line; ctx.lineWidth = 2.5; ctx.strokeRect(bx, top, bl, floor - top + 10);
+      ctx.lineWidth = 1.5;
+      for (let k = 0; k < 4; k++) ctx.strokeRect(bx + 18 + k * 74, top + 14, 58, 40);
+      seg(ctx, bx, floor, bx + bl, floor, C.line, 1.5);
+      ctx.lineWidth = 2; disc(ctx, bx + 62, road - 14, 14, C.deep, C.line); disc(ctx, bx + bl - 62, road - 14, 14, C.deep, C.line);
+      disc(ctx, x0 + ball(t) * S, floor - 9, 9, C.sodium);
+      const braking = t > tb && b.v > 0;
+      text(ctx, t === 0 ? 'Bus cruising' : braking ? 'Brakes ON' : b.v === 0 ? 'Bus stopped' : 'Bus cruising', 20, 30, {weight: 700, color: braking ? C.rose : C.line});
+      text(ctx, 'ball ' + vb.toFixed(1) + ' m/s', 700, 30, {align: 'right', color: C.sodium});
+      text(ctx, 'bus ' + b.v.toFixed(1) + ' m/s', 700, 52, {align: 'right', color: C.rose});
+      text(ctx, 'slow motion', 700, 340, {align: 'right', color: C.mute, size: 13});
+      text(ctx, 'pavement view', 20, 340, {color: C.mute, size: 13});
+    }
+  };
+}
+
+/* ---------- content ---------- */
+const PLATES = [
+{ id: 'smoother-and-smoother', numeral: 'I', title: 'Smoother and smoother', sim: simSurfaces,
+  question: 'The same puck gets the same push on carpet, then wood, then ice. Each time it slides further before it stops. Now it gets the same push on a surface with no friction at all. Where does it stop?',
+  options: ['A bit further along than on ice.', 'A very long way off, when its push is used up.', 'It never stops.'], answer: 2,
+  reveal: 'The last puck leaves the screen and keeps going at 2 m/s.',
+  caption: 'Each puck leaves a mark every half second. The first three lanes show what has already happened.',
+  aria: 'Four lanes labelled carpet, wood, ice and no friction at all, each with a puck. The first three pucks have stopped after sliding 0.5, 2 and 5 metres.' },
+{ id: 'engine-off', numeral: 'II', title: 'Engine off', sim: simRocket,
+  question: 'A spacecraft is far from any star or planet. It fires its engine for three seconds, then switches it off. What does it do next?',
+  options: ['It slows down and stops.', 'It carries on at the same speed.', 'It carries on speeding up.'], answer: 1,
+  reveal: 'With the engine off, the speed stays at 30 m/s.',
+  caption: 'The stars drift past to show the motion. The graph plots the spacecraft\'s speed.',
+  aria: 'A spacecraft against a field of stars, above a graph of speed against time.' },
+{ id: 'still-pushing', numeral: 'III', title: 'What is still pushing?', sim: simBook,
+  question: 'A book is pushed across a table and let go. While it is sliding along on its own and slowing down, which horizontal forces act on it?',
+  options: ['The push, carrying it forwards, and friction backwards.', 'Friction only, backwards.', 'No forces at all.'], answer: 1,
+  reveal: 'Once the hand lets go, friction is the only horizontal force.',
+  caption: 'Solid arrows are forces. The dashed arrow is the book\'s speed.',
+  aria: 'A hand about to push a book along a table.' },
+{ id: 'fifty-against-fifty', numeral: 'IV', title: 'Fifty against fifty', sim: simCart,
+  question: 'A cart is rolling along at 2 m/s. From now on the forward force and the backward force on it are both 50 N. What does the cart do?',
+  options: ['It slows down and stops. The forces cancel out.', 'It carries on at 2 m/s.', 'It speeds up. It is still being pushed.'], answer: 1,
+  reveal: 'The cart carries on at a steady 2 m/s.',
+  caption: 'The cart stays in the middle of the picture while the road markers pass. The graph plots its speed.',
+  aria: 'A cart on a road with a forward force arrow and an equal backward force arrow, above a graph of speed against time.',
+  extras: '<label for="cart-force">Forward force: <output id="cart-force-out">50 N</output></label><input type="range" id="cart-force" min="30" max="70" step="5" value="50" data-unit="N">' },
+{ id: 'braking-bus', numeral: 'V', title: 'The braking bus', sim: simBus,
+  question: 'A ball rests on the smooth floor of a moving bus. The driver brakes hard. Watching from the pavement, what does the ball do?',
+  options: ['It is thrown forwards and speeds up.', 'It carries on at the speed it already had.', 'It slows down along with the bus.'], answer: 1,
+  reveal: 'The ball carries on at 5 m/s while the bus slows down around it.',
+  caption: 'Marks show where the ball and the front of the bus were every fifth of a second.',
+  aria: 'A bus seen from the side with a ball on its floor, driving to the right.' }
+];
+
+const plates = [];
+
+function buildPlate(def){
+  const el = document.createElement('article');
+  el.className = 'plate'; el.id = def.id;
+  el.innerHTML = `
+    <header class="plate-head">
+      <p class="plate-no">Plate ${def.numeral}</p>
+      <h2>${def.title}</h2>
+    </header>
+    <div class="plate-body">
+      <div class="ask">
+        <p class="question">${def.question}</p>
+        <fieldset class="bets"><legend>Your bet</legend>
+          ${def.options.map((o, i) => `<button type="button" class="bet" id="${def.id}-bet-${i}" data-i="${i}" aria-pressed="false"><b>${'ABC'[i]}</b><span>${o}</span><em></em></button>`).join('')}
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="run" id="${def.id}-run" disabled>Bet first, then run</button>
+          <button type="button" class="ghost clear" id="${def.id}-clear" hidden>Start again</button>
+        </div>
+        <form class="extras" hidden>${def.extras || ''}</form>
+        <p class="verdict" aria-live="polite"></p>
+      </div>
+      <figure class="stage">
+        <canvas role="img" aria-label="${def.aria}"></canvas>
+        <figcaption>${def.caption}</figcaption>
+      </figure>
+    </div>`;
+  document.getElementById('plates').appendChild(el);
+
+  const cv = el.querySelector('canvas'), runBtn = el.querySelector('.run'), clearBtn = el.querySelector('.clear');
+  const bets = [...el.querySelectorAll('.bet')], extras = el.querySelector('.extras'), verdict = el.querySelector('.verdict');
+  const sim = def.sim();
+  let ctx = sizeCanvas(cv, W, H), bet = null, ran = false, running = false, last = null;
+  sim.reset(el); sim.draw(ctx);
+
+  const redraw = () => { ctx = sizeCanvas(cv, W, H); sim.draw(ctx); };
+  function frame(ts){
+    if (!running) return;
+    const dt = last === null ? 0.016 : Math.min(0.05, (ts - last) / 1000); last = ts;
+    const done = sim.step(dt); sim.draw(ctx);
+    if (done) finish(); else requestAnimationFrame(frame);
+  }
+  function run(){
+    if (running || bet === null) return;
+    sim.reset(el); running = true; last = null;
+    runBtn.disabled = true; runBtn.textContent = 'Running';
+    bets.forEach(b => b.disabled = true);
+    requestAnimationFrame(frame);
+  }
+  function finish(){
+    running = false; runBtn.disabled = false; runBtn.textContent = 'Run it again';
+    if (!ran){
+      ran = true;
+      bets.forEach((b, i) => {
+        b.classList.remove('picked');
+        if (i === def.answer){ b.classList.add('correct'); b.querySelector('em').textContent = i === bet ? 'Bet and outcome' : 'Outcome'; }
+        else if (i === bet){ b.classList.add('wrong'); b.querySelector('em').textContent = 'Your bet'; }
+      });
+      verdict.innerHTML = `<strong>Outcome ${'ABC'[def.answer]}.</strong> ${def.reveal} ${bet === def.answer ? 'Your bet was right.' : 'Your bet was ' + 'ABC'[bet] + '.'}`;
+      clearBtn.hidden = false;
+      if (def.extras) extras.hidden = false;
+    }
+  }
+  function clear(){
+    if (running) return;
+    bet = null; ran = false;
+    bets.forEach(b => { b.disabled = false; b.className = 'bet'; b.setAttribute('aria-pressed', 'false'); b.querySelector('em').textContent = ''; });
+    extras.reset(); extras.hidden = true; extras.dispatchEvent(new Event('input'));
+    verdict.textContent = ''; clearBtn.hidden = true;
+    runBtn.disabled = true; runBtn.textContent = 'Bet first, then run';
+    if (sim.clearHistory) sim.clearHistory();
+    sim.reset(el); if (sim.clearHistory) sim.clearHistory();
+    sim.draw(ctx);
+  }
+  bets.forEach((b, i) => b.addEventListener('click', () => {
+    if (ran || running) return;
+    bet = i;
+    bets.forEach((x, j) => { x.classList.toggle('picked', j === i); x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    runBtn.disabled = false; runBtn.textContent = 'Run the demonstration';
+  }));
+  runBtn.addEventListener('click', run);
+  clearBtn.addEventListener('click', clear);
+  extras.addEventListener('submit', e => e.preventDefault());
+  extras.addEventListener('input', () => {
+    const out = extras.querySelector('output'), rng = extras.querySelector('input[type=range]');
+    if (out && rng) out.textContent = (+rng.value).toFixed(0) + ' ' + (rng.dataset.unit || '');
+    if (!running){ sim.reset(el); if (sim.clearHistory && !ran) sim.clearHistory(); sim.draw(ctx); }
+  });
+  plates.push({redraw});
+}
+PLATES.forEach(buildPlate);
+
+const wave = {redraw(){}};
+
+let rz = null;
+const redrawAll = () => { wave.redraw(); plates.forEach(p => p.redraw()); };
+window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(redrawAll, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawAll);
+})();
+</script>
+</body>
+</html>

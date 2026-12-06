@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy Shuffling Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom tool, projected on a board: big, calm, legible from the back row
+   IDEA the dice-and-counters game itself: a green baize tray of molecules with yellow counters, red and blue dice
+   PICTURE the live tray of molecules beside the live energy histogram, both driven by the same throws
+   COLOUR white ground, baize green, counter yellow, giver red, receiver blue
+   TYPE Rubik 800 for titles + Atkinson Hyperlegible for everything read
+   LAYOUT controls strip on top, tray and chart side by side on a laptop; stacked tray, chart, table on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14201a,#eaf1ec);--soft:light-dark(#55635b,#a9b8af);--line:light-dark(#d5ddd8,#2c3b33);--panel:light-dark(#f3f6f4,#16221b);--felt:light-dark(#1f6b47,#1b5a3d);--feltdk:light-dark(#174f35,#123b28);--bar:light-dark(#1f6b47,#4fae7f);--counter:#f5c518;--give:light-dark(#d7263d,#ff5a6e);--take:light-dark(#1f5fbf,#6ea3ff);--hot:#fff6cf}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font:800 clamp(32px,4.2vw,48px)/1.05 Rubik,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h2{font:600 22px/1.2 Rubik,system-ui,sans-serif;margin:0 0 10px}
+.lede{margin:0;max-width:68ch;color:var(--soft)}
+.lede b{color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.field{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+select,button,input{font:inherit;font-size:16px;color:var(--ink)}
+select,input{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:700}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--take);outline-offset:2px}
+button.go{background:var(--felt);border-color:var(--felt);color:#fff}
+button.heat{border-color:var(--give);color:var(--give)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;font-size:15px;color:var(--soft)}
+.stats b{color:var(--ink);font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;margin-top:20px}
+.pane{display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+.tray{position:relative;background:var(--felt);border-radius:14px;min-height:420px;box-shadow:inset 0 0 0 6px var(--feltdk)}
+.tray canvas{position:absolute;inset:0;width:100%;height:100%}
+.throw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:56px;font-size:15px}
+.dice{display:flex;gap:6px;align-items:center}
+.die{width:38px;height:38px;border-radius:8px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;gap:1px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.die i{border-radius:50%;margin:1px}
+.die i.on{background:#fff}
+.die.r{background:var(--give)}
+.die.b{background:var(--take)}
+.die.roll{animation:roll .35s ease-out}
+@keyframes roll{from{transform:rotate(-40deg) scale(.7)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.die.roll{animation:none}}
+.ramp{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.ramp span{display:inline-block;width:26px;height:16px;border-radius:3px;border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;align-items:center}
+.key{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:14px;border-radius:3px;background:var(--bar)}
+.sw.line{height:0;border-top:3px dashed var(--ink);border-radius:0;background:none;width:24px}
+.sw.dot{width:16px;height:16px;border-radius:50%;background:var(--counter);border:2px solid var(--ink)}
+.fig{position:relative;min-height:400px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;align-items:center}
+.opts label{display:inline-flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.opts input{min-height:auto;width:20px;height:20px;accent-color:var(--felt)}
+.lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:14px;color:var(--soft);font-weight:700}
+th:first-child,td:first-child{text-align:left}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:12px 0}
+.cls label{display:grid;gap:2px;font-size:13px;color:var(--soft)}
+.cls input{width:100%}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.look{margin:0;padding-left:1.2em}
+.look li{margin-bottom:8px}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:900px){.stage,.lower{grid-template-columns:minmax(0,1fr)}.tray{min-height:360px}.fig{min-height:340px}}
+@media (max-width:600px){.controls{padding:10px}.tray{min-height:300px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Energy shuffling</h1>
+<p class="lede">Each molecule starts with the same energy. Every throw picks two molecules at random: the <b style="color:var(--give)">giver</b> passes one quantum of energy to the <b style="color:var(--take)">receiver</b>. If the giver has nothing, nothing happens. Total energy never changes, so what does the spread of energies settle into?</p>
+
+<div class="controls">
+  <label class="field" for="n">Molecules
+    <select id="n"><option value="36">36 (one table, 2 dice each)</option><option value="216">216 (six tables, 3 dice each)</option><option value="1000">1,000</option><option value="10000">10,000</option></select></label>
+  <label class="field" for="q">Quanta per molecule at the start
+    <select id="q"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+  <label class="field" for="start">Starting state
+    <select id="start"><option value="eq">Everyone equal</option><option value="lop">Lopsided: 1 in 6 molecules holds it all</option></select></label>
+  <div class="btns">
+    <button id="b1" type="button">Throw once</button>
+    <button id="b10" type="button">× 10</button>
+    <button id="b100" type="button">× 100</button>
+  </div>
+  <label class="field" for="speed">Run speed
+    <select id="speed"><option value="slow">Slow: watch each throw</option><option value="med">Medium</option><option value="fast" selected>Fast</option></select></label>
+  <div class="btns">
+    <button id="run" class="go" type="button">Run</button>
+    <button id="heat" class="heat" type="button">Heat it up</button>
+    <button id="reset" type="button">Reset</button>
+  </div>
+</div>
+<div class="stats" aria-live="polite">
+  <span>Throws <b id="sThrows">0</b></span>
+  <span>Throws where the giver had nothing <b id="sWaste">0</b></span>
+  <span>Mean energy <b id="sMean">1</b> quanta per molecule</span>
+  <span>Temperature <b id="sT">kT ≈ 1.44 ε</b></span>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="stage">
+  <section class="pane" aria-label="The molecules">
+    <h2 id="trayTitle">The molecules</h2>
+    <div class="tray"><canvas id="tray" role="img" aria-label="Grid of molecules showing the energy each holds"></canvas></div>
+    <div class="throw" id="throw"></div>
+  </section>
+  <section class="pane" aria-label="Distribution of energies">
+    <div>
+      <h2>How many molecules have each energy?</h2>
+      <div class="legend">
+        <span class="key"><span class="sw"></span>Simulation now</span>
+        <span class="key" id="kPred"><span class="sw line"></span>Boltzmann prediction</span>
+        <span class="key" id="kCls"><span class="sw dot"></span>Your class</span>
+      </div>
+    </div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Bar chart of the share of molecules at each energy level"></svg></div>
+    <div class="opts">
+      <span>Scale:</span>
+      <label><input type="radio" name="scale" id="lin" value="lin" checked> Linear</label>
+      <label><input type="radio" name="scale" id="log" value="log"> Logarithmic</label>
+      <label><input type="checkbox" id="pred" checked> Show prediction</label>
+    </div>
+  </section>
+</div>
+
+<div class="lower">
+  <section>
+    <h2>The numbers</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Energy</th><th>Molecules</th><th>Share</th><th>Ratio to level below</th><th>Predicted</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+    <p class="note" id="ratioNote"></p>
+  </section>
+  <section>
+    <h2>What to look for</h2>
+    <ul class="look">
+      <li>Equal shares do not last. Within a few throws per molecule, most molecules hold little energy and a few hold a lot.</li>
+      <li>Each energy level holds about the same fraction of the level below it. A constant ratio means an exponential fall, so the logarithmic scale shows a straight line.</li>
+      <li>Press <b>Heat it up</b>. The ratio moves closer to 1 and the line gets shallower. High-energy molecules become much more common, which is the Boltzmann factor at work.</li>
+    </ul>
+    <details id="clsBox">
+      <summary>Add your class's results</summary>
+      <p class="note" style="margin-top:4px">Add up all the tables' tallies: how many molecules ended with each energy. The class result is plotted as yellow counters, as a share of the total, so it can be compared with any number of simulated molecules.</p>
+      <div class="cls" id="clsIn"></div>
+      <div class="btns">
+        <button id="clsPlot" type="button" class="go">Plot class data</button>
+        <button id="clsEx" type="button">Fill in an example</button>
+        <button id="clsClear" type="button">Clear</button>
+      </div>
+      <p class="note" id="clsNote">The example is a typical simulated result for six tables of 36 molecules after 150 throws each.</p>
+    </details>
+  </section>
+</div>
+</div></main>
+
+<span class="hide" id="c-felt" style="color:var(--felt)"></span><span class="hide" id="c-feltdk" style="color:var(--feltdk)"></span><span class="hide" id="c-counter" style="color:var(--counter)"></span><span class="hide" id="c-give" style="color:var(--give)"></span><span class="hide" id="c-take" style="color:var(--take)"></span><span class="hide" id="c-hot" style="color:var(--hot)"></span>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const EX=[102,56,31,16,7,3,1,0,0];
+const S={N:36,q:1,cells:null,Q:0,throws:0,waste:0,last:null,running:false,acc:0,t0:0,cls:null};
+
+function rgb(id){const m=getComputedStyle($(id)).color.match(/[\d.]+/g)||[0,0,0];return m.slice(0,3).map(Number)}
+let C={};
+function readColours(){C={felt:rgb('c-felt'),feltdk:rgb('c-feltdk'),counter:rgb('c-counter'),give:rgb('c-give'),take:rgb('c-take'),hot:rgb('c-hot')}}
+const css=a=>`rgb(${a.map(Math.round).join(',')})`;
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function heatCol(e){const top=Math.max(3,3*S.Q/S.N);if(e<=0)return css(C.feltdk);const t=Math.min(e/top,2);return t<=1?css(mix(mix(C.felt,C.counter,.25),C.counter,t)):css(mix(C.counter,C.hot,t-1))}
+
+function reset(){
+  S.N=+$('n').value;S.q=+$('q').value;S.cells=new Int32Array(S.N);
+  if($('start').value==='lop'){for(let i=0;i<S.N;i+=6)S.cells[i]=6*S.q;S.cells[0]+=S.N*S.q-[...S.cells].reduce((a,b)=>a+b,0)}
+  else S.cells.fill(S.q);
+  S.Q=S.N*S.q;S.throws=0;S.waste=0;S.last=null;
+  $('trayTitle').textContent=S.N===36?'The molecules: one table of 36':S.N===216?'The molecules: six tables of 36':`The molecules: ${S.N.toLocaleString('en-GB')}`;
+  draw();
+}
+function throwOnce(){
+  const d=Math.floor(Math.random()*S.N),r=Math.floor(Math.random()*S.N);
+  const ok=S.cells[d]>0;
+  if(ok){S.cells[d]--;S.cells[r]++}else S.waste++;
+  S.throws++;S.last={d,r,ok};
+}
+function many(k){for(let i=0;i<k;i++)throwOnce();draw()}
+function heat(){for(let i=0;i<S.N;i++)S.cells[Math.floor(Math.random()*S.N)]++;S.Q+=S.N;S.last=null;draw()}
+
+function hist(){let mx=0;for(const v of S.cells)if(v>mx)mx=v;const h=new Array(mx+1).fill(0);for(const v of S.cells)h[v]++;return h}
+const qbar=()=>S.Q/S.N;
+const pred=e=>{const q=qbar();return Math.pow(q/(1+q),e)/(1+q)};
+const kT=()=>1/Math.log(1+1/qbar());
+
+function dieHTML(v,cls,roll){return `<span class="die ${cls}${roll?' roll':''}" aria-label="${v}">${[0,1,2,3,4,5,6,7,8].map(i=>`<i class="${PIPS[v].includes(i)?'on':''}"></i>`).join('')}</span>`}
+function coords(i){return S.N===36?[Math.floor(i/6)+1,i%6+1]:[Math.floor(i/36)+1,Math.floor(i%36/6)+1,i%6+1]}
+function throwText(){
+  const el=$('throw'),L=S.last;
+  if(!L){el.innerHTML=S.N<=216?`<span>Each throw: red dice pick the giver (${S.N===36?'row, column':'table, row, column'}), blue dice pick the receiver.</span>`:'<span>Each throw picks a random giver and a random receiver.</span>';return}
+  const res=L.ok?(L.d===L.r?'Same molecule twice: no change.':'One quantum moved.'):'The giver had no energy: nothing happens.';
+  const roll=S.speed==='slow';
+  if(S.N<=216){el.innerHTML=`<span class="dice">${coords(L.d).map(v=>dieHTML(v,'r',roll)).join('')}</span><span class="dice">${coords(L.r).map(v=>dieHTML(v,'b',roll)).join('')}</span><span>${res}</span>`}
+  else el.innerHTML=`<span>Giver <b>#${L.d+1}</b> → receiver <b>#${L.r+1}</b>. ${res}</span>`;
+}
+
+const cv=$('tray');
+function drawTray(){
+  const W=cv.clientWidth,H=cv.clientHeight,dpr=window.devicePixelRatio||1;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const L=S.last;
+  if(S.N===36){
+    const pad=34,cell=Math.min((W-pad-16)/6,(H-pad-16)/6),ox=pad+(W-pad-16-cell*6)/2,oy=pad+(H-pad-16-cell*6)/2;
+    g.fillStyle='rgba(255,255,255,.85)';g.font='700 15px "Atkinson Hyperlegible",sans-serif';g.textAlign='center';g.textBaseline='middle';
+    for(let i=0;i<6;i++){g.fillText(i+1,ox+cell*(i+.5),oy-16);g.fillText(i+1,ox-18,oy+cell*(i+.5))}
+    for(let i=0;i<36;i++){
+      const cx=ox+cell*(i%6+.5),cy=oy+cell*(Math.floor(i/6)+.5),R=cell*.42,e=S.cells[i];
+      g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle=css(C.feltdk);g.fill();
+      if(L&&(i===L.d||i===L.r)){g.lineWidth=4;g.strokeStyle=css(i===L.d?C.give:C.take);g.stroke()}
+      else{g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.35)';g.stroke()}
+      const show=Math.min(e,8),cr=R*.42,step=Math.min(cr*.55,(R*1.2)/Math.max(show,1));
+      for(let k=0;k<show;k++){const y=cy+(show-1)*step/2-k*step;
+        g.beginPath();g.ellipse(cx,y+2,cr,cr*.55,0,0,7);g.fillStyle='rgba(0,0,0,.35)';g.fill();
+        g.beginPath();g.ellipse(cx,y,cr,cr*.55,0,0,7);g.fillStyle=css(C.counter);g.fill();g.lineWidth=1;g.strokeStyle='rgba(0,0,0,.45)';g.stroke()}
+      if(e>8){g.fillStyle='#fff';g.font='700 14px "Atkinson Hyperlegible",sans-serif';g.fillText('+'+(e-8),cx+R*.62,cy-R*.62)}
+    }
+    return;
+  }
+  let cols,rows,blocks=[];
+  if(S.N===216){const bw=(W-24)/3,bh=(H-24)/2;for(let b=0;b<6;b++)blocks.push({x:12+bw*(b%3),y:12+bh*Math.floor(b/3),w:bw,h:bh,n:36,c:6,off:b*36,label:'Table '+(b+1)})}
+  else{cols=Math.ceil(Math.sqrt(S.N*W/H));rows=Math.ceil(S.N/cols);blocks.push({x:10,y:10,w:W-20,h:H-20,n:S.N,c:cols,off:0})}
+  for(const B of blocks){
+    const r=Math.ceil(B.n/B.c),top=B.label?22:0,cell=Math.min((B.w-8)/B.c,(B.h-top-8)/r),ox=B.x+(B.w-cell*B.c)/2,oy=B.y+top+(B.h-top-cell*r)/2,gap=cell>8?1.5:0;
+    if(B.label){g.fillStyle='rgba(255,255,255,.85)';g.font='700 14px "Atkinson Hyperlegible",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(B.label,B.x+B.w/2,oy-11)}
+    for(let j=0;j<B.n;j++){const i=B.off+j,x=ox+cell*(j%B.c),y=oy+cell*Math.floor(j/B.c),e=S.cells[i];
+      g.fillStyle=heatCol(e);g.fillRect(x+gap,y+gap,cell-2*gap,cell-2*gap);
+      if(cell>=20&&e>0){g.fillStyle=e/Math.max(1,qbar())>1.5?'#14201a':'rgba(20,32,26,.85)';g.font=`700 ${Math.min(14,cell*.5)}px "Atkinson Hyperlegible",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(e,x+cell/2,y+cell/2+1)}
+      if(L&&S.N===216&&(i===L.d||i===L.r)){g.lineWidth=3;g.strokeStyle=css(i===L.d?C.give:C.take);g.strokeRect(x+1,y+1,cell-2,cell-2)}
+    }
+  }
+}
+
+const sv=$('chart');
+function drawChart(){
+  const W=sv.clientWidth,H=sv.clientHeight,h=hist(),log=$('log').checked,showP=$('pred').checked,cls=S.cls;
+  const clsTot=cls?cls.reduce((a,b)=>a+b,0):0;
+  let top=h.length-1;if(showP){let e=0;while(pred(e)*S.N>=0.5&&e<40)e++;top=Math.max(top,e)}
+  if(cls)top=Math.max(top,cls.reduce((m,v,i)=>v>0?i:m,0));top=Math.max(top,5);top=Math.min(top,40);
+  const share=e=>100*(h[e]||0)/S.N;
+  let ymax=0;for(let e=0;e<=top;e++){ymax=Math.max(ymax,share(e),showP?100*pred(e):0,cls&&clsTot?100*(cls[e]||0)/clsTot:0)}
+  const m={l:58,r:14,t:14,b:52},pw=W-m.l-m.r,ph=H-m.t-m.b,band=pw/(top+1);
+  let yv,ticks;
+  if(log){const lo=Math.pow(10,Math.floor(Math.log10(Math.max(100/S.N/2,0.01))));const hi=100;yv=v=>v<=0?null:m.t+ph*(1-(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)));ticks=[];for(let v=lo;v<=hi*1.001;v*=10)ticks.push(v)}
+  else{const st=ymax>40?10:ymax>20?5:ymax>8?2:1,hi=Math.ceil(ymax/st)*st||10;yv=v=>m.t+ph*(1-v/hi);ticks=[];for(let v=0;v<=hi+1e-9;v+=st)ticks.push(v)}
+  const X=e=>m.l+band*(e+.5),narrow=W<520;
+  let s='';
+  for(const t of ticks){const y=yv(t);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${m.l-8}" y="${y+5}" text-anchor="end">${t<1?t:t.toLocaleString('en-GB')}%</text>`}
+  const base=log?m.t+ph:yv(0);
+  for(let e=0;e<=top;e++){const v=share(e),y=yv(v);if(y!=null&&v>0){const bw=Math.max(2,band*.72),hh=Math.max(0,base-y);s+=`<g><title>${e} quanta: ${h[e]} molecules (${v.toFixed(1)}%)</title><rect x="${X(e)-bw/2}" y="${y}" width="${bw}" height="${hh}" rx="${Math.min(4,bw/4)}" fill="var(--bar)"/><rect x="${X(e)-band/2}" y="${m.t}" width="${band}" height="${ph}" fill="transparent"/></g>`}
+    const every=band<26?Math.ceil(26/band):1;if(e%every===0)s+=`<text x="${X(e)}" y="${H-m.b+20}" text-anchor="middle">${e}</text>`}
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${base}" y2="${base}" stroke="var(--ink)"/>`;
+  if(showP){const pts=[];for(let e=0;e<=top;e++){const y=yv(100*pred(e));if(y!=null&&y>=m.t-1&&y<=m.t+ph+1)pts.push([X(e),y])}
+    s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--ink)"/>`).join('')}
+  if(cls&&clsTot){for(let e=0;e<=top;e++){const v=100*(cls[e]||0)/clsTot,y=yv(v);if(y!=null&&v>0)s+=`<circle cx="${X(e)}" cy="${y}" r="8" fill="var(--counter)" stroke="var(--ink)" stroke-width="2"><title>Class: ${cls[e]} molecules at ${e} quanta (${v.toFixed(1)}%)</title></circle>`}}
+  s+=`<text x="${m.l+pw/2}" y="${H-10}" text-anchor="middle">${narrow?'Energy (quanta)':'Energy of a molecule (number of quanta)'}</text>`;
+  s+=`<text transform="translate(16 ${m.t+ph/2}) rotate(-90)" text-anchor="middle">Share of molecules</text>`;
+  sv.innerHTML=s;
+  $('kPred').style.display=showP?'':'none';$('kCls').style.display=cls?'':'none';
+  return {h,top};
+}
+
+function drawTable(h,top){
+  const rows=[],q=qbar(),lim=Math.min(top,Math.max(h.length-1,8));
+  for(let e=0;e<=lim;e++){const n=h[e]||0,prev=h[e-1]||0;const ratio=e>0&&prev>=5?(n/prev).toFixed(2):'–';
+    rows.push(`<tr><td>${e}</td><td>${n.toLocaleString('en-GB')}</td><td>${(100*n/S.N).toFixed(1)}%</td><td>${ratio}</td><td>${(100*pred(e)).toFixed(1)}%</td></tr>`)}
+  $('tbody').innerHTML=rows.join('');
+  $('ratioNote').textContent=`Prediction: each level holds ${(q/(1+q)).toFixed(2)} of the level below, which is e^(−ε/kT) with kT ≈ ${kT().toFixed(2)} ε. Ratios are only shown where the level below has at least 5 molecules.`;
+}
+
+function draw(){
+  drawTray();const {h,top}=drawChart();drawTable(h,top);throwText();
+  $('sThrows').textContent=S.throws.toLocaleString('en-GB');
+  $('sWaste').textContent=S.waste.toLocaleString('en-GB');
+  $('sMean').textContent=+qbar().toFixed(2);
+  $('sT').textContent=`kT ≈ ${kT().toFixed(2)} ε`;
+}
+
+function loop(t){
+  if(!S.running)return;
+  const sp=$('speed').value;S.speed=sp;
+  if(sp==='slow'){if(t-S.t0>600){S.t0=t;throwOnce();draw()}}
+  else{const k=sp==='med'?1:Math.max(20,Math.round(S.N/5));for(let i=0;i<k;i++)throwOnce();draw()}
+  requestAnimationFrame(loop);
+}
+function setRun(on){S.running=on;$('run').textContent=on?'Pause':'Run';if(on){S.t0=0;requestAnimationFrame(loop)}}
+
+$('clsIn').innerHTML=Array.from({length:9},(_,e)=>`<label for="c${e}">${e} quanta<input id="c${e}" type="number" min="0" step="1" inputmode="numeric"></label>`).join('');
+function readCls(){const v=Array.from({length:9},(_,e)=>Math.max(0,Math.round(+$('c'+e).value||0)));return v.some(x=>x>0)?v:null}
+
+$('b1').onclick=()=>{S.speed='slow';many(1)};
+$('b10').onclick=()=>{S.speed='';many(10)};
+$('b100').onclick=()=>{S.speed='';many(100)};
+$('run').onclick=()=>setRun(!S.running);
+$('heat').onclick=heat;
+$('reset').onclick=()=>{setRun(false);reset()};
+for(const id of ['n','q','start'])$(id).onchange=()=>{setRun(false);reset()};
+for(const id of ['lin','log','pred'])$(id).onchange=draw;
+$('clsPlot').onclick=()=>{S.cls=readCls();$('clsNote').textContent=S.cls?`Plotted: ${S.cls.reduce((a,b)=>a+b,0)} molecules in total.`:'Enter at least one count first.';draw()};
+$('clsEx').onclick=()=>{EX.forEach((v,e)=>$('c'+e).value=v);S.cls=EX.slice();$('clsNote').textContent='Example plotted: a typical simulated result for six tables of 36 molecules after 150 throws each.';draw()};
+$('clsClear').onclick=()=>{for(let e=0;e<9;e++)$('c'+e).value='';S.cls=null;$('clsNote').textContent='Cleared.';draw()};
+document.addEventListener('keydown',ev=>{if(ev.code==='Space'&&!/INPUT|SELECT|BUTTON|TEXTAREA/.test(ev.target.tagName)){ev.preventDefault();S.speed='slow';many(1)}});
+
+readColours();
+const ro=new ResizeObserver(()=>draw());ro.observe(cv);ro.observe(sv);
+const mo=new MutationObserver(()=>{readColours();draw()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change',()=>{readColours();draw()});
+if(document.fonts)document.fonts.ready.then(draw);
+reset();
+}
+</script>
+</body>
+</html>

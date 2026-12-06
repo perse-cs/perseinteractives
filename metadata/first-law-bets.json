@@ -1,0 +1,21 @@
+{
+  "id": "first-law-bets",
+  "title": "Place Your Bets: Forces and Motion",
+  "subject": "Physics",
+  "topic": "Forces and Motion",
+  "levels": [
+    "KS3"
+  ],
+  "tags": [
+    "Newton's first law",
+    "Friction",
+    "Balanced forces",
+    "Predict then check"
+  ],
+  "author": "Stephen Kennedy",
+  "dateAdded": "2026-12-06",
+  "introduction": "Five short questions on how things move, written for Year 7. For each one, pupils bet on A, B or C before the demonstration unlocks, then run it and compare the outcome with their bet. The questions tackle common misconceptions: a puck on a frictionless surface, a spacecraft after its engine stops, the forces on a sliding book, a cart with balanced forces, and a ball on the floor of a braking bus.\n\nThe design follows research showing that asking pupils to commit to an answer first and then check it improves their understanding.",
+  "instructions": "Read the question and picture what will happen.\nChoose A, B or C. You only get one bet.\nPress 'Run the demonstration' and watch the numbers as well as the picture.\nIf your bet was wrong, work out what is doing the pushing or pulling.\nPress 'Start again' to reset a question.",
+  "entry": "interactives/Physics/KS3/first-law-bets.html",
+  "preview": "metadata/previews/first-law-bets.png"
+}

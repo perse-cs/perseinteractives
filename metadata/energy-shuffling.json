@@ -1,0 +1,21 @@
+{
+  "id": "energy-shuffling",
+  "title": "Energy Shuffling: The Boltzmann Distribution",
+  "subject": "Physics",
+  "topic": "Thermal Physics",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "Boltzmann distribution",
+    "Boltzmann factor",
+    "Quanta",
+    "Temperature"
+  ],
+  "author": "Stephen Kennedy",
+  "dateAdded": "2026-12-06",
+  "introduction": "A simulation of the classroom dice-and-counters game, in a fraction of the time. Molecules start with equal energy, and each throw passes one quantum from a random giver to a random receiver. Very quickly, these random transfers produce the Boltzmann distribution: most molecules hold little energy and a few hold a lot, with each energy level holding a constant fraction of the level below.\n\nThe chart compares the simulation with the Boltzmann prediction on a linear or logarithmic scale, and a table shows the ratios between levels. 'Heat it up' adds energy so students can see the ratio move closer to 1. A class's own dice results can be entered and plotted alongside.",
+  "instructions": "Choose the number of molecules and the quanta each starts with.\nPress 'Throw once' to see a single throw, or 'Run' to watch the distribution form.\nSwitch to the logarithmic scale to see the straight line of an exponential fall.\nPress 'Heat it up' and watch the ratio between levels change.\nOpen 'Add your class's results' to plot your own dice tallies.",
+  "entry": "interactives/Physics/KS5/energy-shuffling.html",
+  "preview": "metadata/previews/energy-shuffling.png"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "thermal-equilibrium-radiation",
+  "title": "Thermal Equilibrium by Radiation",
+  "subject": "Physics",
+  "topic": "Thermal Physics",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "Thermal equilibrium",
+    "Radiation",
+    "Heat capacity",
+    "Boltzmann distribution"
+  ],
+  "author": "Stephen Kennedy",
+  "dateAdded": "2026-12-06",
+  "introduction": "Two objects play the energy-shuffling dice game, and some moves are radiation: a molecule in one object emits a quantum as a photon and a molecule in the other absorbs it. Both objects emit, but the hotter one emits more, so there is a net flow of energy from hot to cold until their mean energies per molecule match.\n\nIt was made during a lesson in answer to a student's question about how energy transfers between two objects. Charts show the two mean energies converging and the spread of energies in each object. Changing the sizes of the objects shows the effect of heat capacity, and turning radiation off shows insulated objects.",
+  "instructions": "Set the number of molecules and starting quanta for each object.\nPress 'Run', or 'One move' to step through slowly.\nWatch the photon counts in each direction and the net transfer.\nMake object B 400 molecules to see the effect of heat capacity.\nSet radiation to 'Off' to insulate the objects.",
+  "entry": "interactives/Physics/KS5/thermal-equilibrium-radiation.html",
+  "preview": "metadata/previews/thermal-equilibrium-radiation.png"
+}

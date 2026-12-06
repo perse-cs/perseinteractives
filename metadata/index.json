@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06T18:51:55Z",
-  "count": 17,
+  "generated": "2026-12-06T19:59:56Z",
+  "count": 20,
   "interactives": [
     {
       "id": "cuboid-line-plane-angle",
@@ -89,6 +89,27 @@
       "preview": "metadata/previews/dijkstra-tracer.png"
     },
     {
+      "id": "energy-shuffling",
+      "title": "Energy Shuffling: The Boltzmann Distribution",
+      "subject": "Physics",
+      "topic": "Thermal Physics",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "Boltzmann distribution",
+        "Boltzmann factor",
+        "Quanta",
+        "Temperature"
+      ],
+      "author": "Stephen Kennedy",
+      "dateAdded": "2026-12-06",
+      "introduction": "A simulation of the classroom dice-and-counters game, in a fraction of the time. Molecules start with equal energy, and each throw passes one quantum from a random giver to a random receiver. Very quickly, these random transfers produce the Boltzmann distribution: most molecules hold little energy and a few hold a lot, with each energy level holding a constant fraction of the level below.\n\nThe chart compares the simulation with the Boltzmann prediction on a linear or logarithmic scale, and a table shows the ratios between levels. 'Heat it up' adds energy so students can see the ratio move closer to 1. A class's own dice results can be entered and plotted alongside.",
+      "instructions": "Choose the number of molecules and the quanta each starts with.\nPress 'Throw once' to see a single throw, or 'Run' to watch the distribution form.\nSwitch to the logarithmic scale to see the straight line of an exponential fall.\nPress 'Heat it up' and watch the ratio between levels change.\nOpen 'Add your class's results' to plot your own dice tallies.",
+      "entry": "interactives/Physics/KS5/energy-shuffling.html",
+      "preview": "metadata/previews/energy-shuffling.png"
+    },
+    {
       "id": "flashcards",
       "title": "Flashcards",
       "subject": "Revision Tools",
@@ -136,6 +157,48 @@
       "instructions": "Load an example from the title bar, or select START and click blocks in the palette to build your own.\nDouble-click a block (or select it and type) to edit it.\nOpen the Code tab to see the flowchart as Python.\nPress Simulate, then Step or Run, and watch the variables and trace table.\nUse Save… to keep your flowchart and Image to export it.",
       "entry": "interactives/Computer Science/KS5/flowchart-designer/index.html",
       "preview": "metadata/previews/flowchart-designer.png"
+    },
+    {
+      "id": "first-law-bets",
+      "title": "Place Your Bets: Forces and Motion",
+      "subject": "Physics",
+      "topic": "Forces and Motion",
+      "levels": [
+        "KS3"
+      ],
+      "tags": [
+        "Newton's first law",
+        "Friction",
+        "Balanced forces",
+        "Predict then check"
+      ],
+      "author": "Stephen Kennedy",
+      "dateAdded": "2026-12-06",
+      "introduction": "Five short questions on how things move, written for Year 7. For each one, pupils bet on A, B or C before the demonstration unlocks, then run it and compare the outcome with their bet. The questions tackle common misconceptions: a puck on a frictionless surface, a spacecraft after its engine stops, the forces on a sliding book, a cart with balanced forces, and a ball on the floor of a braking bus.\n\nThe design follows research showing that asking pupils to commit to an answer first and then check it improves their understanding.",
+      "instructions": "Read the question and picture what will happen.\nChoose A, B or C. You only get one bet.\nPress 'Run the demonstration' and watch the numbers as well as the picture.\nIf your bet was wrong, work out what is doing the pushing or pulling.\nPress 'Start again' to reset a question.",
+      "entry": "interactives/Physics/KS3/first-law-bets.html",
+      "preview": "metadata/previews/first-law-bets.png"
+    },
+    {
+      "id": "thermal-equilibrium-radiation",
+      "title": "Thermal Equilibrium by Radiation",
+      "subject": "Physics",
+      "topic": "Thermal Physics",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "Thermal equilibrium",
+        "Radiation",
+        "Heat capacity",
+        "Boltzmann distribution"
+      ],
+      "author": "Stephen Kennedy",
+      "dateAdded": "2026-12-06",
+      "introduction": "Two objects play the energy-shuffling dice game, and some moves are radiation: a molecule in one object emits a quantum as a photon and a molecule in the other absorbs it. Both objects emit, but the hotter one emits more, so there is a net flow of energy from hot to cold until their mean energies per molecule match.\n\nIt was made during a lesson in answer to a student's question about how energy transfers between two objects. Charts show the two mean energies converging and the spread of energies in each object. Changing the sizes of the objects shows the effect of heat capacity, and turning radiation off shows insulated objects.",
+      "instructions": "Set the number of molecules and starting quanta for each object.\nPress 'Run', or 'One move' to step through slowly.\nWatch the photon counts in each direction and the net transfer.\nMake object B 400 molecules to see the effect of heat capacity.\nSet radiation to 'Off' to insulate the objects.",
+      "entry": "interactives/Physics/KS5/thermal-equilibrium-radiation.html",
+      "preview": "metadata/previews/thermal-equilibrium-radiation.png"
     },
     {
       "id": "unit-circle-waves",
