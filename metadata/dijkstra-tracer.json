@@ -1,0 +1,23 @@
+{
+  "id": "dijkstra-tracer",
+  "title": "Dijkstra's Algorithm Tracer",
+  "subject": "Computer Science",
+  "topic": "Algorithms: Shortest Path",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "AQA",
+    "Dijkstra",
+    "Graphs",
+    "Priority queue",
+    "Trace tables",
+    "Pseudocode"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-12-06",
+  "introduction": "Practise tracing Dijkstra's shortest-path algorithm the way AQA examines it. For each step, students fill in the next row of a trace table: the node visited, the priority queue and the distance and previous values for every node.\n\nThe matching line of AQA-style pseudocode is highlighted as they go, and the graph shows the start, target and current nodes. Each row is checked when submitted, with the option to reveal the correct row. There are five graphs from 4 to 8 nodes, which can be filtered by difficulty.",
+  "instructions": "Choose a graph from the title bar (use Filter Topics to pick difficulties).\nRead the instruction above the table and fill in the current row.\nPress 'Submit Step' to check it, or 'Reveal Step Answer' if you are stuck.\nKeep going until the target node is dequeued.",
+  "entry": "interactives/Computer Science/KS5/dijkstra-tracer/index.html",
+  "preview": "metadata/previews/dijkstra-tracer.png"
+}

@@ -1,7 +1,96 @@
 {
-  "generated": "2026-12-05T23:45:04Z",
-  "count": 9,
+  "generated": "2026-12-06T16:34:53Z",
+  "count": 13,
   "interactives": [
+    {
+      "id": "binomial-expansion-lab",
+      "title": "Binomial Expansion Lab",
+      "subject": "Maths",
+      "topic": "Algebra: Binomial Expansion",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "Negative powers",
+        "Fractional powers",
+        "Range of validity",
+        "Series"
+      ],
+      "author": "Paul Baker",
+      "dateAdded": "2026-12-06",
+      "introduction": "Explore the binomial expansion of (1 + x)ⁿ for negative and fractional n, and see why it only works for some values of x. Add terms one at a time and watch the series close in on the exact curve inside the range of validity, while it peels away outside it.\n\nTwo test values of x, one valid and one not, show the exact value, the expansion so far and the size of the newest term. Side panels show how to rewrite forms such as 1/(2 + x) before expanding, and a short ratio argument explains why the terms only shrink inside the valid range. Nine practice questions on coefficients and validity ranges follow, each with a worked solution.",
+      "instructions": "Choose an expansion from the menu in the title bar.\nPress 'Add a term' (or 'Play') and compare the expansion with the exact curve.\nWatch the two test values of x: one inside the valid range, one outside.\nWork through the nine questions in 'Check your understanding'.",
+      "entry": "interactives/Maths/KS5/binomial-expansion-lab/index.html",
+      "preview": "metadata/previews/binomial-expansion-lab.png"
+    },
+    {
+      "id": "dijkstra-tracer",
+      "title": "Dijkstra's Algorithm Tracer",
+      "subject": "Computer Science",
+      "topic": "Algorithms: Shortest Path",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "AQA",
+        "Dijkstra",
+        "Graphs",
+        "Priority queue",
+        "Trace tables",
+        "Pseudocode"
+      ],
+      "author": "Paul Baker",
+      "dateAdded": "2026-12-06",
+      "introduction": "Practise tracing Dijkstra's shortest-path algorithm the way AQA examines it. For each step, students fill in the next row of a trace table: the node visited, the priority queue and the distance and previous values for every node.\n\nThe matching line of AQA-style pseudocode is highlighted as they go, and the graph shows the start, target and current nodes. Each row is checked when submitted, with the option to reveal the correct row. There are five graphs from 4 to 8 nodes, which can be filtered by difficulty.",
+      "instructions": "Choose a graph from the title bar (use Filter Topics to pick difficulties).\nRead the instruction above the table and fill in the current row.\nPress 'Submit Step' to check it, or 'Reveal Step Answer' if you are stuck.\nKeep going until the target node is dequeued.",
+      "entry": "interactives/Computer Science/KS5/dijkstra-tracer/index.html",
+      "preview": "metadata/previews/dijkstra-tracer.png"
+    },
+    {
+      "id": "flowchart-designer",
+      "title": "Flowchart Designer & Simulator",
+      "subject": "Computer Science",
+      "topic": "Programming: Algorithms",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "Flowcharts",
+        "Selection",
+        "Iteration",
+        "Subroutines",
+        "Recursion",
+        "Trace tables",
+        "Python"
+      ],
+      "author": "Paul Baker",
+      "dateAdded": "2026-12-06",
+      "introduction": "Build flowcharts from standard symbols (process, input, output, decision and subprogram call), then see the same algorithm as Python and run it step by step. Live checks flag any block that is empty or unconnected, or any path that doesn't reach the end, before the flowchart can run.\n\nIn Simulate mode the next block is highlighted while output, variables and a trace table build up row by row. Subprograms support procedures, functions with RETURN and recursion. Six worked examples cover loops, if / elif / else, procedures, functions and recursion, and flowcharts can be saved, reopened or exported as an image.",
+      "instructions": "Load an example from the title bar, or select START and click blocks in the palette to build your own.\nDouble-click a block (or select it and type) to edit it.\nOpen the Code tab to see the flowchart as Python.\nPress Simulate, then Step or Run, and watch the variables and trace table.\nUse Save… to keep your flowchart and Image to export it.",
+      "entry": "interactives/Computer Science/KS5/flowchart-designer/index.html",
+      "preview": "metadata/previews/flowchart-designer.png"
+    },
+    {
+      "id": "zeta-primes",
+      "title": "Zeta & the Primes",
+      "subject": "Maths",
+      "topic": "Number Theory",
+      "levels": [
+        "A Level"
+      ],
+      "tags": [
+        "Riemann zeta function",
+        "Prime counting",
+        "Complex numbers",
+        "Enrichment"
+      ],
+      "author": "Paul Baker",
+      "dateAdded": "2026-12-06",
+      "introduction": "A visual introduction to the Riemann hypothesis for Year 13. A zoomable map of |ζ(s)| over the complex plane shows the trivial zeros on the real axis and the non-trivial zeros lined up on the critical line σ = ½.\n\nStudents then count primes with the step function π(x) and see why primes thin out with density about 1 / ln x, giving the smooth estimate li(x). Finally, the prime staircase is rebuilt by adding waves, one for each pair of zeta zeros, so they can see how the zeros supply the oscillations that li(x) misses.",
+      "instructions": "1. Explore zeta: drag and scroll the map, or jump to a known zero from the side panel.\n2. Count primes: pick a range and compare the prime count π(x) with li(x).\n3. Build with waves: add zero pairs and watch the reconstruction approach the prime staircase.",
+      "entry": "interactives/Maths/KS5/zeta-primes/index.html",
+      "preview": "metadata/previews/zeta-primes.png"
+    },
     {
       "id": "lras-prep-homework",
       "title": "Long Run Aggregate Supply: Prep Homework",

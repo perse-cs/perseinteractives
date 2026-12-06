@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AQA A Level CS: Dijkstra Algorithm Tracer</title>
+
+<!-- React & ReactDOM -->
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+
+    <!-- JSX is compiled during npm run build. -->
+<!-- Tailwind CSS & Dark Mode Config -->
+    <link rel="stylesheet" href="assets/tailwind/tailwind-36ef30730bdd.css">
+
+
+
+    <!-- Pre-load Dark Mode Script to Prevent FOUC -->
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("uimode");
+          if (
+            mode === "dark" ||
+            (!mode && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+      }
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+      }
+
+      /* SVG Graph Styles - Integrated with Dark Mode */
+      .node-circle {
+        fill: white;
+        stroke: #4b5563;
+        stroke-width: 2;
+        transition: all 0.3s;
+      }
+      .dark .node-circle {
+        fill: #1e293b;
+        stroke: #94a3b8;
+      }
+      .node-text {
+        fill: #1f2937;
+        font-weight: bold;
+        font-size: 16px;
+        user-select: none;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .dark .node-text {
+        fill: #f8fafc;
+      }
+      .edge-line {
+        stroke: #9ca3af;
+        stroke-width: 2;
+      }
+      .dark .edge-line {
+        stroke: #475569;
+      }
+      .edge-weight-bg {
+        fill: white;
+      }
+      .dark .edge-weight-bg {
+        fill: #1e293b;
+      }
+      .edge-weight {
+        fill: #374151;
+        font-size: 14px;
+        font-weight: bold;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .dark .edge-weight {
+        fill: #cbd5e1;
+      }
+
+      /* State Highlight Nodes */
+      .node-start {
+        stroke: #10b981;
+        stroke-width: 4;
+      }
+      .dark .node-start {
+        stroke: #34d399;
+      }
+
+      .node-target {
+        stroke: #8b5cf6;
+        stroke-width: 4;
+      }
+      .dark .node-target {
+        stroke: #a78bfa;
+      }
+
+      .node-current {
+        stroke: #f59e0b;
+        stroke-width: 4;
+        fill: #fef3c7;
+      }
+      .dark .node-current {
+        stroke: #fbbf24;
+        fill: #78350f;
+      }
+
+      .node-evaluating {
+        stroke: #3b82f6;
+        stroke-width: 3;
+      }
+      .edge-evaluating {
+        stroke: #3b82f6;
+        stroke-width: 3;
+        stroke-dasharray: 5, 5;
+      }
+      .dark .node-evaluating,
+      .dark .edge-evaluating {
+        stroke: #60a5fa;
+      }
+
+      /* Drag Handlers */
+      .dragging-h * {
+        cursor: col-resize !important;
+        user-select: none !important;
+      }
+      .dragging-v * {
+        cursor: row-resize !important;
+        user-select: none !important;
+      }
+    </style>
+    <link rel="stylesheet" href="assets/site-shell.css" data-site-shell-styles>
+    <script src="assets/site-shell.js"></script>
+</head>
+  <body
+    class="bg-gray-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors">
+    <div id="root"></div>
+
+    <script>const {
+  useState,
+  useEffect,
+  useRef
+} = React;
+
+// --- GRAPH DATA & DEFINITIONS ---
+const ALL_GRAPHS = [{
+  id: 1,
+  difficulty: "Easy",
+  name: "Graph 1 (4 Nodes)",
+  nodes: ["A", "B", "C", "D"],
+  start: "A",
+  target: "D",
+  edges: [{
+    u: "A",
+    v: "B",
+    w: 4
+  }, {
+    u: "A",
+    v: "C",
+    w: 2
+  }, {
+    u: "B",
+    v: "C",
+    w: 1
+  }, {
+    u: "B",
+    v: "D",
+    w: 2
+  }, {
+    u: "C",
+    v: "D",
+    w: 5
+  }],
+  layout: {
+    A: {
+      x: 50,
+      y: 150
+    },
+    B: {
+      x: 200,
+      y: 50
+    },
+    C: {
+      x: 200,
+      y: 250
+    },
+    D: {
+      x: 350,
+      y: 150
+    }
+  }
+}, {
+  id: 2,
+  difficulty: "Medium",
+  name: "Graph 2 (5 Nodes)",
+  nodes: ["A", "B", "C", "D", "E"],
+  start: "A",
+  target: "E",
+  edges: [{
+    u: "A",
+    v: "B",
+    w: 6
+  }, {
+    u: "A",
+    v: "C",
+    w: 2
+  }, {
+    u: "B",
+    v: "C",
+    w: 3
+  }, {
+    u: "B",
+    v: "D",
+    w: 1
+  }, {
+    u: "C",
+    v: "D",
+    w: 5
+  }, {
+    u: "C",
+    v: "E",
+    w: 8
+  }, {
+    u: "D",
+    v: "E",
+    w: 3
+  }],
+  layout: {
+    A: {
+      x: 50,
+      y: 150
+    },
+    B: {
+      x: 180,
+      y: 60
+    },
+    C: {
+      x: 180,
+      y: 240
+    },
+    D: {
+      x: 310,
+      y: 60
+    },
+    E: {
+      x: 310,
+      y: 240
+    }
+  }
+}, {
+  id: 3,
+  difficulty: "Medium",
+  name: "Graph 3 (6 Nodes, Linear)",
+  nodes: ["S", "A", "B", "C", "D", "T"],
+  start: "S",
+  target: "T",
+  edges: [{
+    u: "S",
+    v: "A",
+    w: 2
+  }, {
+    u: "S",
+    v: "B",
+    w: 5
+  }, {
+    u: "A",
+    v: "B",
+    w: 2
+  }, {
+    u: "A",
+    v: "C",
+    w: 6
+  }, {
+    u: "B",
+    v: "D",
+    w: 3
+  }, {
+    u: "C",
+    v: "D",
+    w: 1
+  }, {
+    u: "C",
+    v: "T",
+    w: 4
+  }, {
+    u: "D",
+    v: "T",
+    w: 6
+  }],
+  layout: {
+    S: {
+      x: 40,
+      y: 150
+    },
+    A: {
+      x: 140,
+      y: 70
+    },
+    B: {
+      x: 140,
+      y: 230
+    },
+    C: {
+      x: 260,
+      y: 70
+    },
+    D: {
+      x: 260,
+      y: 230
+    },
+    T: {
+      x: 360,
+      y: 150
+    }
+  }
+}, {
+  id: 4,
+  difficulty: "Hard",
+  name: "Graph 4 (7 Nodes)",
+  nodes: ["A", "B", "C", "D", "E", "F", "G"],
+  start: "A",
+  target: "G",
+  edges: [{
+    u: "A",
+    v: "B",
+    w: 3
+  }, {
+    u: "A",
+    v: "C",
+    w: 5
+  }, {
+    u: "B",
+    v: "C",
+    w: 1
+  }, {
+    u: "B",
+    v: "D",
+    w: 4
+  }, {
+    u: "C",
+    v: "E",
+    w: 2
+  }, {
+    u: "D",
+    v: "E",
+    w: 1
+  }, {
+    u: "D",
+    v: "F",
+    w: 5
+  }, {
+    u: "E",
+    v: "F",
+    w: 2
+  }, {
+    u: "F",
+    v: "G",
+    w: 3
+  }, {
+    u: "E",
+    v: "G",
+    w: 6
+  }],
+  layout: {
+    A: {
+      x: 40,
+      y: 150
+    },
+    B: {
+      x: 120,
+      y: 60
+    },
+    C: {
+      x: 120,
+      y: 240
+    },
+    D: {
+      x: 210,
+      y: 60
+    },
+    E: {
+      x: 210,
+      y: 240
+    },
+    F: {
+      x: 300,
+      y: 150
+    },
+    G: {
+      x: 380,
+      y: 150
+    }
+  }
+}, {
+  id: 5,
+  difficulty: "Hard",
+  name: "Graph 5 (8 Nodes)",
+  nodes: ["A", "B", "C", "D", "E", "F", "G", "H"],
+  start: "A",
+  target: "H",
+  edges: [{
+    u: "A",
+    v: "B",
+    w: 4
+  }, {
+    u: "A",
+    v: "C",
+    w: 3
+  }, {
+    u: "A",
+    v: "D",
+    w: 7
+  }, {
+    u: "B",
+    v: "E",
+    w: 2
+  }, {
+    u: "C",
+    v: "E",
+    w: 2
+  }, {
+    u: "C",
+    v: "F",
+    w: 5
+  }, {
+    u: "D",
+    v: "F",
+    w: 1
+  }, {
+    u: "E",
+    v: "G",
+    w: 4
+  }, {
+    u: "F",
+    v: "G",
+    w: 3
+  }, {
+    u: "G",
+    v: "H",
+    w: 2
+  }],
+  layout: {
+    A: {
+      x: 40,
+      y: 150
+    },
+    B: {
+      x: 120,
+      y: 40
+    },
+    C: {
+      x: 120,
+      y: 150
+    },
+    D: {
+      x: 120,
+      y: 260
+    },
+    E: {
+      x: 220,
+      y: 80
+    },
+    F: {
+      x: 220,
+      y: 220
+    },
+    G: {
+      x: 320,
+      y: 150
+    },
+    H: {
+      x: 390,
+      y: 150
+    }
+  }
+}];
+
+// --- ORACLE FUNCTION ---
+function generateOracle(graph) {
+  let rows = [];
+  let dist = {};
+  let prev = {};
+  graph.nodes.forEach(n => {
+    dist[n] = Infinity;
+    prev[n] = null;
+  });
+  dist[graph.start] = 0;
+  const getSortedQueue = (qArray, distObj) => {
+    return [...qArray].sort((a, b) => {
+      if (distObj[a] < distObj[b]) return -1;
+      if (distObj[a] > distObj[b]) return 1;
+      return a.localeCompare(b);
+    });
+  };
+  let q = [...graph.nodes];
+  q = getSortedQueue(q, dist);
+  rows.push({
+    visited: "-",
+    q_pre: [...q],
+    q: [...q],
+    dist: {
+      ...dist
+    },
+    prev: {
+      ...prev
+    },
+    isTarget: false
+  });
+  while (q.length > 0) {
+    let u = q[0];
+    if (dist[u] === Infinity) break;
+    let newQ_pre = q.filter(n => n !== u);
+    if (u === graph.target) {
+      rows.push({
+        visited: u,
+        q_pre: [...newQ_pre],
+        q: [...newQ_pre],
+        dist: {
+          ...dist
+        },
+        prev: {
+          ...prev
+        },
+        isTarget: true
+      });
+      break;
+    }
+    let stepDist = {
+      ...dist
+    };
+    let stepPrev = {
+      ...prev
+    };
+    let neighbors = graph.edges.filter(e => e.u === u || e.v === u);
+    neighbors.forEach(edge => {
+      let v = edge.u === u ? edge.v : edge.u;
+      if (newQ_pre.includes(v)) {
+        let alt = dist[u] + edge.w;
+        if (alt < stepDist[v]) {
+          stepDist[v] = alt;
+          stepPrev[v] = u;
+          dist[v] = alt;
+          prev[v] = u;
+        }
+      }
+    });
+    let newQ_post = getSortedQueue(newQ_pre, stepDist);
+    rows.push({
+      visited: u,
+      q_pre: [...newQ_pre],
+      q: [...newQ_post],
+      dist: {
+        ...stepDist
+      },
+      prev: {
+        ...stepPrev
+      },
+      isTarget: false
+    });
+    q = newQ_post;
+  }
+  return rows;
+}
+
+// --- HELPER FUNCTIONS ---
+const parseDist = val => {
+  if (val === undefined || val === null || val === "") return Infinity;
+  const s = String(val).trim().toLowerCase();
+  if (s === "inf" || s === "infinity" || s === "∞" || s === "-") return Infinity;
+  const parsed = parseInt(s, 10);
+  return isNaN(parsed) ? Infinity : parsed;
+};
+const parsePrev = val => {
+  if (val === undefined || val === null) return null;
+  const s = String(val).trim().toUpperCase();
+  if (s === "" || s === "-" || s === "NULL" || s === "NONE") return null;
+  return s;
+};
+const parseQueue = val => String(val).toUpperCase().replace(/[^A-Z]/g, "");
+const formatDist = val => val === Infinity ? "∞" : val;
+const formatPrev = val => val === null ? "-" : val;
+
+// --- MAIN APP COMPONENT ---
+function App() {
+  // Theme State Setup
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("uimode");
+    if (saved) return saved;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    localStorage.setItem("uimode", theme);
+  }, [theme]);
+  const toggleTheme = () => setTheme(prev => prev === "dark" ? "light" : "dark");
+
+  // Configuration State
+  const [selectedDifficulties, setSelectedDifficulties] = useState(["Easy", "Medium", "Hard"]);
+  const [isDifficultyFilterOpen, setIsDifficultyFilterOpen] = useState(false);
+  const [activeGraph, setActiveGraph] = useState(ALL_GRAPHS[0]);
+  useEffect(() => {
+    if (selectedDifficulties.includes(activeGraph.difficulty)) return;
+    const nextAllowedGraph = ALL_GRAPHS.find(graph => selectedDifficulties.includes(graph.difficulty));
+    if (nextAllowedGraph) setActiveGraph(nextAllowedGraph);
+  }, [selectedDifficulties, activeGraph.difficulty]);
+
+  // Simulation State
+  const [oracle, setOracle] = useState([]);
+  const [userTable, setUserTable] = useState([]);
+  const [currentRowIdx, setCurrentRowIdx] = useState(0);
+  const [currentOracleIdx, setCurrentOracleIdx] = useState(0);
+  const [phase, setPhase] = useState("INIT");
+  const [feedback, setFeedback] = useState({
+    type: "info",
+    msg: "Welcome. Follow the pseudocode to begin."
+  });
+  const [minDistAnswer, setMinDistAnswer] = useState("");
+  const [backtrackPath, setBacktrackPath] = useState("");
+  const [forwardPathAnswer, setForwardPathAnswer] = useState("");
+
+  // --- Panel Resizing State ---
+  const [leftWidth, setLeftWidth] = useState(33.33);
+  const [topHeight, setTopHeight] = useState(50);
+  const startHorizDrag = e => {
+    e.preventDefault();
+    document.body.classList.add("dragging-h");
+    const onMouseMove = moveEvent => {
+      const newWidthPct = moveEvent.clientX / window.innerWidth * 100;
+      setLeftWidth(Math.max(20, Math.min(newWidthPct, 80)));
+    };
+    const onMouseUp = () => {
+      document.body.classList.remove("dragging-h");
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseup", onMouseUp);
+    };
+    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mouseup", onMouseUp);
+  };
+  const startVertDrag = e => {
+    e.preventDefault();
+    document.body.classList.add("dragging-v");
+    const leftPane = document.getElementById("left-pane-container");
+    if (!leftPane) return;
+    const rect = leftPane.getBoundingClientRect();
+    const onMouseMove = moveEvent => {
+      const y = moveEvent.clientY - rect.top;
+      const newHeightPct = y / rect.height * 100;
+      setTopHeight(Math.max(20, Math.min(newHeightPct, 80)));
+    };
+    const onMouseUp = () => {
+      document.body.classList.remove("dragging-v");
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseup", onMouseUp);
+    };
+    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mouseup", onMouseUp);
+  };
+  useEffect(() => {
+    const correctOracle = generateOracle(activeGraph);
+    setOracle(correctOracle);
+    let initDist = {};
+    let initPrev = {};
+    activeGraph.nodes.forEach(n => {
+      initDist[n] = "";
+      initPrev[n] = "";
+    });
+    setUserTable([{
+      visited: "-",
+      q: "",
+      dist: initDist,
+      prev: initPrev
+    }]);
+    setCurrentRowIdx(0);
+    setCurrentOracleIdx(0);
+    setPhase("INIT");
+    setMinDistAnswer("");
+    setBacktrackPath("");
+    setForwardPathAnswer("");
+    setFeedback({
+      type: "info",
+      msg: "Step 1: Initialize the table. Set Start node distance to 0, others to Infinity (∞). Set Prev to hyphen (-). Add all nodes to Priority Queue."
+    });
+  }, [activeGraph]);
+  const handleCellChange = (node, field, value) => {
+    let newTable = [...userTable];
+    newTable[currentRowIdx][field][node] = value;
+    setUserTable(newTable);
+  };
+  const handleRowChange = (field, value) => {
+    let newTable = [...userTable];
+    newTable[currentRowIdx][field] = value;
+    setUserTable(newTable);
+  };
+  const checkStep = () => {
+    const uRow = userTable[currentRowIdx];
+    const oRow = oracle[currentOracleIdx];
+    let errors = [];
+    if (phase === "DEQUEUE") {
+      if (uRow.visited.toUpperCase().trim() !== oRow.visited) {
+        errors.push(`Incorrect node dequeued. You must remove the unvisited node with the lowest distance (Priority Dequeue).`);
+      }
+      if (parseQueue(uRow.q) !== parseQueue(oRow.q_pre.join(""))) {
+        errors.push(`Priority Queue is incorrect. You must remove the dequeued node from the queue (keeping the remaining nodes in their current order for now).`);
+      }
+      if (errors.length === 0) {
+        handleRowChange("visited", oRow.visited);
+        handleRowChange("q", oRow.q_pre.join(", "));
+        if (oRow.isTarget) {
+          let cleanRow = {
+            ...uRow,
+            visited: oRow.visited,
+            q: oRow.q_pre.join(", ")
+          };
+          activeGraph.nodes.forEach(n => {
+            cleanRow.dist[n] = formatDist(oRow.dist[n]);
+            cleanRow.prev[n] = formatPrev(oRow.prev[n]);
+          });
+          let newTable = [...userTable];
+          newTable[currentRowIdx] = cleanRow;
+          setUserTable(newTable);
+          setPhase("MIN_DIST");
+          setFeedback({
+            type: "success",
+            msg: `Target ${activeGraph.target} dequeued! Algorithm terminates. First, identify the minimum distance to the target.`
+          });
+        } else {
+          setPhase("EVAL");
+          setFeedback({
+            type: "success",
+            msg: `Correct! Node ${oRow.visited} dequeued and removed from Priority Queue. Now calculate paths to its unvisited neighbors and update Distances and Previous columns.`
+          });
+        }
+        return;
+      }
+    } else if (phase === "EVAL") {
+      activeGraph.nodes.forEach(n => {
+        if (parsePrev(uRow.prev[n]) !== oRow.prev[n]) errors.push(`Previous node for Node ${n} is incorrect.`);
+        if (parseDist(uRow.dist[n]) !== oRow.dist[n]) errors.push(`Distance for Node ${n} is incorrect.`);
+      });
+      if (errors.length === 0) {
+        const completedRow = {
+          ...uRow
+        };
+        const completedDist = {};
+        const completedPrev = {};
+        activeGraph.nodes.forEach(n => {
+          completedDist[n] = formatDist(oRow.dist[n]);
+          completedPrev[n] = formatPrev(oRow.prev[n]);
+        });
+        completedRow.dist = completedDist;
+        completedRow.prev = completedPrev;
+        const newTable = [...userTable];
+        newTable[currentRowIdx] = completedRow;
+        newTable.push({
+          visited: "-",
+          q: "",
+          dist: {
+            ...completedDist
+          },
+          prev: {
+            ...completedPrev
+          }
+        });
+        setUserTable(newTable);
+        setCurrentRowIdx(currentRowIdx + 1);
+        setPhase("UPDATE_PQ");
+        setFeedback({
+          type: "success",
+          msg: `Correct! A new trace row is ready for the UPDATE command. Enter the reordered Priority Queue using the updated distances (lowest distance first, alphabetical tie-break), then submit.`
+        });
+        return;
+      }
+    } else if (phase === "INIT" || phase === "UPDATE_PQ") {
+      if (parseQueue(uRow.q) !== parseQueue(oRow.q.join(""))) {
+        if (phase === "INIT") {
+          errors.push("Priority Queue is incorrect. Ensure you list all nodes, ordered by distance (Start node first) then alphabetically.");
+        } else {
+          errors.push("Priority Queue is incorrect. It must be ordered strictly by the newly updated distances (lowest distance first). Use alphabetical order for ties.");
+        }
+      }
+      if (phase === "INIT") {
+        activeGraph.nodes.forEach(n => {
+          if (parsePrev(uRow.prev[n]) !== oRow.prev[n]) errors.push(`Previous node for Node ${n} is incorrect.`);
+          if (parseDist(uRow.dist[n]) !== oRow.dist[n]) errors.push(`Distance for Node ${n} is incorrect.`);
+        });
+      }
+      if (errors.length === 0) {
+        let cleanRow = {
+          ...uRow,
+          q: oRow.q.join(", ")
+        };
+        activeGraph.nodes.forEach(n => {
+          cleanRow.dist[n] = formatDist(oRow.dist[n]);
+          cleanRow.prev[n] = formatPrev(oRow.prev[n]);
+        });
+        let newTable = [...userTable];
+        newTable[currentRowIdx] = cleanRow;
+        let nextDist = {};
+        let nextPrev = {};
+        activeGraph.nodes.forEach(n => {
+          nextDist[n] = cleanRow.dist[n];
+          nextPrev[n] = cleanRow.prev[n];
+        });
+        newTable.push({
+          visited: "",
+          q: "",
+          dist: nextDist,
+          prev: nextPrev
+        });
+        setUserTable(newTable);
+        setCurrentRowIdx(currentRowIdx + 1);
+        setCurrentOracleIdx(currentOracleIdx + 1);
+        setPhase("DEQUEUE");
+        setFeedback({
+          type: "success",
+          msg: phase === "INIT" ? `Initialization complete. A new row is ready for a Priority Dequeue.` : `Priority Queue updated! A new row is ready for the next Priority Dequeue.`
+        });
+        return;
+      }
+    }
+    if (errors.length > 0) setFeedback({
+      type: "error",
+      msg: errors[0] + (errors.length > 1 ? " (And other errors)" : "")
+    });
+  };
+  const checkMinDist = () => {
+    const correctDist = oracle[oracle.length - 1].dist[activeGraph.target];
+    const userDist = parseInt(minDistAnswer.trim(), 10);
+    if (userDist === correctDist) {
+      setPhase("BACKTRACK");
+      setFeedback({
+        type: "success",
+        msg: `Correct! The minimum distance is ${correctDist}. Now perform the backtracking trace.`
+      });
+    } else {
+      setFeedback({
+        type: "error",
+        msg: `Incorrect. Look at the final distance calculated for the target node (${activeGraph.target}) in the trace table.`
+      });
+    }
+  };
+  const checkBacktrack = () => {
+    let path = [];
+    let curr = activeGraph.target;
+    while (curr !== null) {
+      path.push(curr);
+      curr = oracle[oracle.length - 1].prev[curr];
+    }
+    const backwardStr = path.join("");
+    const userPathStr = backtrackPath.toUpperCase().replace(/[^A-Z]/g, "");
+    if (userPathStr === backwardStr) {
+      setPhase("FINAL_PATH");
+      setBacktrackPath(path.join(" ← "));
+      setFeedback({
+        type: "success",
+        msg: `Correct! You have backtracked successfully. Now state the final path from Start to Target.`
+      });
+    } else {
+      setFeedback({
+        type: "error",
+        msg: `Incorrect. You must start at the Target (${activeGraph.target}) and list the nodes in reverse order as you read the 'Prev' column back to Start (${activeGraph.start}).`
+      });
+    }
+  };
+  const checkForwardPath = () => {
+    let path = [];
+    let curr = activeGraph.target;
+    while (curr !== null) {
+      path.unshift(curr);
+      curr = oracle[oracle.length - 1].prev[curr];
+    }
+    const forwardStr = path.join("");
+    const userPathStr = forwardPathAnswer.toUpperCase().replace(/[^A-Z]/g, "");
+    if (userPathStr === forwardStr) {
+      setPhase("DONE");
+      setForwardPathAnswer(path.join(" → "));
+      setFeedback({
+        type: "success",
+        msg: `Perfect! You found the shortest path: ${path.join(" → ")} with total weight ${oracle[oracle.length - 1].dist[activeGraph.target]}.`
+      });
+    } else {
+      setFeedback({
+        type: "error",
+        msg: `Incorrect. The final path should be your backtracked sequence reversed, starting at ${activeGraph.start} and ending at ${activeGraph.target}.`
+      });
+    }
+  };
+  const showHint = () => {
+    let oRow = oracle[currentOracleIdx];
+    if (phase === "DEQUEUE") {
+      handleRowChange("visited", oRow.visited);
+      handleRowChange("q", oRow.q_pre.join(", "));
+      setFeedback({
+        type: "info",
+        msg: `Hint applied: Priority Dequeue selects node ${oRow.visited} and removes it from the queue.`
+      });
+    } else if (phase === "EVAL") {
+      let newTable = [...userTable];
+      activeGraph.nodes.forEach(n => {
+        newTable[currentRowIdx].dist[n] = formatDist(oRow.dist[n]);
+        newTable[currentRowIdx].prev[n] = formatPrev(oRow.prev[n]);
+      });
+      setUserTable(newTable);
+      setFeedback({
+        type: "info",
+        msg: `Hint applied: Distances and Previous columns updated.`
+      });
+    } else if (phase === "UPDATE_PQ") {
+      handleRowChange("q", oRow.q.join(", "));
+      setFeedback({
+        type: "info",
+        msg: `Hint applied: Priority Queue updated with remaining unvisited nodes.`
+      });
+    } else if (phase === "INIT") {
+      let newTable = [...userTable];
+      newTable[currentRowIdx].q = oRow.q.join(", ");
+      activeGraph.nodes.forEach(n => {
+        newTable[currentRowIdx].dist[n] = formatDist(oRow.dist[n]);
+        newTable[currentRowIdx].prev[n] = formatPrev(oRow.prev[n]);
+      });
+      setUserTable(newTable);
+      setFeedback({
+        type: "info",
+        msg: `Hint applied: Initialization row completed.`
+      });
+    }
+  };
+  let activeLine = 0;
+  if (phase === "INIT") activeLine = 2;else if (phase === "DEQUEUE") activeLine = 9;else if (phase === "EVAL") activeLine = 11;else if (phase === "UPDATE_PQ") activeLine = 20;else if (phase === "MIN_DIST" || phase === "BACKTRACK" || phase === "FINAL_PATH" || phase === "DONE") activeLine = 10;
+  const toggleDifficulty = diff => {
+    if (selectedDifficulties.includes(diff)) {
+      if (selectedDifficulties.length > 1) setSelectedDifficulties(selectedDifficulties.filter(d => d !== diff));
+    } else {
+      setSelectedDifficulties([...selectedDifficulties, diff]);
+    }
+  };
+  const filteredGraphs = ALL_GRAPHS.filter(g => selectedDifficulties.includes(g.difficulty));
+  const PseudocodeLine = ({
+    num,
+    text,
+    lineId
+  }) => /*#__PURE__*/React.createElement("div", {
+    className: `px-2 py-0.5 font-mono text-[0.85rem] border-l-4 transition-colors ${activeLine === lineId ? "bg-sky-100 dark:bg-sky-900/40 border-sky-600 dark:border-sky-400 font-bold text-sky-800 dark:text-sky-300" : "border-transparent text-slate-800 dark:text-slate-300"}`
+  }, num, ": \xA0", text);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col h-screen overflow-hidden"
+  }, /*#__PURE__*/React.createElement(React.Fragment, null), /*#__PURE__*/React.createElement("div", {
+    className: "bg-white dark:bg-slate-800 shadow-sm px-6 py-3 flex justify-between items-center z-20 shrink-0 border-b border-gray-200 dark:border-slate-700"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
+    className: "text-xl font-bold text-gray-800 dark:text-slate-100"
+  }, "Dijkstra's Algorithm Tracer"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-gray-500 dark:text-slate-400"
+  }, "AQA A-Level Computer Science")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center space-x-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "relative"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    "aria-expanded": isDifficultyFilterOpen,
+    onClick: () => setIsDifficultyFilterOpen(isOpen => !isOpen),
+    className: "bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-slate-200 px-4 py-2 rounded shadow text-sm font-semibold inline-flex items-center border border-gray-200 dark:border-slate-600 hover:bg-gray-200 dark:hover:bg-slate-600 transition-colors"
+  }, "Filter Topics (Difficulty) ", /*#__PURE__*/React.createElement("span", {
+    className: "ml-2"
+  }, "\u25BC")), isDifficultyFilterOpen && /*#__PURE__*/React.createElement("div", {
+    className: "absolute right-0 mt-1 bg-white dark:bg-slate-800 min-w-[160px] shadow-lg rounded border border-gray-200 dark:border-slate-700 z-10 overflow-hidden"
+  }, ["Easy", "Medium", "Hard"].map(diff => /*#__PURE__*/React.createElement("label", {
+    key: diff,
+    className: "flex items-center p-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "checkbox",
+    className: "mr-3",
+    checked: selectedDifficulties.includes(diff),
+    onChange: () => toggleDifficulty(diff)
+  }), diff)))), /*#__PURE__*/React.createElement("select", {
+    className: "bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-200 py-2 px-4 rounded shadow font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500",
+    value: activeGraph.id,
+    onChange: e => setActiveGraph(ALL_GRAPHS.find(g => g.id === parseInt(e.target.value)))
+  }, filteredGraphs.map(g => /*#__PURE__*/React.createElement("option", {
+    key: g.id,
+    value: g.id
+  }, g.name, " [", g.difficulty, "]"))))), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-1 overflow-hidden"
+  }, /*#__PURE__*/React.createElement("div", {
+    id: "left-pane-container",
+    style: {
+      width: `${leftWidth}%`,
+      minWidth: "20%"
+    },
+    className: "flex flex-col relative z-10 shrink-0 border-r border-gray-200 dark:border-slate-700"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      height: `${topHeight}%`,
+      minHeight: "20%"
+    },
+    className: "bg-gray-50 dark:bg-slate-800/50 flex items-center justify-center p-4 relative overflow-hidden shrink-0"
+  }, /*#__PURE__*/React.createElement("svg", {
+    width: "100%",
+    height: "100%",
+    viewBox: "0 0 450 300",
+    preserveAspectRatio: "xMidYMid meet"
+  }, activeGraph.edges.map((edge, i) => {
+    const posU = activeGraph.layout[edge.u];
+    const posV = activeGraph.layout[edge.v];
+    const midX = (posU.x + posV.x) / 2;
+    const midY = (posU.y + posV.y) / 2;
+    const isEval = phase === "EVAL" && userTable[currentRowIdx] && (userTable[currentRowIdx].visited === edge.u || userTable[currentRowIdx].visited === edge.v);
+    return /*#__PURE__*/React.createElement("g", {
+      key: `edge-${i}`
+    }, /*#__PURE__*/React.createElement("line", {
+      x1: posU.x,
+      y1: posU.y,
+      x2: posV.x,
+      y2: posV.y,
+      className: `edge-line ${isEval ? "edge-evaluating" : ""}`
+    }), /*#__PURE__*/React.createElement("rect", {
+      x: midX - 10,
+      y: midY - 10,
+      width: "20",
+      height: "20",
+      rx: "10",
+      className: "edge-weight-bg"
+    }), /*#__PURE__*/React.createElement("text", {
+      x: midX,
+      y: midY,
+      className: "edge-weight"
+    }, edge.w));
+  }), activeGraph.nodes.map(n => {
+    const pos = activeGraph.layout[n];
+    let nodeClass = "node-circle";
+    if (n === activeGraph.start) nodeClass += " node-start";
+    if (n === activeGraph.target) nodeClass += " node-target";
+    if (userTable[currentRowIdx] && userTable[currentRowIdx].visited === n) nodeClass += " node-current";
+    return /*#__PURE__*/React.createElement("g", {
+      key: `node-${n}`
+    }, /*#__PURE__*/React.createElement("circle", {
+      cx: pos.x,
+      cy: pos.y,
+      r: "18",
+      className: nodeClass
+    }), /*#__PURE__*/React.createElement("text", {
+      x: pos.x,
+      y: pos.y,
+      className: "node-text"
+    }, n));
+  }), /*#__PURE__*/React.createElement("g", {
+    transform: "translate(10, 10)"
+  }, /*#__PURE__*/React.createElement("rect", {
+    width: "130",
+    height: "65",
+    rx: "4",
+    className: "fill-white/80 dark:fill-slate-800/80"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "20",
+    cy: "20",
+    r: "6",
+    className: "node-start dark:fill-slate-900",
+    fill: "white"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "35",
+    y: "24",
+    fontSize: "10",
+    className: "fill-gray-700 dark:fill-slate-300 font-sans font-medium"
+  }, "Start Node"), /*#__PURE__*/React.createElement("circle", {
+    cx: "20",
+    cy: "35",
+    r: "6",
+    className: "node-target dark:fill-slate-900",
+    fill: "white"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "35",
+    y: "39",
+    fontSize: "10",
+    className: "fill-gray-700 dark:fill-slate-300 font-sans font-medium"
+  }, "Target Node"), /*#__PURE__*/React.createElement("circle", {
+    cx: "20",
+    cy: "50",
+    r: "6",
+    className: "node-current dark:fill-slate-900",
+    fill: "white"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "35",
+    y: "54",
+    fontSize: "10",
+    className: "fill-gray-700 dark:fill-slate-300 font-sans font-medium"
+  }, "Current Node")))), /*#__PURE__*/React.createElement("div", {
+    className: "h-2 cursor-row-resize bg-gray-100 dark:bg-slate-800 border-y border-gray-200 dark:border-slate-700 flex items-center justify-center flex-shrink-0 z-30 transition-colors hover:bg-gray-200 dark:hover:bg-slate-700",
+    onMouseDown: startVertDrag
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-8 h-0.5 bg-gray-400 dark:bg-slate-500 rounded"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1 overflow-y-auto bg-white dark:bg-slate-900 p-4"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-gray-700 dark:text-slate-400 mb-3 uppercase text-xs tracking-wider"
+  }, "AQA Pseudocode Trace"), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "01",
+    lineId: 1,
+    text: "SUBROUTINE Dijkstra(Graph, Start, Target)"
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "02",
+    lineId: 2,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0FOR each Node in Graph")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "03",
+    lineId: 2,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0Distance[Node] \u2190 INFINITY")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "04",
+    lineId: 2,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0Previous[Node] \u2190 NULL")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "05",
+    lineId: 2,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0ENQUEUE Node in PriorityQueue")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "06",
+    lineId: 2,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0ENDFOR")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "07",
+    lineId: 2,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0Distance[Start] \u2190 0")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "08",
+    lineId: 8,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0WHILE PriorityQueue is not empty")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "09",
+    lineId: 9,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0CurrentNode \u2190 DEQUEUE PriorityQueue")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "10",
+    lineId: 10,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0IF CurrentNode == Target THEN RETURN")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "11",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0FOR each Neighbor of CurrentNode")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "12",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0\xA0\xA0IF Neighbor in PriorityQueue THEN")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "13",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0NewDist \u2190 Dist[Current] + Weight")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "14",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0IF NewDist < Dist[Neighbor] THEN")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "15",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0Dist[Neighbor] \u2190 NewDist")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "16",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0Prev[Neighbor] \u2190 CurrentNode")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "17",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0\xA0\xA0\xA0\xA0ENDIF")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "18",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0\xA0\xA0ENDIF")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "19",
+    lineId: 11,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0ENDFOR")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "20",
+    lineId: 20,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0\xA0\xA0UPDATE PriorityQueue")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "21",
+    lineId: 8,
+    text: /*#__PURE__*/React.createElement(React.Fragment, null, "\xA0\xA0ENDWHILE")
+  }), /*#__PURE__*/React.createElement(PseudocodeLine, {
+    num: "22",
+    lineId: 1,
+    text: "ENDSUBROUTINE"
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "w-2 cursor-col-resize bg-gray-100 dark:bg-slate-800 border-x border-gray-200 dark:border-slate-700 flex flex-col items-center justify-center flex-shrink-0 z-30 transition-colors hover:bg-gray-200 dark:hover:bg-slate-700",
+    onMouseDown: startHorizDrag
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-0.5 h-8 bg-gray-400 dark:bg-slate-500 rounded"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1 flex flex-col bg-white dark:bg-[#1e293b] overflow-hidden"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `p-4 border-b font-semibold flex items-center shadow-sm z-10 shrink-0 ${feedback.type === "error" ? "bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800" : feedback.type === "success" ? "bg-green-50 dark:bg-emerald-900/30 text-green-700 dark:text-emerald-300 border-green-200 dark:border-emerald-800" : "bg-blue-50 dark:bg-sky-900/30 text-blue-700 dark:text-sky-300 border-blue-200 dark:border-sky-800"}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "mr-3 text-xl"
+  }, feedback.type === "error" ? "❌" : feedback.type === "success" ? "✅" : "ℹ️"), /*#__PURE__*/React.createElement("span", null, feedback.msg)), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1 overflow-auto p-4 bg-gray-50 dark:bg-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "w-full border-collapse bg-white dark:bg-slate-800 shadow-sm rounded-lg overflow-hidden text-sm border-hidden"
+  }, /*#__PURE__*/React.createElement("thead", {
+    className: "bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-slate-200 border-b border-gray-300 dark:border-slate-600"
+  }, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    className: "border border-gray-300 dark:border-slate-600 p-2 min-w-[80px]",
+    rowSpan: "2"
+  }, "Node Visited", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    className: "font-normal text-xs text-gray-500 dark:text-slate-400"
+  }, "(Dequeued)")), /*#__PURE__*/React.createElement("th", {
+    className: "border border-gray-300 dark:border-slate-600 p-2 min-w-[120px]",
+    rowSpan: "2"
+  }, "Priority Queue", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    className: "font-normal text-xs text-gray-500 dark:text-slate-400"
+  }, "(Unvisited)")), /*#__PURE__*/React.createElement("th", {
+    className: "border border-gray-300 dark:border-slate-600 p-2 text-center",
+    colSpan: activeGraph.nodes.length
+  }, "Distance"), /*#__PURE__*/React.createElement("th", {
+    className: "border border-gray-300 dark:border-slate-600 p-2 text-center",
+    colSpan: activeGraph.nodes.length
+  }, "Previous")), /*#__PURE__*/React.createElement("tr", null, activeGraph.nodes.map(n => /*#__PURE__*/React.createElement("th", {
+    key: `th-dist-${n}`,
+    className: "border border-gray-300 dark:border-slate-600 p-1 bg-gray-100 dark:bg-slate-700/80 font-medium"
+  }, "Node ", n)), activeGraph.nodes.map(n => /*#__PURE__*/React.createElement("th", {
+    key: `th-prev-${n}`,
+    className: "border border-gray-300 dark:border-slate-600 p-1 bg-gray-100 dark:bg-slate-700/80 font-medium"
+  }, "Node ", n)))), /*#__PURE__*/React.createElement("tbody", {
+    className: "text-gray-800 dark:text-slate-300"
+  }, userTable.map((row, rIdx) => {
+    const isActiveRow = rIdx === currentRowIdx;
+    const canEditVisited = isActiveRow && phase === "DEQUEUE";
+    const canEditQ = isActiveRow && (phase === "DEQUEUE" || phase === "UPDATE_PQ" || phase === "INIT");
+    const canEditDist = isActiveRow && (phase === "EVAL" || phase === "INIT");
+    const canEditPrev = isActiveRow && (phase === "EVAL" || phase === "INIT");
+    const inputClass = "w-full h-full min-w-[40px] text-center border border-gray-300 dark:border-slate-600 rounded py-1 px-1 outline-none bg-transparent focus:bg-blue-50 dark:focus:bg-slate-700 focus:border-blue-500 dark:focus:border-sky-400 focus:ring-2 focus:ring-blue-500/30 transition-all font-medium text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-500";
+    const lockedClass = "border border-gray-300 dark:border-slate-600 p-2 bg-gray-50 dark:bg-slate-800/80 text-center";
+    return /*#__PURE__*/React.createElement("tr", {
+      key: `row-${rIdx}`,
+      className: isActiveRow ? "bg-blue-50/50 dark:bg-sky-900/20" : "hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors"
+    }, /*#__PURE__*/React.createElement("td", {
+      className: canEditVisited ? "border border-gray-300 dark:border-slate-600 p-1" : `${lockedClass} font-bold text-gray-900 dark:text-white`
+    }, canEditVisited ? /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      className: `${inputClass} font-bold`,
+      maxLength: "1",
+      value: row.visited,
+      onChange: e => handleRowChange("visited", e.target.value.toUpperCase()),
+      placeholder: "?",
+      autoFocus: true
+    }) : row.visited), /*#__PURE__*/React.createElement("td", {
+      className: canEditQ ? "border border-gray-300 dark:border-slate-600 p-1" : `${lockedClass} text-xs tracking-wider`
+    }, canEditQ ? /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      className: `${inputClass} text-xs`,
+      value: row.q,
+      onChange: e => handleRowChange("q", e.target.value),
+      placeholder: "e.g. A, B, C",
+      autoFocus: phase === "UPDATE_PQ"
+    }) : row.q), activeGraph.nodes.map(n => /*#__PURE__*/React.createElement("td", {
+      key: `td-dist-${rIdx}-${n}`,
+      className: canEditDist ? "border border-gray-300 dark:border-slate-600 p-1" : lockedClass
+    }, canEditDist ? /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      className: inputClass,
+      value: row.dist[n],
+      onChange: e => handleCellChange(n, "dist", e.target.value),
+      placeholder: "\u221E"
+    }) : /*#__PURE__*/React.createElement("span", {
+      className: row.dist[n] === "∞" ? "text-gray-400 dark:text-slate-500 font-serif text-lg leading-none" : ""
+    }, row.dist[n]))), activeGraph.nodes.map(n => /*#__PURE__*/React.createElement("td", {
+      key: `td-prev-${rIdx}-${n}`,
+      className: canEditPrev ? "border border-gray-300 dark:border-slate-600 p-1" : `${lockedClass} text-gray-500 dark:text-slate-400`
+    }, canEditPrev ? /*#__PURE__*/React.createElement("input", {
+      type: "text",
+      className: inputClass,
+      maxLength: "1",
+      value: row.prev[n],
+      onChange: e => handleCellChange(n, "prev", e.target.value.toUpperCase()),
+      placeholder: "-"
+    }) : row.prev[n])));
+  }))), phase !== "MIN_DIST" && phase !== "BACKTRACK" && phase !== "DONE" && /*#__PURE__*/React.createElement("div", {
+    className: "mt-6 flex gap-4 justify-end"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: showHint,
+    className: "px-4 py-2 border border-gray-300 dark:border-slate-600 text-gray-700 dark:text-slate-300 rounded hover:bg-gray-100 dark:hover:bg-slate-700 font-medium transition-colors"
+  }, "Reveal Step Answer"), /*#__PURE__*/React.createElement("button", {
+    onClick: checkStep,
+    className: "px-6 py-2 bg-blue-600 dark:bg-sky-600 text-white rounded hover:bg-blue-700 dark:hover:bg-sky-500 font-bold shadow-md transition-colors"
+  }, phase === "DEQUEUE" ? "Verify Priority Dequeue" : phase === "EVAL" ? "Verify Distances & Prevs" : phase === "UPDATE_PQ" ? "Verify Priority Queue" : "Submit Step")), (phase === "MIN_DIST" || phase === "BACKTRACK" || phase === "FINAL_PATH" || phase === "DONE") && /*#__PURE__*/React.createElement("div", {
+    className: "mt-8 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-6 shadow-sm"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-lg font-bold text-purple-800 dark:text-purple-300 mb-4"
+  }, "Final Algorithm Outputs"), /*#__PURE__*/React.createElement("div", {
+    className: "mb-6"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-purple-700 dark:text-purple-400 mb-2 font-semibold"
+  }, "1. What is the minimum distance from Start (", activeGraph.start, ") to Target (", activeGraph.target, ")?"), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "number",
+    className: "w-32 p-2 border border-purple-300 dark:border-purple-700 rounded focus:outline-none focus:ring-2 focus:ring-purple-500 text-lg text-center bg-white dark:bg-slate-800 text-slate-900 dark:text-white",
+    value: minDistAnswer,
+    onChange: e => setMinDistAnswer(e.target.value),
+    disabled: phase !== "MIN_DIST"
+  }), phase === "MIN_DIST" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    onClick: checkMinDist,
+    className: "px-4 py-2 bg-purple-600 dark:bg-purple-500 text-white rounded font-bold hover:bg-purple-700 dark:hover:bg-purple-600 transition-colors shadow"
+  }, "Check Distance"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setMinDistAnswer(oracle[oracle.length - 1].dist[activeGraph.target].toString()),
+    className: "px-4 py-2 border border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-400 rounded hover:bg-purple-100 dark:hover:bg-purple-900/50 font-medium transition-colors bg-white dark:bg-slate-800"
+  }, "Reveal")))), (phase === "BACKTRACK" || phase === "FINAL_PATH" || phase === "DONE") && /*#__PURE__*/React.createElement("div", {
+    className: "mb-6"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-purple-700 dark:text-purple-400 mb-2 font-semibold"
+  }, "2. Backtrack to find the route. Read backwards using the 'Prev' column from Target (", activeGraph.target, ") to Start (", activeGraph.start, ")."), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    className: "flex-1 p-3 border border-purple-300 dark:border-purple-700 rounded focus:outline-none focus:ring-2 focus:ring-purple-500 text-lg uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-purple-300 dark:placeholder-purple-800",
+    placeholder: `e.g. ${activeGraph.target}-...-${activeGraph.start}`,
+    value: backtrackPath,
+    onChange: e => setBacktrackPath(e.target.value),
+    disabled: phase !== "BACKTRACK"
+  }), phase === "BACKTRACK" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    onClick: checkBacktrack,
+    className: "px-6 py-3 bg-purple-600 dark:bg-purple-500 text-white rounded font-bold hover:bg-purple-700 dark:hover:bg-purple-600 transition-colors shadow"
+  }, "Check Backtrack"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      let path = [];
+      let curr = activeGraph.target;
+      while (curr !== null) {
+        path.push(curr);
+        curr = oracle[oracle.length - 1].prev[curr];
+      }
+      setBacktrackPath(path.join("-"));
+    },
+    className: "px-4 py-3 border border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-400 rounded hover:bg-purple-100 dark:hover:bg-purple-900/50 font-medium transition-colors bg-white dark:bg-slate-800"
+  }, "Reveal Solution")))), (phase === "FINAL_PATH" || phase === "DONE") && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "text-purple-700 dark:text-purple-400 mb-2 font-semibold"
+  }, "3. State the shortest path from Start (", activeGraph.start, ") to Target (", activeGraph.target, ")."), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-4"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    className: "flex-1 p-3 border border-purple-300 dark:border-purple-700 rounded focus:outline-none focus:ring-2 focus:ring-purple-500 text-lg uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-purple-300 dark:placeholder-purple-800",
+    placeholder: `e.g. ${activeGraph.start}-...-${activeGraph.target}`,
+    value: forwardPathAnswer,
+    onChange: e => setForwardPathAnswer(e.target.value),
+    disabled: phase === "DONE"
+  }), phase === "FINAL_PATH" && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("button", {
+    onClick: checkForwardPath,
+    className: "px-6 py-3 bg-purple-600 dark:bg-purple-500 text-white rounded font-bold hover:bg-purple-700 dark:hover:bg-purple-600 transition-colors shadow"
+  }, "Check Path"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      let path = [];
+      let curr = activeGraph.target;
+      while (curr !== null) {
+        path.unshift(curr);
+        curr = oracle[oracle.length - 1].prev[curr];
+      }
+      setForwardPathAnswer(path.join("-"));
+    },
+    className: "px-4 py-3 border border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-400 rounded hover:bg-purple-100 dark:hover:bg-purple-900/50 font-medium transition-colors bg-white dark:bg-slate-800"
+  }, "Reveal Solution")), phase === "DONE" && /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      const currentIdx = ALL_GRAPHS.findIndex(g => g.id === activeGraph.id);
+      const nextGraph = ALL_GRAPHS[(currentIdx + 1) % ALL_GRAPHS.length];
+      setActiveGraph(nextGraph);
+      if (!selectedDifficulties.includes(nextGraph.difficulty)) {
+        setSelectedDifficulties([...selectedDifficulties, nextGraph.difficulty]);
+      }
+    },
+    className: "px-6 py-3 bg-emerald-600 dark:bg-emerald-500 text-white rounded font-bold hover:bg-emerald-700 dark:hover:bg-emerald-600 transition-colors shadow"
+  }, "Try Next Graph"))))))));
+}
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(/*#__PURE__*/React.createElement(App, null));</script>
+  </body>
+</html>

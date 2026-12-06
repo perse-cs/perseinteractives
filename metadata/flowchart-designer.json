@@ -1,0 +1,24 @@
+{
+  "id": "flowchart-designer",
+  "title": "Flowchart Designer & Simulator",
+  "subject": "Computer Science",
+  "topic": "Programming: Algorithms",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "Flowcharts",
+    "Selection",
+    "Iteration",
+    "Subroutines",
+    "Recursion",
+    "Trace tables",
+    "Python"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-12-06",
+  "introduction": "Build flowcharts from standard symbols (process, input, output, decision and subprogram call), then see the same algorithm as Python and run it step by step. Live checks flag any block that is empty or unconnected, or any path that doesn't reach the end, before the flowchart can run.\n\nIn Simulate mode the next block is highlighted while output, variables and a trace table build up row by row. Subprograms support procedures, functions with RETURN and recursion. Six worked examples cover loops, if / elif / else, procedures, functions and recursion, and flowcharts can be saved, reopened or exported as an image.",
+  "instructions": "Load an example from the title bar, or select START and click blocks in the palette to build your own.\nDouble-click a block (or select it and type) to edit it.\nOpen the Code tab to see the flowchart as Python.\nPress Simulate, then Step or Run, and watch the variables and trace table.\nUse Save… to keep your flowchart and Image to export it.",
+  "entry": "interactives/Computer Science/KS5/flowchart-designer/index.html",
+  "preview": "metadata/previews/flowchart-designer.png"
+}

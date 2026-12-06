@@ -1,0 +1,21 @@
+{
+  "id": "zeta-primes",
+  "title": "Zeta & the Primes",
+  "subject": "Maths",
+  "topic": "Number Theory",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "Riemann zeta function",
+    "Prime counting",
+    "Complex numbers",
+    "Enrichment"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-12-06",
+  "introduction": "A visual introduction to the Riemann hypothesis for Year 13. A zoomable map of |ζ(s)| over the complex plane shows the trivial zeros on the real axis and the non-trivial zeros lined up on the critical line σ = ½.\n\nStudents then count primes with the step function π(x) and see why primes thin out with density about 1 / ln x, giving the smooth estimate li(x). Finally, the prime staircase is rebuilt by adding waves, one for each pair of zeta zeros, so they can see how the zeros supply the oscillations that li(x) misses.",
+  "instructions": "1. Explore zeta: drag and scroll the map, or jump to a known zero from the side panel.\n2. Count primes: pick a range and compare the prime count π(x) with li(x).\n3. Build with waves: add zero pairs and watch the reconstruction approach the prime staircase.",
+  "entry": "interactives/Maths/KS5/zeta-primes/index.html",
+  "preview": "metadata/previews/zeta-primes.png"
+}

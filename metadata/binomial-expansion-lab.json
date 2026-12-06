@@ -1,0 +1,21 @@
+{
+  "id": "binomial-expansion-lab",
+  "title": "Binomial Expansion Lab",
+  "subject": "Maths",
+  "topic": "Algebra: Binomial Expansion",
+  "levels": [
+    "A Level"
+  ],
+  "tags": [
+    "Negative powers",
+    "Fractional powers",
+    "Range of validity",
+    "Series"
+  ],
+  "author": "Paul Baker",
+  "dateAdded": "2026-12-06",
+  "introduction": "Explore the binomial expansion of (1 + x)ⁿ for negative and fractional n, and see why it only works for some values of x. Add terms one at a time and watch the series close in on the exact curve inside the range of validity, while it peels away outside it.\n\nTwo test values of x, one valid and one not, show the exact value, the expansion so far and the size of the newest term. Side panels show how to rewrite forms such as 1/(2 + x) before expanding, and a short ratio argument explains why the terms only shrink inside the valid range. Nine practice questions on coefficients and validity ranges follow, each with a worked solution.",
+  "instructions": "Choose an expansion from the menu in the title bar.\nPress 'Add a term' (or 'Play') and compare the expansion with the exact curve.\nWatch the two test values of x: one inside the valid range, one outside.\nWork through the nine questions in 'Check your understanding'.",
+  "entry": "interactives/Maths/KS5/binomial-expansion-lab/index.html",
+  "preview": "metadata/previews/binomial-expansion-lab.png"
+}
